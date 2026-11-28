@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question Workshop | ParamedicsLab</title>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/workshop.css">
+  <script type="module" src="/question-workshop.js"></script>
+</head>
+<body>
+  <main class="wrap inner">
+    <div class="quiz-column">
+      <div class="page-heading">
+        <h1>Question Workshop</h1>
+        <p>Import a spreadsheet, preview the student experience, and export a question bank.</p>
+      </div>
+      <section class="article-section">
+        <h2>Spreadsheet template</h2>
+        <p>Use one row per question. Separate choices with a vertical bar and put the correct letters in the answer column.</p>
+        <ul class="study-list">
+          <li><code>single</code> · One correct choice · <code>B</code></li>
+          <li><code>multiple</code> · Two or more correct choices · <code>A,C</code></li>
+          <li><code>order</code> · All choices in the correct sequence · <code>C&gt;A&gt;B</code></li>
+        </ul>
+        <p>For an unfolding scenario, put the same scenario name on consecutive rows. Add the new information in the findings column for each step.</p>
+        <div class="hero-actions">
+          <a class="button secondary" href="/question-bank-template.csv" download>Download CSV template</a>
+          <button class="button secondary" type="button" id="use-example">Load example</button>
+        </div>
+      </section>
+      <form id="question-workshop" class="workshop-form">
+        <div class="workshop-fields">
+          <label>Bank title<input name="title" required maxlength="120"></label>
+          <label>URL name <span class="fine-print">Optional for a new bank</span><input name="slug" maxlength="80" placeholder="trauma-review"></label>
+          <label>Study level<select name="level">
+            <option value="emt">EMT</option>
+            <option value="aemt">Advanced EMT</option>
+            <option value="paramedic">Paramedic</option>
+          </select></label>
+          <label>Short description<input name="description" required maxlength="280"></label>
+        </div>
+        <label>Paste spreadsheet rows with headers<textarea name="rows" rows="12" required spellcheck="false" placeholder="type, prompt, choices, answer, rationale, scenario, findings"></textarea></label>
+        <label>Or import a CSV or TSV file<input id="question-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label>
+        <p class="fine-print">Drafts stay in this browser. Save your spreadsheet and use fictional scenarios.</p>
+        <div class="hero-actions">
+          <button type="submit" class="button primary">Preview bank</button>
+          <button type="button" class="button secondary" id="download-bank" disabled>Download bank JSON</button>
+        </div>
+        <p id="workshop-status" role="status"></p>
+      </form>
+      <section id="workshop-preview" aria-label="Student preview" hidden></section>
+      <section class="article-section">
+        <h2>Publish a bank</h2>
+        <p>Copy the exported JSON into <code>ParamedicsLab-GitHub/src/question-banks/</code> in your repository. Commit it on a branch and open a pull request. After it is merged and deployed, the bank appears under its study level and in search.</p>
+      </section>
+      <noscript><p>Enable JavaScript to preview and export question banks.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

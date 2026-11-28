@@ -79,8 +79,7 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   };
 
   await page(studyTools,'EMS Study Tools','Short practice sets, flashcards, and clinical reasoning exercises.',
-    wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools)
-      +'<p class="home-resources"><a class="inline-link" href="/study-tools/question-workshop/">Question Workshop for instructors</a></p>'));
+    wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools)));
   const trailGroups = [...new Set(trails.map(trail => trail.group))];
   await page(trailHub,'EMS Connection Trails','Follow physiology from cell function to EMS assessment and care.',
     wide(intro(guideIndex,'Connection Trails','Start with a mechanism, follow it to the patient’s findings, then explain what you would assess or do.')

@@ -1,4 +1,4 @@
-import {compileBank} from './question-authoring.mjs';
+import {compileBank,sampleCSV} from './question-authoring.mjs';
 import {renderBankQuestions} from './bank-markup.mjs';
 import {mountBank} from './bank-player.js';
 
@@ -9,7 +9,7 @@ const feedback = document.querySelector('#workshop-status');
 const preview = document.querySelector('#workshop-preview');
 const download = document.querySelector('#download-bank');
 const example = document.querySelector('#use-example');
-const {sampleCSV} = JSON.parse(document.querySelector('#page-data').textContent);
+
 const storageKey = 'paramedicslab-workshop-v1';
 const properties = ['title','slug','description','level','rows'];
 const escape = value => String(value).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));

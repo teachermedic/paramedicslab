@@ -47,7 +47,6 @@ export async function buildPracticeBanks({page, heading, breadcrumb, escape, sou
   const subtitles={emt:'EMT and shared foundations',aemt:'Advanced EMT',paramedic:'Paramedic'};
   await page(banksURL,'EMS Question Banks','Practice by subject at the EMT, Advanced EMT, or Paramedic level.',
     '<div class="wrap inner">'+breadcrumb('Practice Tests','/practice-tests/')+heading('EMS Question Banks','Choose a subject. Check scored answers as you go and compare your reasoning on open-response questions.')
-      +'<p><a class="inline-link" href="/study-tools/question-workshop/">Question Workshop for instructors</a></p>'
       +Object.keys(labels).map(level=>'<section class="home-resources" id="'+level+'"><div class="section-bar"><h2>'+subtitles[level]+'</h2></div>'+cards(level)+'</section>').join('')+'</div>');
 
   for(const bank of banks){

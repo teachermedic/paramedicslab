@@ -125,14 +125,12 @@
   .header-search span { display: none; }
 }
 
-.about-background,
 .bank-findings {
   background: var(--mint);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1rem 1.2rem;
 }
-.about-eric .article-section p + p { margin-top: .8rem; }
 .bank-scenario {
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -144,8 +142,7 @@
 .bank-next { margin-top: .65rem; }
 .bank-next[hidden] { display: none; }
 [data-bank-progress] { margin-top: 1rem; }
-.bank-question select,
-.workshop-form :is(input,select,textarea) {
+.bank-question select {
   border: 1px solid #a9bdaf;
   border-radius: 8px;
   background: var(--white);
@@ -155,21 +152,7 @@
   padding: .6rem;
 }
 .bank-question select { flex: 1; max-width: 100%; }
-.bank-question select:focus-visible,
-.workshop-form :is(select,textarea):focus-visible { outline: 3px solid #187d67; outline-offset: 3px; }
-.workshop-form,
-.workshop-fields {
-  display: grid;
-  gap: .9rem;
-}
-.workshop-form { margin-top: 1.65rem; }
-.workshop-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.workshop-form label { display: grid; gap: .3rem; font-weight: 700; }
-.workshop-form label span { font-weight: 400; }
-.workshop-form textarea { resize: vertical; }
-.workshop-form .hero-actions { margin-top: 0; }
-#workshop-status { font-weight: 700; }
+.bank-question select:focus-visible { outline: 3px solid #187d67; outline-offset: 3px; }
 @media(max-width:580px){
-  .workshop-fields { grid-template-columns: 1fr; }
   .bank-question fieldset label:has(select) { flex-direction: column; align-items: stretch; }
 }
