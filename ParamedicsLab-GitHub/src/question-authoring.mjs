@@ -1,5 +1,19 @@
 export const levelLabels = {emt:'EMT', aemt:'Advanced EMT', paramedic:'Paramedic'};
-export const columns = ['type','prompt','choices','answer','rationale','scenario','findings'];
+const questionColumns = ['type','prompt','choices','answer','rationale','scenario','findings'];
+const mediaColumns = ['image','image_alt','audio'];
+export const columns = [...questionColumns,...mediaColumns];
+export const maxMediaBytes = 25 * 1024 * 1024;
+const imageExtensions = new Set(['jpg','jpeg','png','gif','webp','avif']);
+const audioExtensions = new Set(['mp3','wav','m4a','ogg']);
+
+function validMediaName(name,extensions){
+  return typeof name==='string' && /^[\p{L}\p{N}][\p{L}\p{N}\p{M} ._()-]{0,127}$/u.test(name)
+    && extensions.has(name.split('.').at(-1).toLowerCase()) && name.includes('.');
+}
+
+export function bankMediaFiles(bank){
+  return [...new Set(bank.questions.flatMap(({image,audio})=>[image,audio]).filter(Boolean))];
+}
 
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const requireValid = (test,message) => { if(!test) throw new Error(message); };
@@ -25,6 +39,10 @@ export function validateBank(bank){
     const {type,answer,options} = question;
     const countMatches = type==='single' ? answer.length===1 : type==='multiple' ? answer.length>=2 : answer.length===options.length;
     requireValid(countMatches,location+({single:'Mark exactly one correct answer.',multiple:'Mark at least two correct answers.',order:'List every choice once in its correct order.'}[type]));
+    const {image='',imageAlt='',audio=''} = question;
+    requireValid(image==='' || validMediaName(image,imageExtensions),location+'Use an image filename ending in JPG, PNG, GIF, WebP, or AVIF.');
+    requireValid(audio==='' || validMediaName(audio,audioExtensions),location+'Use an audio filename ending in MP3, WAV, M4A, or OGG.');
+    requireValid(typeof imageAlt==='string' && (image ? isText(imageAlt) : !imageAlt),location+'Include a short image description only when an image is attached.');
     const scenario = question.scenario ?? '';
     const findings = question.findings ?? '';
     requireValid(typeof scenario==='string' && typeof findings==='string' && (!findings || scenario),
@@ -87,17 +105,27 @@ function readRows(text){
 }
 
 export function compileBank({title,slug,level,description},text){
-  const [header=[], ...rows] = readRows(text);
-  requireValid(columns.every((column,index)=>header[index]?.toLowerCase()===column) && header.length===columns.length,
-    'Include the column headers in the order shown in the template.');
+  const [headerRow=[], ...rows] = readRows(text);
+  const header = headerRow.map(column=>column.toLowerCase());
+  const extraColumns = header.slice(questionColumns.length);
+  requireValid(questionColumns.every((column,index)=>header[index]===column)
+    && extraColumns.every(column=>mediaColumns.includes(column)) && new Set(extraColumns).size===extraColumns.length,
+    'Include the original column headers in order, followed by any of image, image_alt, and audio.');
   const questions = rows.map((row,index)=>{
-    requireValid(row.length<=columns.length,'Row '+(index+2)+'. Extra columns found. Put CSV cells containing commas in quotes, or paste directly from a spreadsheet.');
+    requireValid(row.length<=header.length,'Row '+(index+2)+'. Extra columns found. Put CSV cells containing commas in quotes, or paste directly from a spreadsheet.');
     const [type,q,choices,correct,rationale,scenario='',findings=''] = row;
     const options = (choices ?? '').split('|').map(option=>option.trim());
     const keys = (correct ?? '').trim().toUpperCase().split(/[\s,>]+/).filter(Boolean);
     requireValid(keys.length && keys.every(key=>/^[A-H]$/.test(key) && key.charCodeAt(0)-65 < options.length),
       'Row '+(index+2)+'. Use choice letters, such as A, A,C, or B>A>C.');
-    return {type:(type ?? '').toLowerCase(),q,options,answer:keys.map(key=>options[key.charCodeAt(0)-65]),rationale,scenario,findings};
+    const question = {type:(type ?? '').toLowerCase(),q,options,answer:keys.map(key=>options[key.charCodeAt(0)-65]),rationale,scenario,findings};
+    const image = row[header.indexOf('image')];
+    const imageAlt = row[header.indexOf('image_alt')];
+    const audio = row[header.indexOf('audio')];
+    if(image) question.image = image;
+    if(imageAlt) question.imageAlt = imageAlt;
+    if(audio) question.audio = audio;
+    return question;
   });
   const urlName = slug.trim() || title.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -110,4 +138,4 @@ const sampleRows = [
   ['single','What detail should you confirm about the timeline?','When they were last at baseline | Their preferred pharmacy | Their insurance company','A','A discovery time and a last known baseline are different events.','Two witness accounts','A witness found the patient seated at noon. They last spoke normally at 11 a.m.'],
   ['order','Put these reported events in chronological order.','A second witness noticed a change at 11:40 | A witness found the patient at noon | The patient was speaking normally at 11','C>A>B','The timeline runs from the last known baseline to the first observed change, then discovery.','Two witness accounts','A second witness provides an observation at 11:40 a.m.']
 ];
-export const sampleCSV = [columns,...sampleRows].map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+export const sampleCSV = [columns,...sampleRows].map(row=>columns.map((_,index)=>row[index] ?? '').map(cell=>'"'+cell.replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
