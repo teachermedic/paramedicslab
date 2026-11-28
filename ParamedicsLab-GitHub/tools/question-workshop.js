@@ -1,10 +1,14 @@
-import {compileBank,sampleCSV} from './question-authoring.mjs';
+import {compileBank,sampleCSV,bankMediaFiles,maxMediaBytes} from './question-authoring.mjs';
 import {renderBankQuestions} from './bank-markup.mjs';
 import {mountBank} from './bank-player.js';
 
 const form = document.querySelector('#question-workshop');
 const data = form.elements.namedItem('rows');
 const file = document.querySelector('#question-file');
+const mediaInput = document.querySelector('#question-media');
+const mediaStatus = document.querySelector('#question-media-status');
+const mediaFiles = new Map();
+const mediaURLs = new Map();
 const feedback = document.querySelector('#workshop-status');
 const preview = document.querySelector('#workshop-preview');
 const download = document.querySelector('#download-bank');
@@ -29,10 +33,20 @@ function saveDraft(){
   bank = undefined;
   download.disabled = true;
   preview.hidden = true;
+  preview.replaceChildren();
+  for(const url of mediaURLs.values()) URL.revokeObjectURL(url);
+  mediaURLs.clear();
   feedback.textContent = '';
 }
 
 form.addEventListener('input',saveDraft);
+mediaInput.addEventListener('change',()=>{
+  for(const media of mediaInput.files) mediaFiles.set(media.name,media);
+  mediaInput.value = '';
+  saveDraft();
+  mediaStatus.textContent = mediaFiles.size
+    ? 'Selected '+mediaFiles.size+' file'+(mediaFiles.size===1?'':'s')+'. '+[...mediaFiles.keys()].join(', ') : '';
+});
 file.addEventListener('change',async ()=>{
   if(!file.files.length) return;
   try {
@@ -61,12 +75,20 @@ form.addEventListener('submit',event=>{
   saveDraft();
   try {
     const {title,slug,description,level,rows} = Object.fromEntries(new FormData(form));
-    bank = compileBank({title,slug,description,level},rows);
-    preview.innerHTML = renderBankQuestions(bank.questions,escape);
+    const validated = compileBank({title,slug,description,level},rows);
+    const filenames = bankMediaFiles(validated);
+    const missing = filenames.filter(name=>!mediaFiles.has(name));
+    if(missing.length) throw new Error('Select these media files for the preview: '+missing.join(', ')+'.');
+    const invalid = filenames.filter(name=>mediaFiles.get(name).size===0 || mediaFiles.get(name).size>maxMediaBytes);
+    if(invalid.length) throw new Error('These files must be nonempty and no larger than 25 MiB: '+invalid.join(', ')+'.');
+    for(const name of filenames) mediaURLs.set(name,URL.createObjectURL(mediaFiles.get(name)));
+    preview.innerHTML = renderBankQuestions(validated.questions,escape,name=>mediaURLs.get(name));
+    bank = validated;
     mountBank(preview,bank.questions);
     preview.hidden = false;
     download.disabled = false;
-    feedback.textContent = bank.questions.length+' questions validated. Bank filename: '+bank.slug+'.json';
+    const mediaNote = filenames.length ? '. Copy the referenced files into question-banks/'+bank.slug+'/' : '';
+    feedback.textContent = bank.questions.length+' questions validated. Bank filename: '+bank.slug+'.json'+mediaNote+'.';
   } catch(error) {
     feedback.textContent = error.message;
   }

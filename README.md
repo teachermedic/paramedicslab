@@ -18,11 +18,13 @@ Open [http://127.0.0.1:4174](http://127.0.0.1:4174) in your browser. The worksho
 4. Paste the sheet with its headers or import a CSV or TSV file. Add a bank title, description, and study level, then preview it.
 5. Download the validated bank as JSON. Keep the original spreadsheet for future editing.
 
+To attach media, enter the exact filenames in the optional image and audio columns, add image descriptions, and select the original files in the workshop to preview them.
+
 See the [column reference](ParamedicsLab-GitHub/src/question-banks/README.md) for answer syntax and examples.
 
 ## Publish a bank
 
-1. Put the exported JSON in [`ParamedicsLab-GitHub/src/question-banks/`](ParamedicsLab-GitHub/src/question-banks/). Keep the filename and URL name when updating a bank you created with the workshop.
+1. Put the exported JSON in [`ParamedicsLab-GitHub/src/question-banks/`](ParamedicsLab-GitHub/src/question-banks/). Keep the filename and URL name when updating a bank you created with the workshop. Put any referenced media in a subfolder beside the JSON named for the bank’s URL name.
 2. Commit the JSON on a GitHub branch and open a pull request. You can upload the file through GitHub or commit it from a local checkout.
 3. After the pull request merges, Cloudflare builds the site. The bank appears in Practice Tests under its study level, as well as in site search and the sitemap.
 

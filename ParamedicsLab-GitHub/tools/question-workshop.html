@@ -24,6 +24,7 @@
           <li><code>order</code> · All choices in the correct sequence · <code>C&gt;A&gt;B</code></li>
         </ul>
         <p>For an unfolding scenario, put the same scenario name on consecutive rows. Add the new information in the findings column for each step.</p>
+        <p>To add media, enter the exact filename in the <code>image</code> or <code>audio</code> column. Describe attached images in <code>image_alt</code>. Choose the matching files below to preview them.</p>
         <div class="hero-actions">
           <a class="button secondary" href="/question-bank-template.csv" download>Download CSV template</a>
           <button class="button secondary" type="button" id="use-example">Load example</button>
@@ -42,7 +43,9 @@
         </div>
         <label>Paste spreadsheet rows with headers<textarea name="rows" rows="12" required spellcheck="false" placeholder="type, prompt, choices, answer, rationale, scenario, findings"></textarea></label>
         <label>Or import a CSV or TSV file<input id="question-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label>
-        <p class="fine-print">Drafts stay in this browser. Save your spreadsheet and use fictional scenarios.</p>
+        <label>Select question images and audio for preview<input id="question-media" type="file" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.mp3,.wav,.m4a,.ogg"></label>
+        <p class="fine-print" id="question-media-status" aria-live="polite"></p>
+        <p class="fine-print">Drafts stay in this browser. Select the media files again after a reload. Save your spreadsheet and use fictional scenarios.</p>
         <div class="hero-actions">
           <button type="submit" class="button primary">Preview bank</button>
           <button type="button" class="button secondary" id="download-bank" disabled>Download bank JSON</button>
@@ -52,7 +55,7 @@
       <section id="workshop-preview" aria-label="Student preview" hidden></section>
       <section class="article-section">
         <h2>Publish a bank</h2>
-        <p>Copy the exported JSON into <code>ParamedicsLab-GitHub/src/question-banks/</code> in your repository. Commit it on a branch and open a pull request. After it is merged and deployed, the bank appears under its study level and in search.</p>
+        <p>Copy the exported JSON into <code>ParamedicsLab-GitHub/src/question-banks/</code> in your repository. If the bank uses media, copy the referenced files into a subfolder named for the bank URL, without the <code>.json</code> extension. Commit the JSON and media on a branch and open a pull request. After it is merged and deployed, the bank appears under its study level and in search.</p>
       </section>
       <noscript><p>Enable JavaScript to preview and export question banks.</p></noscript>
     </div>

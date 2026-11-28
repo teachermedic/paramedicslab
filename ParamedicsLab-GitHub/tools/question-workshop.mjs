@@ -36,7 +36,7 @@ const server = createServer((request,response)=>{
     'Content-Type':asset.type,
     'Cache-Control':'no-store',
     'X-Content-Type-Options':'nosniff',
-    'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; media-src blob:; form-action 'none'; base-uri 'none'"
   });
   response.end(request.method==='HEAD' ? undefined : asset.body);
 });

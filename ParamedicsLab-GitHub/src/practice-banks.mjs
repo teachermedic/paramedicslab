@@ -1,5 +1,5 @@
-import {readFile,readdir} from 'node:fs/promises';
-import {levelLabels as labels,validateBank} from './question-authoring.mjs';
+import {readFile,readdir,mkdir,copyFile,lstat} from 'node:fs/promises';
+import {levelLabels as labels,validateBank,bankMediaFiles,maxMediaBytes} from './question-authoring.mjs';
 import {renderBankQuestions} from './bank-markup.mjs';
 
 const data = JSON.parse(await readFile(new URL('./practice-banks.json',import.meta.url),'utf8'));
@@ -36,6 +36,23 @@ for(const file of (await readdir(authorDirectory)).filter(name=>name.endsWith('.
   }
 }
 const bankURL = slug => banksURL+slug+'/';
+async function copyBankMedia(bank){
+  const files = bankMediaFiles(bank);
+  if(!files.length) return;
+  const directory = 'dist/assets/question-banks/'+bank.slug+'/';
+  await mkdir(directory,{recursive:true});
+  for(const file of files){
+    const localFile = new URL(bank.slug+'/'+encodeURIComponent(file),authorDirectory);
+    const info = await lstat(localFile).catch(error=>{
+      if(error.code==='ENOENT') throw new Error('Question bank '+bank.slug+' is missing media file '+file+' in src/question-banks/'+bank.slug+'/');
+      throw error;
+    });
+    if(!info.isFile() || info.size===0 || info.size>maxMediaBytes){
+      throw new Error('Question bank '+bank.slug+' requires a nonempty media file up to 25 MiB for '+file+'.');
+    }
+    await copyFile(localFile,directory+file);
+  }
+}
 export const bankSearch = [
   {url:banksURL,title:'EMS Question Banks',category:'Practice tests',description:'Browse practice questions by study level and subject.',type:'Practice collection'},
   ...banks.map(bank=>({url:bankURL(bank.slug),title:bank.title+' Question Bank',category:labels[bank.level],description:bank.description,type:'Question bank',keywords:bank.level}))
@@ -50,12 +67,14 @@ export async function buildPracticeBanks({page, heading, breadcrumb, escape, sou
       +Object.keys(labels).map(level=>'<section class="home-resources" id="'+level+'"><div class="section-bar"><h2>'+subtitles[level]+'</h2></div>'+cards(level)+'</section>').join('')+'</div>');
 
   for(const bank of banks){
+    await copyBankMedia(bank);
+    const mediaURL = file => '/assets/question-banks/'+bank.slug+'/'+encodeURIComponent(file);
     const relatedGuide = bank.guide
       ? '<a class="inline-link" href="/study-guides/'+bank.guide+'/">Read the related study guide</a>'
       : bank.slug==='medical-terminology' ? '<a class="inline-link" href="/study-tools/terminology/">Review the terminology flashcards</a>' : '';
     const body = '<div class="wrap inner"><article class="quiz-column" data-question-bank>'+breadcrumb('Question Banks',banksURL)
       +heading(bank.title+' Question Bank',bank.description)+'<p class="fine-print">'+labels[bank.level]+' · '+bank.questions.length+' questions</p>'
-      +relatedGuide+renderBankQuestions(bank.questions,escape)+sources(bank.refs)+'</article></div>';
+      +relatedGuide+renderBankQuestions(bank.questions,escape,mediaURL)+sources(bank.refs)+'</article></div>';
     const questions = bank.questions.map(({type,options,answer,rationale})=>({type,options,answer,rationale}));
     await page(bankURL(bank.slug),bank.title+' Question Bank',bank.description,body,{data:{questions},script:'bank-player.js'});
   }
