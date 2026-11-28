@@ -22,3 +22,11 @@
 .group-note{margin-top:1.75rem}
 @media(max-width:1100px){.track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.track-grid{grid-template-columns:1fr}.comparison tbody th{min-width:0}.comparison th,.comparison td{padding:.55rem .65rem}}
+
+.study-list{margin:.6rem 0 0;padding-left:1.3rem;color:#324c44}.study-list li+li{margin-top:.45rem}
+.takeaways,.example{background:var(--mint);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem}
+.example .exercise-prompt{margin-top:.85rem;font-weight:700}.example details{margin-top:.75rem}.example summary{font-weight:700;cursor:pointer;color:var(--green)}.example details p{margin-top:.4rem}
+.post-content{display:grid;gap:1rem;color:#324c44;font-size:1.03rem}.post-content h2{font-size:1.4rem;margin-top:.4rem}.post-content figure{margin:.25rem 0}.post-content img{border-radius:12px}.post-content figcaption{margin-top:.45rem;font-size:.91rem;color:var(--muted)}
+.topic-results{margin:1.2rem 0;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--mint)}
+.topic-results h3{font-size:1.15rem}.topic-results ul{list-style:none;margin:.5rem 0 0;padding:0}.topic-results li{display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:.45rem 0}.topic-results li+li{border-top:1px solid var(--line)}
+@media(max-width:700px){.main-nav{flex-wrap:wrap;justify-content:flex-start;gap:.2rem .85rem}}
