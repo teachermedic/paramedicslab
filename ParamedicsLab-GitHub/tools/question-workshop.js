@@ -1,4 +1,4 @@
-import {compileBank,sampleCSV,bankMediaFiles,maxMediaBytes} from './question-authoring.mjs';
+import {compileBank,sampleCSV,bankMediaFiles,maxMediaBytes,validateTestLength} from './question-authoring.mjs';
 import {renderBankQuestions} from './bank-markup.mjs';
 import {mountBank} from './bank-player.js';
 
@@ -86,7 +86,13 @@ form.addEventListener('submit',event=>{
     bank = validated;
     mountBank(preview,bank.questions);
     preview.hidden = false;
-    download.disabled = false;
+    try {
+      validateTestLength(bank.questions.length);
+      download.disabled = false;
+    } catch(error) {
+      feedback.textContent = 'Draft preview ready. '+error.message;
+      return;
+    }
     const mediaNote = filenames.length ? '. Copy the referenced files into question-banks/'+bank.slug+'/' : '';
     feedback.textContent = bank.questions.length+' questions validated. Bank filename: '+bank.slug+'.json'+mediaNote+'.';
   } catch(error) {

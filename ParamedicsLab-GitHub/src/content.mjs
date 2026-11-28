@@ -93,4 +93,3 @@ export const tests = [
     a('Which is another way to describe oxygenation?', ['Air moving through the nose','The force of a cough','Supplying oxygen to the blood and tissues'],2,'Oxygenation concerns the delivery of oxygen to blood and tissues. Ventilation concerns moving air.')
   ]}
 ];
-tests.unshift({slug:'emt-practice-test',title:'Free EMT Practice Test',category:'Mixed review',icon:'clipboard',guide:'primary-assessment',questions:tests.flatMap(t=>t.questions.slice(0,5))});

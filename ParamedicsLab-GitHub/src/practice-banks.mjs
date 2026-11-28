@@ -1,5 +1,5 @@
 import {readFile,readdir,mkdir,copyFile,lstat} from 'node:fs/promises';
-import {levelLabels as labels,validateBank,bankMediaFiles,maxMediaBytes} from './question-authoring.mjs';
+import {levelLabels as labels,validateBank,bankMediaFiles,maxMediaBytes,validateTestLength} from './question-authoring.mjs';
 import {renderBankQuestions} from './bank-markup.mjs';
 
 const data = JSON.parse(await readFile(new URL('./practice-banks.json',import.meta.url),'utf8'));
@@ -28,6 +28,7 @@ const authorDirectory = new URL('./question-banks/',import.meta.url);
 for(const file of (await readdir(authorDirectory)).filter(name=>name.endsWith('.json')).sort()){
   try {
     const bank = validateBank(JSON.parse(await readFile(new URL(encodeURIComponent(file),authorDirectory),'utf8')));
+    validateTestLength(bank.questions.length);
     if(file!==bank.slug+'.json') throw new Error('The filename must match the bank URL name.');
     if(banks.some(item=>item.slug===bank.slug)) throw new Error('This URL name is already in use.');
     banks.push({...bank,refs:[]});
@@ -63,7 +64,7 @@ export async function buildPracticeBanks({page, heading, breadcrumb, escape, sou
     '<a class="resource-card" href="'+bankURL(bank.slug)+'"><span class="tag">'+bank.questions.length+' questions</span><h3>'+escape(bank.title)+'</h3><p>'+escape(bank.description)+'</p></a>').join('')+'</div>';
   const subtitles={emt:'EMT and shared foundations',aemt:'Advanced EMT',paramedic:'Paramedic'};
   await page(banksURL,'EMS Question Banks','Practice by subject at the EMT, Advanced EMT, or Paramedic level.',
-    '<div class="wrap inner">'+breadcrumb('Practice Tests','/practice-tests/')+heading('EMS Question Banks','Choose a subject. Check scored answers as you go and compare your reasoning on open-response questions.')
+    '<div class="wrap inner">'+breadcrumb('Practice Tests','/practice-tests/')+heading('EMS Question Banks','Review questions by topic, check your answers as you go, and compare your reasoning on open responses.')
       +Object.keys(labels).map(level=>'<section class="home-resources" id="'+level+'"><div class="section-bar"><h2>'+subtitles[level]+'</h2></div>'+cards(level)+'</section>').join('')+'</div>');
 
   for(const bank of banks){

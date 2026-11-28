@@ -1,5 +1,5 @@
 const player = document.querySelector('#player');
-const {kind,questions,timedMinutes,topicResults} = JSON.parse(document.querySelector('#page-data').textContent);
+const {kind,questions,timedMinutes,topicResults,debrief} = JSON.parse(document.querySelector('#page-data').textContent);
 const startMarkup = player.innerHTML;
 let mode = 'review';
 let indexes = [];
@@ -141,7 +141,7 @@ function finish(expired=false) {
   const heading=el('h2',expired?'Time is up':kind==='case'?'Case debrief':'Practice results');
   const summary=el('p',score+' of '+indexes.length+' correct','score');
   const details=el('div',null,'review-list');
-  for(const i of (mode==='timed'?indexes:missed)){
+  for(const i of (mode==='timed'||debrief?indexes:missed)){
     const q=questions[i];
     const review=el('details');
     review.open=responses.get(i)!==q.correct;
@@ -155,11 +155,16 @@ function finish(expired=false) {
     details.append(review);
   }
   const footer=el('div',null,'player-actions');
-  if(missed.length) footer.append(button('Retry missed questions','button primary',()=>begin('review',missed)));
+  if(missed.length && !debrief) footer.append(button('Retry missed questions','button primary',()=>begin('review',missed)));
   footer.append(button('Start over','button secondary',reset));
   player.replaceChildren(heading,summary);
   if(expired) player.append(el('p','Unanswered questions are included in the review.'));
   if(topicResults) player.append(showTopicResults());
+  if(debrief){
+    const section=el('section',null,'case-debrief');
+    section.append(el('h3','Review the call'),...debrief.map(paragraph=>el('p',paragraph)));
+    player.append(section);
+  }
   player.append(details,footer);
   focusHeading(heading);
 }
