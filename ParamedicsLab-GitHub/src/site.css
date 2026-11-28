@@ -63,3 +63,10 @@
 .trail-sketch{display:block;width:100%;max-width:34rem;height:auto;margin:1rem auto;color:var(--green)}
 .trail-sketch text{fill:currentColor;stroke:none;text-anchor:middle;font-size:13px;font-family:var(--sans)}
 .trail-sketch .note{font-size:12px}
+.bank-question fieldset{display:grid;gap:.55rem;margin:.75rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;min-width:0}
+.bank-question fieldset label{display:flex;align-items:baseline;gap:.5rem}
+.bank-question legend{padding:0 .25rem;font-weight:700}
+.bank-question input[type="text"]{width:100%;max-width:28rem;padding:.65rem;border:1px solid var(--line);border-radius:8px}
+.bank-question input:is([type="radio"],[type="checkbox"]){flex:none;accent-color:var(--green)}
+.bank-question .bank-feedback{margin-top:.7rem}
+#bank-progress{margin-top:1rem}

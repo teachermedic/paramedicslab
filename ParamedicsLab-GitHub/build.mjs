@@ -5,6 +5,7 @@ import {topics, tracks, expandedGuides, expandedTests, expandedScenarios} from '
 
 import {guideDetails} from './src/guide-details.mjs';
 import {guideDepth} from './src/guide-depth.mjs';
+import {banksURL,bankSearch,buildPracticeBanks} from './src/practice-banks.mjs';
 import {buildStudyLibrary, studyLibrarySearch, studyTools, trailHub, trailURL, trailsForGuide, findingHub, orderHub} from './src/study-library.mjs';
 import {posts} from './src/posts.mjs';
 import {studyLevels,levelsFor,levelGuides,levelTests,levelCases,scopeModel} from './src/level-content.mjs';
@@ -117,7 +118,7 @@ function resourceSection(title,list,type){
   return '<section class="home-resources"><div class="section-bar"><h2>'+escape(title)+'</h2></div>'+cards(list,type)+'</section>';
 }
 function hub(title,description,list,type){
-  const links = type === 'case' ? '<nav class="level-nav" aria-label="Clinical reasoning activities"><a class="button secondary" href="'+findingHub+'">Change One Finding</a><a class="button secondary" href="'+orderHub+'">What Comes First?</a></nav>' : '';
+  const links = type === 'case' ? '<nav class="level-nav" aria-label="Clinical reasoning activities"><a class="button secondary" href="'+findingHub+'">Change One Finding</a><a class="button secondary" href="'+orderHub+'">What Comes First?</a></nav>' : '<p><a class="button secondary" href="'+banksURL+'">Browse question banks</a></p>';
   return '<div class="wrap inner">'+breadcrumb(title)+heading(title,description)+levelLinks()+links+cards(list,type)+'</div>';
 }
 const scopeNote = 'The labels indicate who each resource is written for. State rules, agency protocols, credentialing, and medical direction govern what you can do in practice.';
@@ -146,7 +147,7 @@ for(const level of studyLevels){
     return '<div><h3>'+resource.title+'</h3><ul class="study-list">'+items.map(item=>'<li><a href="'+resource.url(item.slug)+'">'+escape(item.title)+'</a></li>').join('')+'</ul></div>';
   }).join('');
   const body='<div class="wrap inner">'+breadcrumb('Study Levels',paths.levels)+heading(level.title+' Study Path',level.description)+levelLinks(level.id)
-    +'<section class="track-objectives"><h2>What to practice</h2><ul class="study-list">'+level.objectives.map(objective=>'<li>'+escape(objective)+'</li>').join('')+'</ul><a class="button primary" href="'+caseURL(level.featured.slug)+'">Work a breathing case</a> <a class="button secondary" href="'+studyTools+'quick-study/'+level.id+'/">Quick Study</a> <a class="button secondary" href="'+trailHub+'">Connection Trails</a></section>'+dedicated
+    +'<section class="track-objectives"><h2>What to practice</h2><ul class="study-list">'+level.objectives.map(objective=>'<li>'+escape(objective)+'</li>').join('')+'</ul><a class="button primary" href="'+caseURL(level.featured.slug)+'">Work a breathing case</a> <a class="button secondary" href="'+studyTools+'quick-study/'+level.id+'/">Quick Study</a> <a class="button secondary" href="'+banksURL+'#'+level.id+'">Question banks</a> <a class="button secondary" href="'+trailHub+'">Connection Trails</a></section>'+dedicated
     +'<section class="home-resources" aria-labelledby="shared-title"><div class="section-bar"><h2 id="shared-title">Shared EMS fundamentals</h2></div><div class="shared-grid">'+shared+'</div></section><p class="fine-print group-note">'+scopeNote+'</p></div>';
   await page(levelURL(level.id),level.title+' Study Path',level.description,body);
 }
@@ -238,8 +239,10 @@ for(const item of scenarios){
   await page(caseURL(item.slug),item.title,item.summary,main,{script:'player.js',data:{kind:'case',questions}});
 }
 await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
+await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
 const catalog=[
   ...studyLibrarySearch,
+  ...bankSearch,
   ...studyLevels.map(level=>({url:levelURL(level.id),title:level.title+' Study Path',category:'Study levels',description:level.description,type:'Study path',keywords:level.id})),
   ...posts.map(post=>({url:postURL(post.slug),title:post.title,category:'EMS teaching',description:post.summary,type:'Post'})),
   {url:paths.resuscitation,title:'Resuscitation Review',category:'AHA guideline review',description:guidelinesNote,type:'Review hub',keywords:'BLS ACLS PALS NRP neonatal'},
@@ -251,7 +254,7 @@ const catalog=[
 await page('/search/','Search','Search ParamedicsLab’s EMT study guides, practice tests, and cases.','<div class="wrap inner"><div class="page-heading"><h1>Search ParamedicsLab</h1><p>Find a guide, quiz, case, or post by topic.</p></div><div class="search-page">'+search()+'<p id="search-status" aria-live="polite"></p><div id="search-results" class="search-results"></div><noscript><p>Browse <a href="/study-guides/">study guides</a>, <a href="/practice-tests/">practice tests</a>, or <a href="/case-lab/">cases</a>.</p></noscript></div></div>',{index:false,data:catalog,script:'search.js'});
 await page('/about/','About','About ParamedicsLab and its original EMS education resources.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>Free EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
 await mkdir('dist/assets',{recursive:true});
-for(const file of ['site.css','player.js','order-practice.js','search.js','mark.svg','ambulance-training.webp']) await copyFile('src/'+file,'dist/assets/'+file);
+for(const file of ['site.css','player.js','order-practice.js','bank-player.js','search.js','mark.svg','ambulance-training.webp']) await copyFile('src/'+file,'dist/assets/'+file);
 const postImages=new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='image').map(block=>block.file)));
 postImages.delete('ambulance-training.webp');
 if(postImages.size){

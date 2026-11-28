@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {studyLevels, scopeModel} from './level-content.mjs';
+import {banksURL} from './practice-banks.mjs';
 
 const readData = async name => JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'));
 const trails = await readData('./connection-trails.json');
@@ -154,5 +155,5 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   }).join('');
   await page(termsURL,'EMS Terminology Flashcards','Practice medical prefixes, suffixes, and roots with reveal cards.',
     column(intro(toolsIndex,'EMS Terminology Flashcards','Say the meaning of the term out loud, then reveal the definition and word parts.')
-      +categoryNotes));
+      +'<p><a class="button secondary" href="'+banksURL+'medical-terminology/">Practice typing the terms</a></p>'+categoryNotes));
 }
