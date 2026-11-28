@@ -1,4 +1,6 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
+import {levelLabels as labels,validateBank} from './question-authoring.mjs';
+import {renderBankQuestions} from './bank-markup.mjs';
 
 const data = JSON.parse(await readFile(new URL('./practice-banks.json',import.meta.url),'utf8'));
 const ems = ['https://nasemso.org/wp-content/uploads/National-Model-EMS-Clinical-Guidelines_2022.pdf','NASEMSO National Model EMS Clinical Guidelines'];
@@ -10,7 +12,6 @@ const hemorrhage = ['https://www.merckmanuals.com/professional/gynecology-and-ob
 const neonatal = ['https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation/','AHA/AAP 2025 Neonatal Resuscitation'];
 
 export const banksURL = '/practice-tests/question-banks/';
-const labels = {emt:'EMT',aemt:'Advanced EMT',paramedic:'Paramedic'};
 const banks = [
   ['ems-foundations','EMS Foundations','emt','Review EMS systems, communications, crew safety, and medical oversight.','scene-size-up',[scope]],
   ['medical-terminology','Medical Terminology','emt','Type the medical term from its definition. Use the flashcards to review unfamiliar word parts.','',[scope]],
@@ -23,6 +24,17 @@ const banks = [
   ['paramedic-medical-reasoning','Paramedic Medical Reasoning','paramedic','Interpret complex respiratory, cardiovascular, neurologic, and metabolic findings.','paramedic-waveform-capnography',[ems,pals]],
   ['paramedic-obstetrics','Paramedic Obstetric Emergencies','paramedic','Explain decisions in severe hypertension, eclampsia, hemorrhage, and complicated delivery.','pregnancy-gynecologic-emergencies',[ems,obstetric,hemorrhage]]
 ].map(([slug,title,level,description,guide,refs])=>({slug,title,level,description,guide,refs,questions:data[slug] ?? []}));
+const authorDirectory = new URL('./question-banks/',import.meta.url);
+for(const file of (await readdir(authorDirectory)).filter(name=>name.endsWith('.json')).sort()){
+  try {
+    const bank = validateBank(JSON.parse(await readFile(new URL(encodeURIComponent(file),authorDirectory),'utf8')));
+    if(file!==bank.slug+'.json') throw new Error('The filename must match the bank URL name.');
+    if(banks.some(item=>item.slug===bank.slug)) throw new Error('This URL name is already in use.');
+    banks.push({...bank,refs:[]});
+  }catch(error){
+    throw new Error('Question bank '+file+'. '+error.message,{cause:error});
+  }
+}
 const bankURL = slug => banksURL+slug+'/';
 export const bankSearch = [
   {url:banksURL,title:'EMS Question Banks',category:'Practice tests',description:'Browse practice questions by study level and subject.',type:'Practice collection'},
@@ -35,36 +47,17 @@ export async function buildPracticeBanks({page, heading, breadcrumb, escape, sou
   const subtitles={emt:'EMT and shared foundations',aemt:'Advanced EMT',paramedic:'Paramedic'};
   await page(banksURL,'EMS Question Banks','Practice by subject at the EMT, Advanced EMT, or Paramedic level.',
     '<div class="wrap inner">'+breadcrumb('Practice Tests','/practice-tests/')+heading('EMS Question Banks','Choose a subject. Check scored answers as you go and compare your reasoning on open-response questions.')
+      +'<p><a class="inline-link" href="/study-tools/question-workshop/">Question Workshop for instructors</a></p>'
       +Object.keys(labels).map(level=>'<section class="home-resources" id="'+level+'"><div class="section-bar"><h2>'+subtitles[level]+'</h2></div>'+cards(level)+'</section>').join('')+'</div>');
 
   for(const bank of banks){
-    const gradedCount = bank.questions.filter(question=>question.type!=='open-review').length;
-    const revealed = question => '<p><strong>'+escape(Array.isArray(question.answer)?question.answer.join(', '):question.answer)+'</strong></p><p>'+escape(question.rationale)+'</p>';
-    const reveal = question => '<details class="study-reveal"><summary>Reveal the answer and rationale</summary>'+revealed(question)+'</details>';
-    const questions = bank.questions.map((question,index)=>{
-      const number = index+1;
-      const title = '<h2 id="question-'+number+'">Question '+number+'</h2>';
-      const prompt = '<p>'+escape(question.q)+'</p>';
-      if(question.type==='open-review') return '<section class="article-section bank-question">'+title+prompt+reveal(question)+'</section>';
-
-      const controlType = question.type==='multiple' ? 'checkbox' : 'radio';
-      const controls = question.type==='text'
-        ? '<label for="response-'+number+'">Your answer</label><input id="response-'+number+'" type="text" name="answer" autocomplete="off" required>'
-        : question.options.map((answer,choice)=>'<label><input type="'+controlType+'" name="answer" value="'+choice+'"> '+escape(answer)+'</label>').join('');
-      const choicesFallback = question.options ? '<ol class="study-list">'+question.options.map(answer=>'<li>'+escape(answer)+'</li>').join('')+'</ol>' : '';
-      return '<section class="article-section bank-question">'+title+prompt
-        +'<form hidden data-bank-question="'+index+'" aria-labelledby="question-'+number+'"><fieldset><legend>'+({multiple:'Select all that apply',text:'Type the term',single:'Choose one answer'}[question.type])+'</legend>'
-        +controls+'</fieldset><button type="submit" class="button secondary">Check answer</button><p class="bank-feedback" role="status"></p></form>'
-        +'<noscript>'+choicesFallback+reveal(question)+'</noscript></section>';
-    }).join('');
     const relatedGuide = bank.guide
       ? '<a class="inline-link" href="/study-guides/'+bank.guide+'/">Read the related study guide</a>'
-      : '<a class="inline-link" href="/study-tools/terminology/">Review the terminology flashcards</a>';
-    const progress = gradedCount ? '<p id="bank-progress" class="fine-print" hidden aria-live="polite"></p>' : '';
-    const body = '<div class="wrap inner"><article class="quiz-column">'+breadcrumb('Question Banks',banksURL)
+      : bank.slug==='medical-terminology' ? '<a class="inline-link" href="/study-tools/terminology/">Review the terminology flashcards</a>' : '';
+    const body = '<div class="wrap inner"><article class="quiz-column" data-question-bank>'+breadcrumb('Question Banks',banksURL)
       +heading(bank.title+' Question Bank',bank.description)+'<p class="fine-print">'+labels[bank.level]+' · '+bank.questions.length+' questions</p>'
-      +relatedGuide+progress+questions+sources(bank.refs)+'</article></div>';
-    const answers = bank.questions.map(question=>({type:question.type,options:question.options,answer:question.answer,rationale:question.rationale}));
-    await page(bankURL(bank.slug),bank.title+' Question Bank',bank.description,body,{data:{answers,gradedCount},script:'bank-player.js'});
+      +relatedGuide+renderBankQuestions(bank.questions,escape)+sources(bank.refs)+'</article></div>';
+    const questions = bank.questions.map(({type,options,answer,rationale})=>({type,options,answer,rationale}));
+    await page(bankURL(bank.slug),bank.title+' Question Bank',bank.description,body,{data:{questions},script:'bank-player.js'});
   }
 }
