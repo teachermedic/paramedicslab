@@ -68,7 +68,6 @@
 .bank-question input[type="text"]{width:100%;max-width:28rem;padding:.65rem;border:1px solid var(--line);border-radius:8px}
 .bank-question input:is([type="radio"],[type="checkbox"]){flex:none;accent-color:var(--green)}
 .bank-question .bank-feedback{margin-top:.7rem}
-#bank-progress{margin-top:1rem}
 
 .header-actions {
   display: flex;
@@ -124,4 +123,36 @@
   .header-actions { gap: .35rem; }
   .header-search { width: 44px; padding: 0; }
   .header-search span { display: none; }
+}
+
+.bank-findings {
+  background: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+}
+.bank-scenario {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-top: 1.5rem;
+  padding: clamp(.85rem, 3vw, 1.3rem);
+  background: var(--white);
+}
+.bank-findings { margin-bottom: .65rem; }
+.bank-next { margin-top: .65rem; }
+.bank-next[hidden] { display: none; }
+[data-bank-progress] { margin-top: 1rem; }
+.bank-question select {
+  border: 1px solid #a9bdaf;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+  padding: .6rem;
+}
+.bank-question select { flex: 1; max-width: 100%; }
+.bank-question select:focus-visible { outline: 3px solid #187d67; outline-offset: 3px; }
+@media(max-width:580px){
+  .bank-question fieldset label:has(select) { flex-direction: column; align-items: stretch; }
 }
