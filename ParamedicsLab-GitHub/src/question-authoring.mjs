@@ -2,6 +2,10 @@ export const levelLabels = {emt:'EMT', aemt:'Advanced EMT', paramedic:'Paramedic
 const questionColumns = ['type','prompt','choices','answer','rationale','scenario','findings'];
 const mediaColumns = ['image','image_alt','audio'];
 export const columns = [...questionColumns,...mediaColumns];
+export function validateTestLength(count){
+  if(count<30 || count>80) throw new Error('Practice tests need 30–80 questions. This bank has '+count+'.');
+}
+
 export const maxMediaBytes = 25 * 1024 * 1024;
 const imageExtensions = new Set(['jpg','jpeg','png','gif','webp','avif']);
 const audioExtensions = new Set(['mp3','wav','m4a','ogg']);

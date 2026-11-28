@@ -15,7 +15,7 @@ Start the [local Question Workshop](../../../README.md#create-questions-locally)
 | image_alt | A short description required when you attach an image |
 | audio | Optional audio filename, such as `breath-sounds.mp3` |
 
-Enter a title, a description, and the learner level in the workshop. Check the preview and download the bank as JSON. Upload that JSON into this folder on a GitHub branch and open a pull request so you can review the content before merging. The site build validates each file and adds it to Question Banks, search, and the sitemap automatically. The file name is the URL name shown in the workshop. Keep it when replacing a bank you published from the workshop.
+Enter a title, a description, and the learner level in the workshop. Check the preview and download the bank as JSON once it has 30–80 questions. Each scenario step counts as one question. Upload that JSON into this folder on a GitHub branch and open a pull request so you can review the content before merging. The site build validates each file and adds it to Question Banks, search, and the sitemap automatically. The file name is the URL name shown in the workshop. Keep it when replacing a bank you published from the workshop.
 
 For a media bank such as `assessment-practice.json`, place its attached files in `assessment-practice/` beside that JSON. For example, the full relative path for the matching image is `ParamedicsLab-GitHub/src/question-banks/assessment-practice/rhythm-strip.png`. Match the capitalization in the spreadsheet. Supported images are JPG, PNG, GIF, WebP, and AVIF. Supported audio files are MP3, WAV, M4A, and OGG. Each file can be up to 25 MiB.
 

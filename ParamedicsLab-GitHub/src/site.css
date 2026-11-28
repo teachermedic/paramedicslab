@@ -164,3 +164,12 @@
 }
 .bank-media-image { max-height: 32rem; border-radius: 8px; object-fit: contain; }
 .bank-media-audio { width: min(100%, 28rem); }
+
+.latest-articles { grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.case-briefing { margin-bottom: 1.35rem; }
+.case-briefing p + p,.case-briefing h3 { margin-top: .85rem; }
+.case-debrief { margin-block: 1.1rem; }
+.case-debrief p { margin-top: .6rem; }
+@media (max-width:700px) {
+  .latest-articles { grid-template-columns: 1fr; }
+}

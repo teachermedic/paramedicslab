@@ -16,7 +16,7 @@ Open [http://127.0.0.1:4174](http://127.0.0.1:4174) in your browser. The worksho
 2. Use one row per question. Enter `single` for one correct answer, `multiple` for select-all, or `order` for actions that must be sequenced.
 3. For an unfolding call, give consecutive rows the same scenario name and add the new findings to each step. Students answer each step before advancing.
 4. Paste the sheet with its headers or import a CSV or TSV file. Add a bank title, description, and study level, then preview it.
-5. Download the validated bank as JSON. Keep the original spreadsheet for future editing.
+5. Download the validated bank as JSON once it has 30–80 questions. Each scenario step counts as one question. Keep the original spreadsheet for future editing.
 
 To attach media, enter the exact filenames in the optional image and audio columns, add image descriptions, and select the original files in the workshop to preview them.
 
