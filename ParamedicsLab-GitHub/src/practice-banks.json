@@ -1,0 +1,1145 @@
+{
+  "ems-foundations": [
+    {
+      "q": "Accidental Death and Disability (1966) is famously known as:",
+      "type": "single",
+      "answer": [
+        "The White Paper"
+      ],
+      "rationale": "This paper identified accidental death as a 'neglected disease' and spurred EMS growth.",
+      "options": [
+        "The Orange Book",
+        "The White Paper",
+        "The EMS Charter",
+        "The NHTSA Guide"
+      ]
+    },
+    {
+      "q": "In SBAR, what does 'B' stand for?",
+      "type": "single",
+      "answer": [
+        "Background"
+      ],
+      "rationale": "SBAR = Situation, Background, Assessment, Recommendation.",
+      "options": [
+        "Basic Info",
+        "Background",
+        "Body System",
+        "Blood Pressure"
+      ]
+    },
+    {
+      "q": "Which lifting technique uses the legs and an upright back?",
+      "type": "single",
+      "answer": [
+        "Power lift"
+      ],
+      "rationale": "Use a stable stance, keep the load close, and coordinate with your crew. Plan the path and request lifting equipment or additional help when appropriate.",
+      "options": [
+        "Power lift",
+        "Deadlift",
+        "Shoulder lift",
+        "Power grip"
+      ]
+    },
+    {
+      "q": "Which level in the national EMS model adds peripheral IV access and selected advanced interventions to EMT practice?",
+      "type": "single",
+      "answer": [
+        "AEMT"
+      ],
+      "rationale": "The AEMT level includes peripheral IV access in the national model. State rules, training, and protocols govern field authorization.",
+      "options": [
+        "EMT",
+        "AEMT",
+        "Paramedic",
+        "EMR"
+      ]
+    },
+    {
+      "q": "Who provides physician medical oversight for an EMS agency?",
+      "type": "single",
+      "answer": [
+        "Medical Director"
+      ],
+      "rationale": "The medical director provides clinical oversight. The state establishes EMS scope, and agencies credential clinicians for local protocols.",
+      "options": [
+        "Nursing Supervisor",
+        "Fire Chief",
+        "Medical Director",
+        "Service Director"
+      ]
+    }
+  ],
+  "medical-terminology": [
+    {
+      "q": "What term describes a heart rate slower than expected for the patient’s age and context?",
+      "type": "text",
+      "answer": [
+        "Bradycardia"
+      ],
+      "rationale": "Bradycardia describes a slow heart rate. Age, baseline, symptoms, and perfusion determine the significance."
+    },
+    {
+      "q": "What term describes a heart rate faster than expected for the patient’s age and context?",
+      "type": "text",
+      "answer": [
+        "Tachycardia"
+      ],
+      "rationale": "Tachycardia describes a fast heart rate. Evaluate both the rhythm and the reason the rate is elevated."
+    },
+    {
+      "q": "Medical term for 'difficulty or labored breathing.'",
+      "type": "text",
+      "answer": [
+        "Dyspnea"
+      ],
+      "rationale": "Dys- (difficult) + -pnea (breathing)."
+    },
+    {
+      "q": "Medical term for 'the absence of breathing.'",
+      "type": "text",
+      "answer": [
+        "Apnea"
+      ],
+      "rationale": "A- (without) + -pnea (breathing)."
+    },
+    {
+      "q": "Medical term for 'vomiting blood.'",
+      "type": "text",
+      "answer": [
+        "Hematemesis"
+      ],
+      "rationale": "Hemat- (blood) + -emesis (vomiting)."
+    },
+    {
+      "q": "Medical term for 'blood in the urine.'",
+      "type": "text",
+      "answer": [
+        "Hematuria"
+      ],
+      "rationale": "Hemat- (blood) + -uria (urine)."
+    },
+    {
+      "q": "Medical term for 'enlargement of the liver.'",
+      "type": "text",
+      "answer": [
+        "Hepatomegaly"
+      ],
+      "rationale": "Hepat- (liver) + -megaly (enlarged)."
+    },
+    {
+      "q": "Medical term for 'inflammation of the gallbladder.'",
+      "type": "text",
+      "answer": [
+        "Cholecystitis"
+      ],
+      "rationale": "Chole- (bile) + cyst- (sac) + -itis (inflammation)."
+    },
+    {
+      "q": "Medical term for 'excessive sweating.'",
+      "type": "text",
+      "answer": [
+        "Diaphoresis"
+      ],
+      "rationale": "Diaphoresis describes sweating."
+    },
+    {
+      "q": "What term means blood within the pleural space?",
+      "type": "text",
+      "answer": [
+        "Hemothorax"
+      ],
+      "rationale": "A hemothorax is blood in the pleural space between the lung and chest wall."
+    },
+    {
+      "q": "Medical term for 'low levels of oxygen in the tissues.'",
+      "type": "text",
+      "answer": [
+        "Hypoxia"
+      ],
+      "rationale": "Hypo- (low) + oxia (oxygen)."
+    },
+    {
+      "q": "What term describes a blue or gray discoloration that can be associated with increased deoxygenated hemoglobin?",
+      "type": "text",
+      "answer": [
+        "Cyanosis"
+      ],
+      "rationale": "Cyanosis is an observable color change. Assess actual oxygenation and perfusion alongside the rest of the exam."
+    },
+    {
+      "q": "Medical term for 'a new surgical opening in the stomach.'",
+      "type": "text",
+      "answer": [
+        "Gastrostomy"
+      ],
+      "rationale": "Gastr- (stomach) + -stomy (new opening)."
+    },
+    {
+      "q": "Medical term for 'the muscle layer of the heart.'",
+      "type": "text",
+      "answer": [
+        "Myocardium"
+      ],
+      "rationale": "Myo- (muscle) + -cardium (heart)."
+    },
+    {
+      "q": "Medical term for 'any disease of the kidneys.'",
+      "type": "text",
+      "answer": [
+        "Nephropathy"
+      ],
+      "rationale": "Nephr- (kidney) + -pathy (disease)."
+    },
+    {
+      "q": "Medical term for 'excessive production of urine.'",
+      "type": "text",
+      "answer": [
+        "Polyuria"
+      ],
+      "rationale": "Poly- (many) + -uria (urine)."
+    },
+    {
+      "q": "Medical term for 'difficulty breathing when lying flat.'",
+      "type": "text",
+      "answer": [
+        "Orthopnea"
+      ],
+      "rationale": "Often seen in CHF patients."
+    },
+    {
+      "q": "Medical term for 'a respiratory rate that is slower than normal.'",
+      "type": "text",
+      "answer": [
+        "Bradypnea"
+      ],
+      "rationale": "Brady- (slow) + -pnea (breathing)."
+    },
+    {
+      "q": "Medical term for 'a respiratory rate that is faster than normal.'",
+      "type": "text",
+      "answer": [
+        "Tachypnea"
+      ],
+      "rationale": "Tachy- (fast) + -pnea (breathing)."
+    },
+    {
+      "q": "Medical term for 'excessive or profuse bleeding.'",
+      "type": "text",
+      "answer": [
+        "Hemorrhage"
+      ],
+      "rationale": "Hemo- (blood) + -rrhage (bursting forth)."
+    }
+  ],
+  "medical-emergencies": [
+    {
+      "q": "Shock caused by widespread vasodilation is categorized as:",
+      "type": "single",
+      "answer": [
+        "Distributive"
+      ],
+      "rationale": "Distributive shock involves loss of effective vascular tone and maldistribution of blood flow. Sepsis and anaphylaxis are examples.",
+      "options": [
+        "Cardiogenic",
+        "Obstructive",
+        "Hypovolemic",
+        "Distributive"
+      ]
+    },
+    {
+      "q": "A patient’s focal neurologic symptoms resolve after 45 minutes. What is the field priority?",
+      "type": "single",
+      "answer": [
+        "Arrange urgent stroke evaluation under local protocol"
+      ],
+      "rationale": "Both transient ischemic attack and ischemic stroke can present with improving symptoms. Record the last known well time, observed deficits, and when they resolved.",
+      "options": [
+        "Wait to document symptoms until they recur",
+        "Arrange urgent stroke evaluation under local protocol",
+        "Use the duration alone to diagnose a transient ischemic attack",
+        "Cancel transport because symptoms resolved"
+      ]
+    },
+    {
+      "q": "Abrupt severe chest or back pain with a new pulse or blood pressure difference raises concern for which emergency?",
+      "type": "single",
+      "answer": [
+        "Aortic Dissection"
+      ],
+      "rationale": "Acute aortic dissection is a time-sensitive consideration. Equal pulses or pressures do not exclude it. Use the full history and report your findings.",
+      "options": [
+        "Aortic Dissection",
+        "Kidney Stones",
+        "Gallstones",
+        "Heart Attack"
+      ]
+    },
+    {
+      "q": "Mittelschmerz refers to:",
+      "type": "single",
+      "answer": [
+        "Ovulation pain"
+      ],
+      "rationale": "Mittelschmerz describes midcycle pain associated with ovulation. Acute pelvic pain requires assessment for urgent causes, especially if severe or accompanied by poor perfusion.",
+      "options": [
+        "Endometriosis",
+        "Ovulation pain",
+        "Amenorrhea",
+        "PID"
+      ]
+    },
+    {
+      "q": "A sudden drop in cardiac output due to a massive Pulmonary Embolism (PE) is a classic example of which type of shock?",
+      "type": "open-review",
+      "answer": "Obstructive Shock.",
+      "rationale": "In obstructive shock, the heart is capable of pumping, but a mechanical obstruction prevents blood from flowing through the system."
+    }
+  ],
+  "trauma-and-environment": [
+    {
+      "q": "Which condition is associated with the classic combination of jugular venous distention, muffled heart sounds, and hypotension?",
+      "type": "single",
+      "answer": [
+        "Cardiac Tamponade"
+      ],
+      "rationale": "Cardiac tamponade can impair cardiac filling. The classic findings may be incomplete, so use the history, mechanism, examination, and trends.",
+      "options": [
+        "Commotio Cordis",
+        "Tension Pneumo",
+        "Cardiac Tamponade",
+        "Hemothorax"
+      ]
+    },
+    {
+      "q": "After blunt abdominal trauma, referred pain at the left shoulder raises concern for injury to which organ?",
+      "type": "single",
+      "answer": [
+        "Spleen"
+      ],
+      "rationale": "Blood irritating the diaphragm may produce pain referred to the shoulder. Consider splenic injury alongside other causes, and reassess perfusion.",
+      "options": [
+        "Liver",
+        "Spleen",
+        "Kidneys",
+        "Pancreas"
+      ]
+    },
+    {
+      "q": "Trauma 'Lethal Triad' contains: (Select all that apply)",
+      "type": "multiple",
+      "answer": [
+        "Acidosis",
+        "Coagulopathy",
+        "Hypothermia"
+      ],
+      "rationale": "Hypothermia, acidosis, and coagulopathy can worsen hemorrhage and reinforce each other. Limit heat loss, control accessible bleeding, and prioritize definitive care.",
+      "options": [
+        "Hypothermia",
+        "Hypertension",
+        "Acidosis",
+        "Coagulopathy"
+      ]
+    },
+    {
+      "q": "Which combination describes the classic Cushing triad associated with increased intracranial pressure?",
+      "type": "single",
+      "answer": [
+        "HTN, Bradycardia, Irregular Resp"
+      ],
+      "rationale": "Hypertension with widened pulse pressure, bradycardia, and irregular breathing can indicate advanced intracranial hypertension. The absence of the triad does not reassure after serious head injury.",
+      "options": [
+        "Hypotension, Tachycardia, Narrow Pulse Pressure",
+        "HTN, Bradycardia, Irregular Resp",
+        "HTN, Tachycardia, Rapid Resp",
+        "Hypotension, Bradycardia, JVD"
+      ]
+    },
+    {
+      "q": "Gas law for 'The Bends':",
+      "type": "single",
+      "answer": [
+        "Henry's"
+      ],
+      "rationale": "Gas solubility principle.",
+      "options": [
+        "Henry's",
+        "Dalton's",
+        "Charles's",
+        "Boyle's"
+      ]
+    },
+    {
+      "q": "Kinetic Energy formula:",
+      "type": "single",
+      "answer": [
+        "1/2 Mass x Velocity Squared"
+      ],
+      "rationale": "Velocity squared is key.",
+      "options": [
+        "Mass / Velocity",
+        "Mass x Velocity",
+        "1/2 Mass x Velocity Squared",
+        "Weight x Gravity"
+      ]
+    },
+    {
+      "q": "A moist, painful burn with redness and blisters is most consistent with which depth?",
+      "type": "single",
+      "answer": [
+        "Partial-thickness"
+      ],
+      "rationale": "Superficial partial-thickness burns often blister and remain painful. Depth may vary across the same injury and can evolve.",
+      "options": [
+        "Superficial",
+        "Partial-thickness",
+        "Full-thickness",
+        "Deep-thickness"
+      ]
+    },
+    {
+      "q": "After exertion in the heat, which new finding strongly raises concern for heat stroke?",
+      "type": "single",
+      "answer": [
+        "Altered Mental Status"
+      ],
+      "rationale": "Acute central nervous system dysfunction in the setting of heat exposure is concerning for heat stroke. Obtain a reliable core temperature when feasible and begin protocol-directed cooling without unnecessary delay.",
+      "options": [
+        "Altered Mental Status",
+        "Cramps",
+        "Tachycardia",
+        "Hot skin"
+      ]
+    },
+    {
+      "q": "Which distal pulse finding can appear late in acute compartment syndrome?",
+      "type": "single",
+      "answer": [
+        "Pulselessness"
+      ],
+      "rationale": "Compartment pressure can compromise local tissue perfusion while larger arterial pulses remain palpable. A palpable pulse does not exclude compartment syndrome.",
+      "options": [
+        "Pain",
+        "Pallor",
+        "Pulselessness",
+        "Paresthesia"
+      ]
+    },
+    {
+      "q": "Adult toes fanning out (sole stroke) is:",
+      "type": "single",
+      "answer": [
+        "Babinski's sign"
+      ],
+      "rationale": "Indicates upper motor neuron injury.",
+      "options": [
+        "Kehr's sign",
+        "Murphy's sign",
+        "Cushing's sign",
+        "Babinski's sign"
+      ]
+    },
+    {
+      "q": "What is spinal shock after a spinal cord injury?",
+      "type": "single",
+      "answer": [
+        "Temporary loss of reflexes"
+      ],
+      "rationale": "Spinal shock is a transient loss or depression of reflexes and other neurologic function below the lesion. Neurogenic shock describes a hemodynamic problem involving loss of sympathetic tone.",
+      "options": [
+        "Bradycardia",
+        "Paralysis",
+        "Neurogenic hypotension",
+        "Temporary loss of reflexes"
+      ]
+    },
+    {
+      "q": "Greenstick fracture population:",
+      "type": "single",
+      "answer": [
+        "Pediatric"
+      ],
+      "rationale": "Flexible bones.",
+      "options": [
+        "Athletes",
+        "Geriatric",
+        "Adult",
+        "Pediatric"
+      ]
+    },
+    {
+      "q": "Which findings are part of the classic six Ps of acute limb ischemia? Select all that apply.",
+      "type": "multiple",
+      "answer": [
+        "Pain",
+        "Paresthesia",
+        "Pulselessness",
+        "Pallor",
+        "Paralysis",
+        "Poikilothermia"
+      ],
+      "rationale": "Poikilothermia describes loss of temperature regulation, which can present as a cool limb. Assess and report sensory, motor, and circulatory findings together.",
+      "options": [
+        "Poikilothermia",
+        "Increased local warmth",
+        "Generalized itching",
+        "Pain",
+        "Paresthesia",
+        "Pulselessness",
+        "Pallor",
+        "Paralysis"
+      ]
+    }
+  ],
+  "obstetric-emergencies": [
+    {
+      "q": "Which placental condition classically presents with painless bleeding later in pregnancy?",
+      "type": "single",
+      "answer": [
+        "Placenta Previa"
+      ],
+      "rationale": "Placenta previa is one concern. The symptom pattern alone cannot establish the cause. Assess perfusion and arrange timely obstetric evaluation.",
+      "options": [
+        "Placenta Previa",
+        "Ectopic",
+        "Preeclampsia",
+        "Abruptio Placentae"
+      ]
+    },
+    {
+      "q": "Eclampsia differentiator:",
+      "type": "single",
+      "answer": [
+        "Seizures"
+      ],
+      "rationale": "Seizures mark eclampsia.",
+      "options": [
+        "Seizures",
+        "Edema",
+        "HTN",
+        "Proteinuria"
+      ]
+    },
+    {
+      "q": "What is suspected when the fetal head delivers but the shoulders fail to deliver with normal gentle assistance?",
+      "type": "single",
+      "answer": [
+        "Shoulder Dystocia"
+      ],
+      "rationale": "Shoulder dystocia is an obstetric emergency. Call for help, record the time, and use approved maneuvers within training and protocol.",
+      "options": [
+        "Prolapsed Cord",
+        "Nuchal Cord",
+        "Breech",
+        "Shoulder Dystocia"
+      ]
+    },
+    {
+      "q": "A patient with possible early pregnancy has pelvic pain, fainting, and pallor. Which life-threatening condition must be considered?",
+      "type": "open-review",
+      "answer": "Ruptured ectopic pregnancy with internal hemorrhage.",
+      "rationale": "Assess perfusion and arrange urgent transport; vaginal bleeding may not reflect the amount of internal bleeding."
+    },
+    {
+      "q": "Why is shoulder-tip pain concerning when accompanied by abdominal pain and dizziness in early pregnancy?",
+      "type": "open-review",
+      "answer": "It can indicate internal bleeding from a ruptured ectopic pregnancy.",
+      "rationale": "This symptom combination requires urgent evaluation rather than reassurance based on mild visible bleeding."
+    },
+    {
+      "q": "Late-pregnancy bleeding with abdominal pain and uterine tenderness raises concern for which placental complication?",
+      "type": "open-review",
+      "answer": "Placental abruption.",
+      "rationale": "The placenta separates before birth; the presentation differs from the classically painless bleeding of placenta previa."
+    },
+    {
+      "q": "Can a patient with suspected placental abruption lose substantial blood without heavy visible vaginal bleeding?",
+      "type": "open-review",
+      "answer": "Yes. Bleeding can be concealed behind the placenta.",
+      "rationale": "Assess overall perfusion and symptoms rather than estimating severity from visible blood alone."
+    },
+    {
+      "q": "A patient at 32 weeks has hypertension, severe headache, blurred vision, and upper abdominal pain. What should you suspect?",
+      "type": "open-review",
+      "answer": "Preeclampsia with severe features.",
+      "rationale": "These warning symptoms warrant urgent assessment and obstetric-capable care even before a seizure occurs."
+    },
+    {
+      "q": "Heavy bleeding after delivery occurs with a soft, poorly contracted uterus. Which cause is likely?",
+      "type": "open-review",
+      "answer": "Uterine atony.",
+      "rationale": "An inadequately contracted uterus fails to compress vessels at the placental attachment site."
+    },
+    {
+      "q": "Should vaginal packing be used by EMS to control postpartum bleeding?",
+      "type": "open-review",
+      "answer": "No. Do not place dressings inside the vagina.",
+      "rationale": "External perineal lacerations may receive direct pressure with sterile dressings; internal bleeding requires obstetric care."
+    },
+    {
+      "q": "The presenting part is visible at the vaginal opening and delivery appears imminent. What should the crew prepare for?",
+      "type": "open-review",
+      "answer": "An on-scene delivery with appropriate help and newborn-care equipment.",
+      "rationale": "Crowning and the overall delivery assessment guide preparation; do not attempt to delay birth by pushing the infant back."
+    },
+    {
+      "q": "After an out-of-hospital birth, should transport be delayed solely while waiting for the placenta?",
+      "type": "open-review",
+      "answer": "No. Do not wait for placental delivery to begin transport.",
+      "rationale": "Continue maternal and newborn assessment; bring the placenta for inspection if it delivers."
+    },
+    {
+      "q": "Which labor-history details help EMS judge whether birth may be imminent?",
+      "type": "open-review",
+      "answer": "Contraction timing, urge to push, membrane rupture, due date, and previous births.",
+      "rationale": "Combine history with examination for crowning rather than relying on a single contraction interval."
+    },
+    {
+      "q": "Why can a prolapsed umbilical cord rapidly threaten the fetus?",
+      "type": "open-review",
+      "answer": "Compression can interrupt blood flow and oxygen delivery through the cord.",
+      "rationale": "Treat suspected cord prolapse as time-sensitive and follow your local delivery, positioning, transport, and notification protocol."
+    },
+    {
+      "q": "Should a visible prolapsed umbilical cord be pushed back into the vagina?",
+      "type": "open-review",
+      "answer": "No. Do not attempt to replace the cord.",
+      "rationale": "Minimize cord handling, relieve compression using trained protocol-directed measures, and obtain urgent obstetric care."
+    },
+    {
+      "q": "Pelvic pain with fever and abnormal vaginal discharge suggests which gynecologic infection?",
+      "type": "open-review",
+      "answer": "Pelvic inflammatory disease (PID).",
+      "rationale": "PID involves the upper reproductive tract; symptoms require clinical evaluation, not a field diagnosis based on discharge alone."
+    },
+    {
+      "q": "Sudden lower abdominal pain with nausea and vomiting in an adolescent raises concern for which ovarian emergency?",
+      "type": "open-review",
+      "answer": "Adnexal or ovarian torsion.",
+      "rationale": "Twisting can compromise ovarian blood supply. Pain may be intermittent; urgent evaluation is needed."
+    },
+    {
+      "q": "Two weeks after birth, a patient reports chest pain and difficulty breathing. Is this routine postpartum discomfort?",
+      "type": "open-review",
+      "answer": "No. These are urgent maternal warning signs.",
+      "rationale": "Recent delivery remains relevant to emergency assessment; serious pregnancy-related complications can occur after discharge."
+    }
+  ],
+  "pediatric-emergencies": [
+    {
+      "q": "PAT Triangle components: (Select all that apply)",
+      "type": "multiple",
+      "answer": [
+        "Appearance",
+        "Work of Breathing",
+        "Circulation"
+      ],
+      "rationale": "Assess appearance, work of breathing, and circulation to the skin before a focused hands-on assessment.",
+      "options": [
+        "Circulation",
+        "BP",
+        "Appearance",
+        "Work of Breathing"
+      ]
+    },
+    {
+      "q": "A child with fever, drooling, and a tripod position shows signs of an upper airway emergency. Which condition belongs in the differential?",
+      "type": "single",
+      "answer": [
+        "Epiglottitis"
+      ],
+      "rationale": "Epiglottitis is one concern. Minimize agitation, assess ventilation, and follow pediatric airway guidance and the local protocol.",
+      "options": [
+        "Bronchiolitis",
+        "Croup",
+        "Epiglottitis",
+        "Asthma"
+      ]
+    },
+    {
+      "q": "Which condition often causes a barking cough and inspiratory stridor in a young child?",
+      "type": "single",
+      "answer": [
+        "Croup"
+      ],
+      "rationale": "Croup often presents with a barking cough. Assess work of breathing and air movement, and consider other causes of upper airway obstruction.",
+      "options": [
+        "Croup",
+        "Epiglottitis",
+        "Pneumonia",
+        "Pertussis"
+      ]
+    },
+    {
+      "q": "Sunken fontanelle sign:",
+      "type": "single",
+      "answer": [
+        "Dehydration"
+      ],
+      "rationale": "A sunken fontanelle supports the dehydration assessment but does not establish severity by itself; assess intake, urine output, mental status, and perfusion.",
+      "options": [
+        "Dehydration",
+        "Meningitis",
+        "Normal",
+        "ICP"
+      ]
+    },
+    {
+      "q": "What compression rate is recommended for infant and child CPR?",
+      "type": "open-review",
+      "answer": "100–120 compressions per minute.",
+      "rationale": "Allow full recoil and minimize interruptions."
+    },
+    {
+      "q": "What chest-compression depth is recommended for infants and children?",
+      "type": "open-review",
+      "answer": "At least one-third of the chest’s front-to-back diameter: about 4 cm in infants and 5 cm in children.",
+      "rationale": "Use an appropriate technique and reassess compression quality."
+    },
+    {
+      "q": "During two-rescuer infant or child CPR without an advanced airway, what compression-to-ventilation ratio is used?",
+      "type": "open-review",
+      "answer": "15:2.",
+      "rationale": "This applies to pediatric BLS, not a newly born infant receiving neonatal resuscitation at birth."
+    },
+    {
+      "q": "How often should rescue breaths be given to an infant or child with a pulse but inadequate breathing?",
+      "type": "open-review",
+      "answer": "One breath every 2–3 seconds, or 20–30 breaths per minute.",
+      "rationale": "Provide visible chest rise and reassess breathing and circulation."
+    },
+    {
+      "q": "Can a child be in shock while blood pressure is still normal for age?",
+      "type": "open-review",
+      "answer": "Yes. Compensated shock can preserve blood pressure.",
+      "rationale": "Tachycardia and impaired perfusion may precede hypotension; do not use normal pressure alone to exclude shock."
+    },
+    {
+      "q": "Which observations help assess the appearance component of the Pediatric Assessment Triangle?",
+      "type": "open-review",
+      "answer": "Tone, interaction, ability to be consoled, gaze, and speech or cry.",
+      "rationale": "Compare behavior with age expectations and the caregiver’s description of the child’s normal state."
+    },
+    {
+      "q": "Pallor, mottling, or cyanosis primarily affect which Pediatric Assessment Triangle component?",
+      "type": "open-review",
+      "answer": "Circulation to the skin.",
+      "rationale": "These visible findings help identify possible oxygenation or perfusion problems and prompt a focused assessment."
+    },
+    {
+      "q": "Nasal flaring and chest retractions indicate abnormality in which Pediatric Assessment Triangle component?",
+      "type": "open-review",
+      "answer": "Work of breathing.",
+      "rationale": "Look for increased effort and reassess promptly for deterioration."
+    },
+    {
+      "q": "What caregiver-reported changes support concern for dehydration in an infant with vomiting or diarrhea?",
+      "type": "open-review",
+      "answer": "Fewer wet diapers, reduced intake, a dry mouth, or fewer tears.",
+      "rationale": "Assess several findings together and include mental status, perfusion, and trend."
+    },
+    {
+      "q": "A dehydrated child becomes unusually sleepy with cool, discolored extremities. What does this suggest?",
+      "type": "open-review",
+      "answer": "Severe dehydration and possible impaired perfusion.",
+      "rationale": "Escalate assessment and care rather than treating the change as ordinary fatigue."
+    },
+    {
+      "q": "During a child’s convulsive seizure, should an object be placed in the mouth to prevent tongue swallowing?",
+      "type": "open-review",
+      "answer": "No. Never place an object in the mouth.",
+      "rationale": "Protect the child from injury and monitor breathing; a person does not swallow their tongue."
+    },
+    {
+      "q": "A toddler may have swallowed a button battery but currently looks well. Can evaluation wait for symptoms?",
+      "type": "open-review",
+      "answer": "No. Arrange immediate emergency evaluation and poison-center consultation.",
+      "rationale": "A lodged battery can rapidly injure the esophagus before obvious symptoms appear."
+    },
+    {
+      "q": "Should vomiting be induced after a suspected swallowed button battery?",
+      "type": "open-review",
+      "answer": "No. Do not induce vomiting.",
+      "rationale": "Follow poison-center and local EMS guidance without delaying emergency evaluation."
+    }
+  ],
+  "newborn-resuscitation": [
+    {
+      "q": "What compression-to-ventilation ratio is used for resuscitation at birth when neonatal compressions are indicated?",
+      "type": "single",
+      "answer": [
+        "3:1"
+      ],
+      "rationale": "Coordinated neonatal compressions use a 3:1 ratio. This is distinct from pediatric BLS CPR outside the immediate transition at birth.",
+      "options": [
+        "3:1",
+        "15:2",
+        "30:2",
+        "5:1"
+      ]
+    },
+    {
+      "q": "A newly born infant has a heart rate of 54/min after 30 seconds of ventilation that inflates the lungs. Which step is now indicated?",
+      "type": "single",
+      "answer": [
+        "Chest Compressions"
+      ],
+      "rationale": "Begin coordinated neonatal compressions with ventilation when heart rate remains below 60/min after 30 seconds of effective lung inflation. Chest movement helps establish that ventilation was effective.",
+      "options": [
+        "Chest Compressions",
+        "More O2",
+        "Continue PPV",
+        "Epi"
+      ]
+    },
+    {
+      "q": "A newborn is apneic or gasping, or has a heart rate below 100/min after initial steps. What is the priority?",
+      "type": "open-review",
+      "answer": "Prompt assisted ventilation.",
+      "rationale": "Effective lung inflation is central to neonatal resuscitation; do not delay ventilation while repeatedly stimulating."
+    },
+    {
+      "q": "What change best indicates that assisted ventilation is effective during neonatal resuscitation?",
+      "type": "open-review",
+      "answer": "A rising heart rate.",
+      "rationale": "Check chest movement, mask seal, and airway position if the heart rate does not improve."
+    },
+    {
+      "q": "What initial care supports a term newborn who is breathing well and has good tone?",
+      "type": "open-review",
+      "answer": "Dry, maintain warmth, and use monitored skin-to-skin contact when feasible.",
+      "rationale": "Keep the mouth and nose visible and continue observing breathing and temperature."
+    }
+  ],
+  "advanced-emt-physiology": [
+    {
+      "q": "If opioid-induced hypoventilation leads to acute CO₂ retention, which primary acid–base disturbance is expected?",
+      "type": "single",
+      "answer": [
+        "Respiratory Acidosis"
+      ],
+      "rationale": "Retained carbon dioxide raises hydrogen ion concentration and lowers pH. A particular patient can also have concurrent metabolic disturbances.",
+      "options": [
+        "Metabolic Acidosis",
+        "Respiratory Alkalosis",
+        "Respiratory Acidosis",
+        "Metabolic Alkalosis"
+      ]
+    },
+    {
+      "q": "Kussmaul respirations in DKA are an attempt to compensate for:",
+      "type": "single",
+      "answer": [
+        "Metabolic Acidosis"
+      ],
+      "rationale": "Deep respirations lower arterial CO₂ and partially compensate for the metabolic acidosis. The underlying metabolic problem still requires treatment.",
+      "options": [
+        "Metabolic Acidosis",
+        "Metabolic Alkalosis",
+        "Respiratory Acidosis",
+        "Hypoxemia"
+      ]
+    },
+    {
+      "q": "Which is the main extracellular chemical buffering system for blood?",
+      "type": "single",
+      "answer": [
+        "Bicarbonate"
+      ],
+      "rationale": "The bicarbonate–carbonic acid system buffers extracellular pH. The lungs and kidneys regulate its components.",
+      "options": [
+        "Bicarbonate",
+        "Phosphate",
+        "Hemoglobin",
+        "Protein"
+      ]
+    },
+    {
+      "q": "What is the normal pH range of human arterial blood?",
+      "type": "single",
+      "answer": [
+        "7.35 - 7.45"
+      ],
+      "rationale": "This narrow window is essential for cellular enzyme function.",
+      "options": [
+        "6.8 - 7.8",
+        "7.0 - 7.1",
+        "7.35 - 7.45",
+        "7.45 - 7.55"
+      ]
+    },
+    {
+      "q": "A COPD patient is retaining CO2. This results in an increase of which ion in the blood?",
+      "type": "single",
+      "answer": [
+        "Hydrogen"
+      ],
+      "rationale": "CO2 combines with water to form carbonic acid, which dissociates into Hydrogen ions.",
+      "options": [
+        "Sodium",
+        "Hydrogen",
+        "Bicarbonate",
+        "Potassium"
+      ]
+    },
+    {
+      "q": "Which organ system is responsible for the 'Long-term' compensation of acid-base imbalances?",
+      "type": "single",
+      "answer": [
+        "The Kidneys"
+      ],
+      "rationale": "The kidneys adjust pH by excreting or retaining Hydrogen and Bicarbonate.",
+      "options": [
+        "The Kidneys",
+        "The Liver",
+        "The Pancreas",
+        "The Lungs"
+      ]
+    },
+    {
+      "q": "The Bicarbonate Buffer System manages pH by balancing which two components?",
+      "type": "single",
+      "answer": [
+        "Carbon Dioxide and Bicarbonate"
+      ],
+      "rationale": "Lungs regulate CO2 and kidneys regulate Bicarbonate.",
+      "options": [
+        "Calcium and Magnesium",
+        "Oxygen and Nitrogen",
+        "Carbon Dioxide and Bicarbonate",
+        "Sodium and Potassium"
+      ]
+    },
+    {
+      "q": "What is the primary intracellular cation in the human body?",
+      "type": "open-review",
+      "answer": "Potassium (K+).",
+      "rationale": "Potassium is the major positive ion inside the cells."
+    },
+    {
+      "q": "A primary reduction in bicarbonate during lactic acidosis produces which type of acid–base disorder?",
+      "type": "open-review",
+      "answer": "Metabolic acidosis.",
+      "rationale": "Interpret lactate and pH in the full clinical context. A high lactate value alone does not establish the overall acid–base pattern."
+    },
+    {
+      "q": "What is the primary chemical buffer system used by the human body to maintain pH balance?",
+      "type": "open-review",
+      "answer": "The Bicarbonate Buffer System.",
+      "rationale": "Balances Carbonic Acid and Bicarbonate."
+    },
+    {
+      "q": "Low serum calcium levels (hypocalcemia) can lead to involuntary muscle spasms, a condition known as?",
+      "type": "open-review",
+      "answer": "Tetany.",
+      "rationale": "Calcium is necessary for proper muscle contraction."
+    },
+    {
+      "q": "List the components of Virchow's Triad.",
+      "type": "open-review",
+      "answer": "1. Venous Stasis, 2. Endothelial Injury, 3. Hypercoagulability.",
+      "rationale": "Understanding clotting risk factors."
+    },
+    {
+      "q": "Define 'Ventilation-Perfusion (V/Q) Mismatch'.",
+      "type": "open-review",
+      "answer": "Ventilation and blood flow are distributed unevenly across lung units.",
+      "rationale": "With pulmonary embolism, ventilation can continue in lung units receiving less blood flow. Other disorders can cause low ventilation relative to flow."
+    }
+  ],
+  "paramedic-medical-reasoning": [
+    {
+      "q": "New jugular venous distention and bilateral leg edema in a patient with chronic lung disease raises concern for which pattern?",
+      "type": "single",
+      "answer": [
+        "Right-Sided Heart Failure"
+      ],
+      "rationale": "Right-sided dysfunction can produce systemic venous congestion. Assess other causes and use the full exam and vital-sign trend.",
+      "options": [
+        "Right-Sided Heart Failure",
+        "Acute Bronchitis",
+        "Pneumothorax",
+        "Left-Sided Heart Failure"
+      ]
+    },
+    {
+      "q": "How can CPAP improve oxygenation in acute cardiogenic pulmonary edema?",
+      "type": "single",
+      "answer": [
+        "Recruits unstable alveoli and improves gas exchange"
+      ],
+      "rationale": "Positive airway pressure can improve alveolar recruitment, increase functional residual capacity, and change cardiac loading. Reassess breathing and perfusion, particularly blood pressure.",
+      "options": [
+        "Eliminates the need to reassess blood pressure",
+        "Reduces oxygen diffusion by collapsing alveoli",
+        "Recruits unstable alveoli and improves gas exchange",
+        "Directly increases hemoglobin concentration"
+      ]
+    },
+    {
+      "q": "Why can systemic complications worsen after a crushed limb is freed?",
+      "type": "single",
+      "answer": [
+        "Reperfusion can carry potassium and other products of muscle injury into the circulation"
+      ],
+      "rationale": "Crush injury can cause rhabdomyolysis and metabolic complications, including hyperkalemia. Coordinate with rescue and use the local crush injury protocol.",
+      "options": [
+        "All circulation remains blocked permanently",
+        "Release prevents muscle products from entering circulation",
+        "Reperfusion can carry potassium and other products of muscle injury into the circulation",
+        "Muscle injury immediately lowers potassium when pressure is removed"
+      ]
+    },
+    {
+      "q": "Which two pressures are used to calculate cerebral perfusion pressure?",
+      "type": "single",
+      "answer": [
+        "MAP and ICP"
+      ],
+      "rationale": "Cerebral perfusion pressure is approximated by mean arterial pressure minus intracranial pressure. Both circulation and intracranial pressure can change cerebral blood flow.",
+      "options": [
+        "BP and HR",
+        "EtCO2 and RR",
+        "GCS",
+        "MAP and ICP"
+      ]
+    },
+    {
+      "q": "With a severe head injury, a newly fixed, dilated pupil on one side may reflect compression of which structure?",
+      "type": "single",
+      "answer": [
+        "Oculomotor nerve compression"
+      ],
+      "rationale": "The oculomotor nerve carries parasympathetic fibers that constrict the pupil. Trauma or other causes can also produce unequal pupils, so reassess the full neurologic picture.",
+      "options": [
+        "Normal",
+        "Oculomotor nerve compression",
+        "Optic nerve damage",
+        "Sympathetic surge"
+      ]
+    },
+    {
+      "q": "A child has a heart rate below 60/min and poor perfusion despite oxygenation and ventilation. What is indicated?",
+      "type": "open-review",
+      "answer": "Begin CPR.",
+      "rationale": "Severe bradycardia with cardiopulmonary compromise can precede cardiac arrest; continue treating reversible causes."
+    },
+    {
+      "q": "A child’s convulsive seizure reaches five minutes. What is the significance?",
+      "type": "open-review",
+      "answer": "A continuous convulsive seizure lasting five minutes meets the operational time threshold for convulsive status epilepticus.",
+      "rationale": "Time the seizure, address immediate threats, and obtain protocol-directed care. Repeated seizures without recovery also warrant urgent assessment."
+    },
+    {
+      "q": "A child develops breathing difficulty and widespread hives after an allergen exposure. What is the first-line medication for suspected anaphylaxis?",
+      "type": "open-review",
+      "answer": "Intramuscular epinephrine, using the appropriate protocol-directed dose or device.",
+      "rationale": "Antihistamines do not replace epinephrine for anaphylaxis."
+    },
+    {
+      "q": "What vascular change contributes to distributive shock in sepsis?",
+      "type": "open-review",
+      "answer": "Loss of vascular tone and maldistribution of flow.",
+      "rationale": "Vascular leak, changes in microcirculatory flow, and myocardial dysfunction can contribute. Assess the response to treatment rather than assuming a single mechanism."
+    },
+    {
+      "q": "Describe the 'Shark Fin' waveform on a capnogram.",
+      "type": "open-review",
+      "answer": "A slanted expiratory upstroke and plateau produce a shark-fin appearance and can suggest expiratory airflow obstruction.",
+      "rationale": "Use the waveform with the breathing examination, timing, and circuit checks. The shape alone cannot determine the cause."
+    },
+    {
+      "q": "Differentiate between Decorticate and Decerebrate posturing.",
+      "type": "open-review",
+      "answer": "Decorticate posturing classically includes flexion of the arms, while decerebrate posturing includes extension of the arms.",
+      "rationale": "Abnormal posturing is a serious neurologic finding. Describe the actual response and whether it was spontaneous or elicited."
+    },
+    {
+      "q": "What is the clinical definition of Eclampsia?",
+      "type": "open-review",
+      "answer": "New-onset seizures in pregnancy or postpartum in the setting of a pregnancy-related hypertensive disorder, after considering alternative causes.",
+      "rationale": "A prior diagnosis of hypertension is not always documented. Consider eclampsia alongside other causes and report the obstetric timeline."
+    },
+    {
+      "q": "Explain the Frank-Starling Law of the Heart.",
+      "type": "open-review",
+      "answer": "Within a physiologic range, increased ventricular filling can increase the force of contraction and stroke volume.",
+      "rationale": "The response depends on ventricular function and loading. Increasing filling can worsen congestion without materially improving output in a failing heart."
+    },
+    {
+      "q": "How can impaired oxygen delivery during shock affect cellular energy production?",
+      "type": "open-review",
+      "answer": "Cells may rely more on glycolysis as oxidative energy production becomes limited.",
+      "rationale": "Lactate can rise from several mechanisms, including adrenergic stress and altered clearance. Interpret it with perfusion findings."
+    },
+    {
+      "q": "What is 'Cor Pulmonale'?",
+      "type": "open-review",
+      "answer": "Right ventricular structural or functional change due to pulmonary hypertension from lung disease or related disorders.",
+      "rationale": "The rise in pulmonary vascular load strains the right ventricle. Congestion and poor perfusion can follow as right heart function worsens."
+    },
+    {
+      "q": "Describe the pathophysiology of Rhabdomyolysis.",
+      "type": "open-review",
+      "answer": "Skeletal muscle breakdown releases intracellular contents such as myoglobin and potassium.",
+      "rationale": "Complications can include hyperkalemia and kidney injury. Consider the mechanism, timing, and clinical trend."
+    },
+    {
+      "q": "What is Aortic Stenosis murmur?",
+      "type": "open-review",
+      "answer": "Harsh systolic crescendo-decrescendo murmur at right 2nd ICS radiating to carotids.",
+      "rationale": "'SAD' triad: Syncope, Angina, Dyspnea."
+    },
+    {
+      "q": "What is Horner's Syndrome triad?",
+      "type": "open-review",
+      "answer": "Ptosis, Miosis, Anhidrosis.",
+      "rationale": "Sympathetic nerve interruption."
+    },
+    {
+      "q": "Why do ACE Inhibitors cause a dry cough?",
+      "type": "open-review",
+      "answer": "Accumulation of Bradykinin.",
+      "rationale": "ACE breaks down bradykinin in lungs."
+    },
+    {
+      "q": "What is the Anion Gap formula?",
+      "type": "open-review",
+      "answer": "Na+ - (Cl- + HCO3-)",
+      "rationale": "Differentiates causes of metabolic acidosis."
+    }
+  ],
+  "paramedic-obstetrics": [
+    {
+      "q": "Which blood-pressure readings are in the severe range during pregnancy or postpartum?",
+      "type": "open-review",
+      "answer": "Systolic at least 160 mm Hg OR diastolic at least 110 mm Hg.",
+      "rationale": "Either threshold is concerning. Reassess and obtain time-critical care under the local obstetric hypertension protocol."
+    },
+    {
+      "q": "Which medication is preferred for treating eclamptic seizures when authorized by protocol and provider scope?",
+      "type": "open-review",
+      "answer": "Magnesium sulfate.",
+      "rationale": "Support airway and ventilation, request appropriate advanced care, and follow the local treatment protocol."
+    },
+    {
+      "q": "What initial physical intervention can help control postpartum hemorrhage from uterine atony?",
+      "type": "open-review",
+      "answer": "Firm uterine fundal massage, according to training and protocol.",
+      "rationale": "Assess for shock and arrange urgent transport while performing indicated hemorrhage care."
+    },
+    {
+      "q": "What does the McRoberts maneuver involve during shoulder dystocia?",
+      "type": "open-review",
+      "answer": "Flexing the mother’s hips so the thighs move toward her abdomen.",
+      "rationale": "It changes pelvic geometry and is an initial maneuver when performed by trained clinicians under protocol."
+    },
+    {
+      "q": "Which type of pressure must be avoided during shoulder dystocia?",
+      "type": "open-review",
+      "answer": "Fundal pressure.",
+      "rationale": "Pressure on the uterine fundus can worsen impaction; trained teams may use suprapubic pressure with other approved maneuvers."
+    }
+  ]
+}
