@@ -146,9 +146,12 @@ function finish(expired=false) {
     const review=el('details');
     review.open=responses.get(i)!==q.correct;
     const answer=responses.has(i)?q.choices[responses.get(i)]:'Unanswered';
-    const link=el('a','Review the study guide','inline-link');
-    link.href=q.guide;
-    review.append(el('summary',q.prompt),el('p','Your answer: '+answer),el('p','Best answer: '+q.choices[q.correct]),el('p',q.rationale),link);
+    review.append(el('summary',q.prompt),el('p','Your answer: '+answer),el('p','Best answer: '+q.choices[q.correct]),el('p',q.rationale));
+    if(q.guide){
+      const link=el('a','Review the study guide','inline-link');
+      link.href=q.guide;
+      review.append(link);
+    }
     details.append(review);
   }
   const footer=el('div',null,'player-actions');

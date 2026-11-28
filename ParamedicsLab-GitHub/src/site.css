@@ -43,3 +43,23 @@
 @media(max-width:1050px){.nav-row{flex-wrap:wrap;column-gap:.8rem;row-gap:.25rem;padding:.6rem 0}.main-nav{order:3;flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;gap:0 .9rem}}
 @media(max-width:650px){.shared-grid{grid-template-columns:1fr}}
 .destination .track-level{margin-top:.45rem;font-size:.85rem;font-weight:700;color:var(--green)}
+
+.guide-contents{margin:1.5rem 0;padding:1.15rem 1.4rem;border:1px solid var(--line);border-radius:14px;background:#f3f6ee}
+.guide-contents h2{margin:0}
+.guide-contents ul{margin-bottom:0}
+.trail-step{padding:1rem 0;border-bottom:1px solid var(--line)}
+.trail-step:last-of-type{margin-bottom:1.5rem}
+.study-question{margin:1rem 0;padding:1rem 1.15rem;background:#f3f6ee;border-radius:12px}
+.study-question>p:first-child,.study-reveal p:last-child{margin:0}
+.study-reveal{padding:.75rem 1rem;margin:.75rem 0;border:1px solid var(--line);border-radius:10px;background:white}
+.study-reveal summary{font-weight:700;cursor:pointer}
+.study-reveal summary+*:not(summary){margin-top:.65rem}
+.order-practice:not([hidden]){display:grid;gap:1rem;margin:1.5rem 0}
+.order-practice label{display:grid;gap:.35rem;font-weight:700}
+.order-practice select{width:100%;min-width:0;padding:.6rem;font:inherit;border:1px solid var(--line);border-radius:8px;color:inherit;background:white}
+.order-practice .button{justify-self:start}
+.order-practice [role="status"]{margin:0}
+.track-objectives .button{margin:.2rem .3rem .2rem 0}
+.trail-sketch{display:block;width:100%;max-width:34rem;height:auto;margin:1rem auto;color:var(--green)}
+.trail-sketch text{fill:currentColor;stroke:none;text-anchor:middle;font-size:13px;font-family:var(--sans)}
+.trail-sketch .note{font-size:12px}

@@ -1,0 +1,2856 @@
+[
+  {
+    "slug": "mitochondria-heart-failure",
+    "title": "Mitochondria → Heart Failure",
+    "subtitle": "How cellular energy connects to a struggling heart.",
+    "intro": "Follow energy from a heart muscle cell to organ function and patient findings. This is one contributing pathway: heart failure also involves pressure, structure, valves, and other causes.",
+    "case": "A patient with a history of heart failure becomes breathless walking across the room and reports needing extra pillows to sleep. Use the trail to connect the findings to physiology.",
+    "caution": "Heart failure can occur with reduced or preserved ejection fraction. Symptoms do not identify mitochondrial dysfunction in an individual patient.",
+    "sources": [
+      {
+        "label": "JCI · Mitochondrial dysfunction in heart failure",
+        "url": "https://www.jci.org/articles/view/120849",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "NHLBI · Heart failure overview",
+        "url": "https://www.nhlbi.nih.gov/health/heart-failure",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "NHLBI · Heart failure causes",
+        "url": "https://www.nhlbi.nih.gov/health/heart-failure/causes",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "NHLBI · Heart failure symptoms",
+        "url": "https://www.nhlbi.nih.gov/health/heart-failure/symptoms",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "Acute heart failure: differential diagnosis and treatment (2023)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10132568/",
+        "kind": "Peer-reviewed clinical review"
+      },
+      {
+        "label": "Nitrates as a Treatment of Acute Heart Failure (2017)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5490950/",
+        "kind": "Peer-reviewed treatment review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mitochondria",
+        "lead": "Meet the cell’s energy machinery.",
+        "levels": {
+          "emt": "Mitochondria are structures inside cells that help turn nutrients and oxygen into usable energy.",
+          "aemt": "Heart muscle works continuously, so its cells contain many mitochondria.",
+          "paramedic": "Oxidative metabolism supplies most cardiac ATP. Mitochondria also participate in calcium regulation and cellular signaling."
+        },
+        "question": "Why do heart muscle cells need a steady energy supply?",
+        "answers": [
+          "They continuously contract and relax.",
+          "They only work during exercise.",
+          "They store all energy for later."
+        ],
+        "correct": 0,
+        "feedback": "A beating heart repeatedly spends energy, even at rest.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "ATP",
+        "lead": "Energy supports both squeeze and release.",
+        "levels": {
+          "emt": "ATP is usable cellular energy. Heart muscle needs it to contract and relax.",
+          "aemt": "Energy also powers pumps that move calcium, helping each heartbeat reset.",
+          "paramedic": "ATP supports cross-bridge cycling and calcium reuptake into the sarcoplasmic reticulum; relaxation requires energy too."
+        },
+        "question": "Which part of a heartbeat needs energy?",
+        "answers": [
+          "Only contraction.",
+          "Both contraction and relaxation.",
+          "Only a fast heartbeat."
+        ],
+        "correct": 1,
+        "feedback": "Relaxation is an active process, not just stopping contraction.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "Cellular stress",
+        "lead": "Energy is part of a larger system.",
+        "levels": {
+          "emt": "Disrupted cellular energy can contribute to heart muscle that pumps or fills poorly.",
+          "aemt": "Energy supply, calcium handling, and oxidative stress can become disrupted together.",
+          "paramedic": "Mitochondrial dysfunction can promote maladaptive signaling and cell injury. Heart failure is more complex than simply running out of ATP."
+        },
+        "question": "Does mitochondrial dysfunction explain every case of heart failure?",
+        "answers": [
+          "Yes, it is the only cause.",
+          "Yes, symptoms prove it.",
+          "No, it is one contributing mechanism."
+        ],
+        "correct": 2,
+        "feedback": "A useful connection is not a universal explanation.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "Heart function",
+        "lead": "A problem with pumping, filling, or both.",
+        "levels": {
+          "emt": "A heart may be too weak to pump well or too stiff to fill properly.",
+          "aemt": "Heart failure can involve impaired contraction or impaired filling, even when ejection fraction is preserved.",
+          "paramedic": "Reduced ejection fraction and preserved ejection fraction describe different patterns; both can involve elevated filling pressures and inadequate effective circulation."
+        },
+        "question": "Can a patient have heart failure with preserved ejection fraction?",
+        "answers": [
+          "Yes, filling dysfunction can still matter.",
+          "No, all heart failure requires a low value.",
+          "Only when the heart stops."
+        ],
+        "correct": 0,
+        "feedback": "A preserved proportion ejected does not guarantee normal filling or pressures.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Two branches",
+        "lead": "Think flow AND pressure.",
+        "levels": {
+          "emt": "Reduced effective circulation can contribute to fatigue. Fluid congestion can make breathing difficult.",
+          "aemt": "Left-sided congestion can raise pressure in the lung circulation, while systemic congestion can cause swelling.",
+          "paramedic": "Elevated pulmonary venous pressure can favor fluid movement into lung tissue. Congestion and reduced forward flow may coexist."
+        },
+        "question": "Which branch helps explain breathlessness with lung congestion?",
+        "answers": [
+          "More mitochondrial size.",
+          "Elevated pressure and fluid accumulation.",
+          "A normal heart stopping briefly."
+        ],
+        "correct": 1,
+        "feedback": "Trace congestion through pressures, rather than assuming all symptoms come from low output.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Patient findings",
+        "lead": "Bring the science back to assessment.",
+        "levels": {
+          "emt": "Heart failure can cause breathlessness, trouble lying flat, or swelling. Assess breathing and perfusion and arrange care.",
+          "aemt": "Compare breathing effort, oxygenation, perfusion, and changes over time. Look for other possible causes.",
+          "paramedic": "Integrate the clinical picture rather than assigning a molecular cause from symptoms. Assess oxygenation, ventilation, perfusion, and reassessment trends."
+        },
+        "question": "Do extra pillows and breathlessness establish the cellular cause?",
+        "answers": [
+          "Yes, they prove an ATP deficiency.",
+          "Yes, no further assessment is needed.",
+          "No, they guide assessment but do not establish the cause."
+        ],
+        "correct": 2,
+        "feedback": "Patient findings support a differential; they do not reveal mitochondrial function.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "emtStops": [
+      1,
+      3,
+      6
+    ],
+    "treatment": {
+      "emt": "Recognize breathlessness, difficulty lying flat, and possible poor perfusion. Support ABCs, provide indicated oxygen and protocol-authorized care, and arrange transport. Symptoms do not reveal mitochondrial function.",
+      "aemt": "Connect impaired pumping or filling to congestion and circulation. Reassess breathing effort, oxygenation, and perfusion after support. Positive-pressure support can help selected patients but requires attention to blood pressure and contraindications.",
+      "paramedic": "Prehospital: distinguish hypertensive pulmonary edema from hypotensive pump failure. CPAP can recruit lung units and reduce left-ventricular transmural pressure, improving oxygenation and reducing afterload. It also reduces venous return; reassess for hypotension and inadequate perfusion. Protocol-directed nitrates can reduce cardiac loading in appropriately selected patients, but vasodilation may worsen an already preload-dependent or hypotensive circulation.\nDefinitive care: acute congestion may involve fluid redistribution as well as excess total volume. Diuresis is appropriate when volume overload contributes, with monitoring of kidney function and electrolytes. Treat ischemia, dysrhythmia, or other triggers when present. Oxygenation, respiratory effort, blood pressure, mental status, and treatment response should guide repeated assessment. A patient with pulmonary edema and shock needs a different strategy from one with severe hypertension. These therapies improve loading conditions and organ perfusion; they are not direct evidence that mitochondrial ATP production has recovered."
+    },
+    "advanced": {
+      "question": "Why can CPAP help pulmonary edema yet worsen a hypotensive circulation?",
+      "answers": [
+        "It can reduce LV afterload but also reduce venous return.",
+        "It always increases both preload and arterial pressure.",
+        "It directly repairs mitochondrial DNA."
+      ],
+      "correct": 0,
+      "feedback": "Positive intrathoracic pressure changes cardiac loading in two directions. Reassess oxygenation and perfusion rather than assuming respiratory improvement guarantees hemodynamic tolerance."
+    },
+    "treatmentRefs": [
+      5,
+      6
+    ],
+    "complaints": [
+      "dyspnea",
+      "chest-discomfort"
+    ],
+    "group": "Inside the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 200\" role=\"img\" aria-label=\"Sketch connecting mitochondria, heart function, and patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"123\" cy=\"91\" rx=\"84\" ry=\"46\" transform=\"rotate(-12 123 91)\"/><path d=\"M65 103Q66 74 79 76Q90 77 87 103Q89 117 101 99Q110 78 109 65Q123 49 127 82Q131 115 144 111Q154 107 151 71Q158 52 168 70Q176 82 177 92Q183 101 187 77\"/><path d=\"M215 90h45m-9-7 9 7-9 7\"/><path d=\"M298 76c-26-33-63 12 5 58 66-52 24-87-5-58Z\"/><path d=\"M349 91h38m-9-7 9 7-9 7\"/><path d=\"M431 64v30m0-8c-44-45-45 54-23 54 18 0 23-9 23-25m0-29c44-45 45 54 23 54-18 0-23-9-23-25\"/><text x=\"122\" y=\"176\">Mitochondria</text><text x=\"301\" y=\"176\">Heart function</text><text x=\"431\" y=\"176\">Patient findings</text><text x=\"242\" y=\"44\" class=\"note\">contributes to</text><text x=\"377\" y=\"44\" class=\"note\">connect to</text></g></svg>"
+  },
+  {
+    "slug": "airway-resistance-asthma",
+    "title": "Airway Resistance → Asthma",
+    "subtitle": "From a narrowing airway to the work of breathing.",
+    "intro": "Follow airway narrowing into airflow limitation and the patient’s breathing effort. The goal is to explain what you assess, not to diagnose asthma from a single sound.",
+    "case": "A patient with asthma is struggling to speak in full sentences. During reassessment, wheezing becomes quieter but the patient becomes drowsier. Has the patient improved?",
+    "caution": "Less wheezing can mean improvement or dangerously reduced airflow. Interpret sounds alongside air movement, effort, speech, oxygenation, and mental status.",
+    "sources": [
+      {
+        "label": "NHLBI · What is asthma?",
+        "url": "https://www.nhlbi.nih.gov/health/asthma",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "NHLBI · Asthma attacks",
+        "url": "https://www.nhlbi.nih.gov/health/asthma/attacks",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "NHLBI · Asthma symptoms",
+        "url": "https://www.nhlbi.nih.gov/health/asthma/symptoms",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "GINA · 2026 strategy report",
+        "url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf",
+        "kind": "International clinical strategy report (2026)"
+      },
+      {
+        "label": "Corticosteroids in the treatment of acute asthma (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4166064/",
+        "kind": "Peer-reviewed treatment review"
+      },
+      {
+        "label": "Critical Care Management of Severe Asthma Exacerbations (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10856115/",
+        "kind": "Peer-reviewed physiology and treatment review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The airway",
+        "lead": "A pathway for moving air.",
+        "levels": {
+          "emt": "Air travels through tubes in the lungs. Open airways allow air to move in and out.",
+          "aemt": "Asthma affects the conducting airways; narrowing can interfere particularly with breathing out.",
+          "paramedic": "Airflow limitation in asthma reflects changes in airway caliber, with variability over time."
+        },
+        "question": "What does an airway primarily provide?",
+        "answers": [
+          "A route for air movement.",
+          "A place to produce insulin.",
+          "A direct measure of cardiac output."
+        ],
+        "correct": 0,
+        "feedback": "The tube must remain open enough for air movement.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Narrowing",
+        "lead": "More than one change can shrink the space.",
+        "levels": {
+          "emt": "During an attack, airway tightening and swelling make it harder to move air.",
+          "aemt": "Inflammation, airway muscle contraction, and mucus can contribute to obstruction.",
+          "paramedic": "Bronchoconstriction, mucosal edema, and secretions can act together; a bronchodilator addresses muscle constriction rather than every mechanism."
+        },
+        "question": "Which combination can narrow airways?",
+        "answers": [
+          "Only a fast heart rate.",
+          "Tightening, swelling, and mucus.",
+          "Only low blood glucose."
+        ],
+        "correct": 1,
+        "feedback": "Asthma obstruction is not always a single change.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Resistance",
+        "lead": "A smaller passage makes airflow harder.",
+        "levels": {
+          "emt": "Narrowed airways resist airflow, so breathing requires more effort.",
+          "aemt": "Greater resistance means more pressure is needed to move air through the narrowed passage.",
+          "paramedic": "Airflow limitation increases respiratory workload. A simple tube analogy helps, but real airways are branching and dynamically changing."
+        },
+        "question": "What happens when an airway narrows?",
+        "answers": [
+          "Breathing always becomes effortless.",
+          "Air can only move faster.",
+          "Moving air generally requires more effort."
+        ],
+        "correct": 2,
+        "feedback": "Follow the physical obstruction to the work needed to breathe.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Exhalation",
+        "lead": "Getting air out can become difficult.",
+        "levels": {
+          "emt": "A patient may have trouble breathing out and may wheeze.",
+          "aemt": "Obstruction can prolong exhalation; the patient may not empty the lungs fully before the next breath.",
+          "paramedic": "Expiratory airflow limitation can cause gas trapping. Consider expiratory time and ventilation as well as oxygen saturation."
+        },
+        "question": "Why does the outward part of a breath matter?",
+        "answers": [
+          "Obstruction can limit lung emptying.",
+          "It never changes in asthma.",
+          "Oxygen saturation measures it completely."
+        ],
+        "correct": 0,
+        "feedback": "Breathing assessment includes how air leaves the lungs.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Patient findings",
+        "lead": "Listen to more than the wheeze.",
+        "levels": {
+          "emt": "Look for breathing effort, limited speech, and difficulty breathing, not just a wheezing sound.",
+          "aemt": "Assess air movement and mental status alongside respiratory rate and oxygenation.",
+          "paramedic": "Drowsiness, confusion, or a silent chest can indicate a life-threatening exacerbation. Wheeze intensity alone does not grade severity."
+        },
+        "question": "Which finding is especially concerning?",
+        "answers": [
+          "A quieter room.",
+          "Drowsiness with very poor air movement.",
+          "A history of asthma without symptoms."
+        ],
+        "correct": 1,
+        "feedback": "Reduced airflow and altered mental status require urgent attention.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Reassessment",
+        "lead": "Quiet is not automatically better.",
+        "levels": {
+          "emt": "Quieter wheezing with worsening alertness is concerning, not reassuring.",
+          "aemt": "Compare the whole assessment before and after care; worsening effort or air movement changes the interpretation.",
+          "paramedic": "Evaluate the trajectory of ventilation and fatigue. A quieter chest with deteriorating mental status may reflect worsening airflow."
+        },
+        "question": "In the opening case, what does quieter wheezing prove?",
+        "answers": [
+          "Complete recovery.",
+          "That assessment can stop.",
+          "Nothing by itself; worsening drowsiness is concerning."
+        ],
+        "correct": 2,
+        "feedback": "Interpret the sound in context and reassess the patient.",
+        "refs": [
+          4
+        ]
+      }
+    ],
+    "emtStops": [
+      1,
+      3,
+      6
+    ],
+    "treatment": {
+      "emt": "Recognize increased work of breathing, prolonged exhalation, and worsening ability to speak. Support ABCs, assist with authorized bronchodilator care, and reassess. Very little air movement in a distressed patient can indicate severe obstruction.",
+      "aemt": "Bronchospasm, swelling, and mucus can all narrow airways. A bronchodilator relaxes smooth muscle but does not rapidly reverse every cause of narrowing. Reassess air movement, work of breathing, and mental status; follow escalation protocols.",
+      "paramedic": "Prehospital: an inhaled beta-2 agonist increases signaling that relaxes airway smooth muscle; ipratropium addresses a different bronchoconstrictor pathway in selected acute care. Systemic corticosteroids reduce inflammatory activity over hours, rather than acting as an immediate substitute for bronchodilation. Selected severe exacerbations may warrant protocol-directed magnesium or other escalation.\nVentilation: severe obstruction slows exhalation. Assisted breaths delivered before adequate emptying can increase dynamic hyperinflation and intrinsic PEEP. Rising intrathoracic pressure can reduce venous return and worsen hypotension. When ventilation is required, allow sufficient expiratory time and reassess chest movement, pressure, ventilation, oxygenation, and hemodynamics under local protocols. A quieter chest in an exhausted patient may mean falling airflow rather than recovery. Hospital care continues treatment of inflammation and obstruction and evaluates complications. Match the intervention to the mechanism and the trajectory, not wheeze loudness alone."
+    },
+    "advanced": {
+      "question": "An obstructed patient develops hypotension during rapid assisted ventilation. What mechanism should be considered?",
+      "answers": [
+        "Incomplete exhalation and dynamic hyperinflation can reduce venous return.",
+        "Rapid breaths always eliminate air trapping.",
+        "A quieter chest always proves bronchodilation."
+      ],
+      "correct": 0,
+      "feedback": "Severe obstruction delays emptying. Air trapping can increase intrathoracic pressure and impair filling; reassess ventilation timing and the full clinical picture."
+    },
+    "treatmentRefs": [
+      4,
+      5,
+      6
+    ],
+    "complaints": [
+      "dyspnea"
+    ],
+    "group": "Beyond the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 200\" role=\"img\" aria-label=\"Sketch comparing open and narrowed airways\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"115\" cy=\"91\" r=\"53\"/><circle cx=\"115\" cy=\"91\" r=\"36\"/><path d=\"M181 91h56m-9-7 9 7-9 7\"/><circle cx=\"304\" cy=\"91\" r=\"53\"/><path d=\"M304 70c25-9 28 27 8 38-25 8-37-23-8-38Z\"/><path d=\"M363 91h34m-9-7 9 7-9 7\"/><path d=\"M429 60v41m0-19c-37-34-35 55-17 55 12 0 17-11 17-24m0-31c37-34 35 55 17 55-12 0-17-11-17-24\"/><text x=\"115\" y=\"176\">Open airway</text><text x=\"304\" y=\"176\">Narrowed airway</text><text x=\"431\" y=\"176\">Breathing effort</text></g></svg>"
+  },
+  {
+    "slug": "insulin-ketoacidosis",
+    "title": "Insulin → Diabetic Ketoacidosis",
+    "subtitle": "Two connected branches: ketones and water loss.",
+    "intro": "Connect insufficient insulin action to excess ketones and dehydration. Follow both branches to understand why blood glucose alone does not explain the whole emergency.",
+    "case": "A patient with diabetes has vomiting, thirst, frequent urination, and unusually deep breathing. A glucose reading is one clue; which other mechanisms could explain the presentation?",
+    "caution": "DKA can occur without markedly elevated glucose, including with SGLT2 inhibitor use. Confirmation requires ketone and acid-base assessment, not a glucose reading alone.",
+    "sources": [
+      {
+        "label": "NIDDK · Diabetes symptoms and causes",
+        "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+        "kind": "Official clinical overview"
+      },
+      {
+        "label": "CDC · Diabetic ketoacidosis",
+        "url": "https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html",
+        "kind": "Clinical reference"
+      },
+      {
+        "label": "ADA/EASD and partner societies · 2024 consensus report",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+        "kind": "Peer-reviewed clinical consensus (2024)"
+      },
+      {
+        "label": "Effects of diabetic ketoacidosis in the respiratory system (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347653/",
+        "kind": "Peer-reviewed physiology review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Insulin",
+        "lead": "A signal that helps regulate fuel use.",
+        "levels": {
+          "emt": "Insulin helps the body use glucose and regulates how fuel is handled.",
+          "aemt": "Insulin supports glucose uptake in muscle and fat and helps restrain excess glucose production.",
+          "paramedic": "Insulin regulates substrate use; its actions extend beyond glucose entry into insulin-sensitive tissues."
+        },
+        "question": "Is insulin only relevant to a number on the meter?",
+        "answers": [
+          "No, it regulates how the body handles fuel.",
+          "Yes, it has no other effects.",
+          "Yes, it only changes thirst."
+        ],
+        "correct": 0,
+        "feedback": "Start with the hormone’s function, not just the measurement.",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "title": "Insufficient action",
+        "lead": "The fuel balance shifts.",
+        "levels": {
+          "emt": "Too little effective insulin can lead to high blood glucose and increased fat use.",
+          "aemt": "Illness or interrupted insulin delivery can precipitate this imbalance.",
+          "paramedic": "Insulin deficiency and increased counterregulatory hormones promote hepatic glucose production and lipolysis."
+        },
+        "question": "Which situation can help trigger DKA?",
+        "answers": [
+          "A normal insulin response.",
+          "Illness or interrupted insulin delivery.",
+          "Normal digestion alone."
+        ],
+        "correct": 1,
+        "feedback": "Ask about illness, medications, and insulin delivery.",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "title": "Ketones",
+        "lead": "Follow the acid branch.",
+        "levels": {
+          "emt": "Too little insulin can lead to ketone acids and high glucose with water loss: diabetic ketoacidosis.",
+          "aemt": "Ketone production links the fuel problem to metabolic acidosis.",
+          "paramedic": "Hepatic ketogenesis increases; ketonemia and metabolic acidosis distinguish DKA from uncomplicated hyperglycemia."
+        },
+        "question": "What connects fat breakdown to DKA’s acid problem?",
+        "answers": [
+          "Loss of wheezing.",
+          "Normal airway resistance.",
+          "Excess ketone production."
+        ],
+        "correct": 2,
+        "feedback": "Ketoacidosis involves ketones and acid-base disturbance.",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "title": "Water loss",
+        "lead": "Follow the glucose branch.",
+        "levels": {
+          "emt": "High blood glucose can cause glucose and water loss in urine, contributing to dehydration.",
+          "aemt": "Frequent urination and thirst can reflect this water loss.",
+          "paramedic": "Glycosuria causes osmotic diuresis with water and electrolyte losses; serum potassium may not reflect total-body stores."
+        },
+        "question": "How can high glucose contribute to dehydration?",
+        "answers": [
+          "Glucose in urine promotes water loss.",
+          "Glucose always prevents urination.",
+          "It closes the airway."
+        ],
+        "correct": 0,
+        "feedback": "Trace glucose through the kidney to fluid loss.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Patient findings",
+        "lead": "Both branches reach the bedside.",
+        "levels": {
+          "emt": "Vomiting, thirst, and fast, deep breathing can occur in DKA.",
+          "aemt": "Deep breathing can be a response to metabolic acidosis; assess it in the whole clinical picture.",
+          "paramedic": "Respiratory compensation increases carbon dioxide elimination. Acidosis and volume depletion can coexist."
+        },
+        "question": "Why might a patient with DKA breathe deeply?",
+        "answers": [
+          "It proves asthma.",
+          "It can help compensate for metabolic acidosis.",
+          "It means the glucose must be normal."
+        ],
+        "correct": 1,
+        "feedback": "Do not automatically label every breathing change as a primary lung problem.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Reasoning",
+        "lead": "A meter reading is one part of the story.",
+        "levels": {
+          "emt": "DKA may cause dehydration, vomiting, and deep rapid breathing. Support ABCs and arrange urgent care.",
+          "aemt": "Consider the history and patient findings; laboratory assessment establishes ketones and acid-base status.",
+          "paramedic": "Euglycemic DKA is possible. Diagnosis requires the appropriate diabetes/glucose context plus ketosis and metabolic acidosis."
+        },
+        "question": "Does a glucose reading alone confirm or exclude DKA?",
+        "answers": [
+          "Yes, it explains all symptoms.",
+          "Yes, ketones never matter.",
+          "No, ketosis and acid-base status also matter."
+        ],
+        "correct": 2,
+        "feedback": "Follow both branches instead of stopping at the glucose value.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "emtStops": [
+      1,
+      3,
+      6
+    ],
+    "treatment": {
+      "emt": "Consider a diabetic emergency when dehydration, vomiting, altered mental status, or deep rapid breathing occurs. Check glucose if authorized, support ABCs, and arrange urgent evaluation. A field glucose value alone does not confirm DKA.",
+      "aemt": "Glucose-related osmotic diuresis lowers circulating volume, while ketone acids drive compensatory breathing. Protocol-directed fluids may support perfusion; reassess. Insulin and electrolyte decisions require authorized protocols and laboratory-informed care.",
+      "paramedic": "Prehospital: assess perfusion, mental status, glucose, breathing, and the potential trigger. Fluid supports circulation compromised by osmotic diuresis. Deep rapid breathing may be compensation for metabolic acidosis; if ventilatory support becomes necessary, avoid unintentionally removing that compensation and worsening acidemia. Reassess after each intervention.\nDefinitive care: insulin suppresses ketone production as well as lowering glucose. A patient can still need insulin after glucose improves; hospital teams may add dextrose so insulin can continue while ketoacidosis resolves. Total-body potassium is often depleted even if the initial serum value is normal or elevated. Insulin shifts potassium into cells, so potassium assessment and replacement planning are essential, and severe hypokalemia changes insulin timing. Fluid, insulin, and electrolyte therapy require coordinated monitoring rather than independent treatment of one number. Pediatric protocols and risks differ. Treat the precipitating illness and use laboratory criteria to judge resolution; neither lower glucose nor slower breathing alone establishes that the metabolic problem is resolved."
+    },
+    "advanced": {
+      "question": "Why may hospital teams add dextrose while continuing insulin after glucose falls in DKA?",
+      "answers": [
+        "Insulin may still be needed to stop ketogenesis while dextrose prevents hypoglycemia.",
+        "Glucose improvement always means ketoacidosis is gone.",
+        "Dextrose itself removes all ketone acids."
+      ],
+      "correct": 0,
+      "feedback": "Glucose and ketoacidosis resolve on different trajectories. Insulin treatment and electrolyte monitoring continue according to laboratory-guided care."
+    },
+    "treatmentRefs": [
+      3,
+      4
+    ],
+    "complaints": [
+      "altered-mental-status",
+      "abdominal-pain"
+    ],
+    "group": "Beyond the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 200\" role=\"img\" aria-label=\"Sketch showing ketones and water loss as two branches\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"91\" cy=\"70\" r=\"13\"/><circle cx=\"124\" cy=\"105\" r=\"13\"/><path d=\"m104 82 10 11 M145 91h67 M212 91v-32h62 M212 91v42h62\"/><path d=\"m267 52 8 7-8 7m0 60 8 7-8 7\"/><path d=\"M315 43v29m-14-14h29 M392 124c-29-5-37 28-14 32 25 5 20-23 32-22 13 7 28-14 6-22-13-6-20 7-24 12Z\"/><text x=\"103\" y=\"176\">Insulin action</text><text x=\"355\" y=\"48\">Ketones / acid</text><text x=\"355\" y=\"93\">Glucose / water loss</text></g></svg>"
+  },
+  {
+    "slug": "endoplasmic-reticulum-heart-injury",
+    "title": "Endoplasmic Reticulum → Ischemic Heart Injury",
+    "subtitle": "From protein folding and calcium storage to an ischemic heart.",
+    "intro": "The endoplasmic reticulum (ER) helps maintain proteins and calcium inside heart cells. Ischemia can overwhelm that system. ER stress is one contributor to cell injury, not a bedside diagnosis or the sole cause of an infarction.",
+    "case": "A patient has new chest pressure, sweating, and nausea. Their symptoms began at rest. Connect possible coronary ischemia to cellular stress while prioritizing the time-sensitive assessment.",
+    "caution": "An unfolded protein response can protect a stressed cell. Much of the ER-specific causal evidence comes from experimental models. No symptom or field ECG measures ER stress; a normal initial ECG does not exclude ACS.",
+    "sources": [
+      {
+        "label": "ER Protein Quality Control and the Unfolded Protein Response in the Heart (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459409/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Endoplasmic reticulum stress serves an important role in cardiac ischemia/reperfusion injury (2020)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7664614/",
+        "kind": "Peer-reviewed review; substantial experimental evidence"
+      },
+      {
+        "label": "The unfolded protein response in ischemic heart disease",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043020/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Acute Coronary Syndromes Guideline",
+        "url": "https://doi.org/10.1016/j.jacc.2024.11.009",
+        "kind": "Peer-reviewed clinical guideline"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Fold proteins; store calcium",
+        "lead": "Fold proteins; store calcium",
+        "levels": {
+          "emt": "The ER helps fold proteins and store calcium, which heart cells need to work.",
+          "aemt": "Rough ER processes many membrane and secreted proteins. The specialized smooth ER in muscle, the sarcoplasmic reticulum, stores calcium for contraction.",
+          "paramedic": "ER quality control retains misfolded proteins. Calcium within the ER supports folding enzymes; disturbance can couple defective protein processing to impaired excitation–contraction handling."
+        },
+        "question": "Which pair of jobs belongs to the ER?",
+        "answers": [
+          "Protein processing and calcium storage.",
+          "Filtering blood outside the cell.",
+          "Making every heartbeat without energy."
+        ],
+        "correct": 0,
+        "feedback": "Protein quality and calcium handling both help a heart cell function.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "Ischemia changes the environment",
+        "lead": "Ischemia changes the environment",
+        "levels": {
+          "emt": "Too little blood flow deprives heart cells of oxygen and nutrients.",
+          "aemt": "When coronary flow falls, ATP production declines. Energy-dependent ion transport becomes harder, and the ER environment becomes less favorable for protein folding.",
+          "paramedic": "Ischemia disturbs ATP-dependent calcium transport, redox balance, and protein folding. These changes activate stress pathways alongside mitochondrial and membrane injury; the pathways interact rather than occur in isolation."
+        },
+        "question": "Why can ischemia strain ER function?",
+        "answers": [
+          "It disrupts energy and the environment needed for folding.",
+          "It adds unlimited ATP.",
+          "It removes the need for calcium handling."
+        ],
+        "correct": 0,
+        "feedback": "Loss of adequate perfusion can upset several connected cellular systems.",
+        "refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Stress can become injury",
+        "lead": "Stress can become injury",
+        "levels": {
+          "emt": "Low blood flow can overwhelm the ER’s protective response and contribute to heart-cell injury.",
+          "aemt": "The unfolded protein response initially reduces workload and increases repair capacity. If stress persists, that adaptation may fail and cell injury can follow.",
+          "paramedic": "PERK, IRE1, and ATF6 coordinate an adaptive unfolded protein response. Persistent activation can favor pro-death signaling, including CHOP-associated pathways; a protective response is not automatically evidence of irreversible damage."
+        },
+        "question": "Is ER stress always immediately destructive?",
+        "answers": [
+          "No. An early response can protect the cell.",
+          "Yes. Every stressed cell dies.",
+          "No. It can never contribute to injury."
+        ],
+        "correct": 0,
+        "feedback": "Duration and severity help determine whether adaptation succeeds.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Injury impairs the heart",
+        "lead": "Injury impairs the heart",
+        "levels": {
+          "emt": "Injured heart muscle may contract poorly.",
+          "aemt": "Damaged myocardium can impair pumping, and disrupted ion handling can increase electrical instability. Infarction reflects cell death after sustained ischemic injury.",
+          "paramedic": "The amount and location of injured myocardium influence ventricular function, conduction, and filling pressures. Reperfusion may add oxidative and calcium stress, but restoring coronary flow remains essential to salvage threatened muscle."
+        },
+        "question": "Does reperfusion injury mean coronary flow should stay blocked?",
+        "answers": [
+          "No. Timely reperfusion remains essential.",
+          "Yes. Continued ischemia protects the heart.",
+          "Yes. ER stress replaces ACS care."
+        ],
+        "correct": 0,
+        "feedback": "A mechanism of additional injury does not cancel the benefit of restoring perfusion.",
+        "refs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Find the time-sensitive pattern",
+        "lead": "Find the time-sensitive pattern",
+        "levels": {
+          "emt": "Chest pressure, sweating, nausea, or breathlessness can signal a serious cardiac problem.",
+          "aemt": "Assess symptom onset, perfusion, oxygenation, and associated findings. Presentations vary; unexplained dyspnea or weakness can also accompany ACS.",
+          "paramedic": "Acquire and repeat ECGs when indicated, examine for shock or heart failure, and use the clinical pattern to guide destination and notification. Symptoms cannot identify which organelle is injured."
+        },
+        "question": "What should guide field decisions?",
+        "answers": [
+          "Symptoms, ECG, perfusion, and the evolving clinical picture.",
+          "A guess about the patient's ER proteins.",
+          "The assumption that all chest pain is infarction."
+        ],
+        "correct": 0,
+        "feedback": "Treat a time-sensitive syndrome while maintaining a differential.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Patient findings → urgent care",
+        "lead": "Patient findings → urgent care",
+        "levels": {
+          "emt": "Heart-cell injury may show as chest pressure, sweating, or breathlessness. Support ABCs and arrange prompt evaluation.",
+          "aemt": "Support oxygenation and circulation, obtain appropriate access and monitoring within scope, and expedite assessment for ACS. Reassess after each intervention.",
+          "paramedic": "Treatment targets the coronary supply–demand problem and complications. Distinguish restoring flow from relieving pain; symptom improvement alone does not establish that the artery is open."
+        },
+        "question": "Does pain relief prove coronary reperfusion?",
+        "answers": [
+          "No. Symptom relief and restored blood flow are different.",
+          "Yes. Pain is a direct flow meter.",
+          "Yes. Further ECG assessment is unnecessary."
+        ],
+        "correct": 0,
+        "feedback": "A patient can feel better while coronary ischemia continues.",
+        "refs": [
+          4
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Assess ABCs, perfusion, symptom onset, and vital signs. Use oxygen for hypoxemia and assist with approved care under local protocols. Arrange prompt transport and reassess; the molecular explanation should not delay ACS care.",
+      "aemt": "Connect reduced coronary flow to oxygen delivery and contractile dysfunction. Monitoring and vascular access support recognition and treatment of complications, but do not reopen an artery. Follow local ACS protocols and watch for hypotension or evolving heart failure.",
+      "paramedic": "Prehospital: prioritize ECG interpretation, serial reassessment, and rapid access to a reperfusion pathway. Aspirin reduces platelet activation in appropriate patients; it does not directly repair the ER. Nitrates can reduce venous return and myocardial workload, but falling preload may worsen hypotension or right-ventricular infarction; assess blood pressure, the clinical pattern, and contraindications such as recent PDE5-inhibitor use. Oxygen corrects hypoxemia; routine oxygen in a normoxemic patient adds no established benefit. Relief of pain or ST changes must be interpreted alongside perfusion and ongoing ischemia.\nDefinitive care: PCI, or selected fibrinolysis when indicated, restores coronary supply and limits further cell loss. Experimental ER-targeted treatments are not routine ACS rescue therapy. Reassess ECG, respiratory status, blood pressure, rhythm, and symptoms after interventions. The practical goal is myocardial salvage and stable circulation, not normalization of an unmeasurable field ER-stress signal."
+    },
+    "treatmentRefs": [
+      4
+    ],
+    "advanced": {
+      "question": "A suspected right-ventricular infarction patient becomes hypotensive after a nitrate. What mechanism matters?",
+      "answers": [
+        "Reduced venous return can lower filling and cardiac output.",
+        "Nitrates always increase ventricular filling.",
+        "Pain relief proves the coronary artery is open."
+      ],
+      "correct": 0,
+      "feedback": "A preload-sensitive circulation may deteriorate when venous return falls. Reassess perfusion and follow the ACS protocol; symptom relief is not proof of reperfusion."
+    },
+    "complaints": [
+      "chest-discomfort",
+      "dyspnea"
+    ],
+    "group": "Inside the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: ER connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M45 56q25-25 53 0t53 0m-102 20q25-25 53 0t53 0m-102 20q25-25 53 0t53 0m-102 20q25-25 53 0t53 0\"/><circle cx=\"55\" cy=\"38\" r=\"2\"/><circle cx=\"83\" cy=\"65\" r=\"2\"/><circle cx=\"139\" cy=\"105\" r=\"2\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">ER</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "lysosomes-pancreatitis",
+    "title": "Lysosomes → Acute Pancreatitis",
+    "subtitle": "When cellular recycling and digestive enzymes lose their separation.",
+    "intro": "Lysosomes break down and recycle material. In pancreatic acinar cells, disturbed recycling and enzyme handling can contribute to inflammation and injury. This is a research-supported pathway within a disease with several causes.",
+    "case": "A patient has severe persistent upper-abdominal pain and repeated vomiting. They appear dehydrated and their pulse is fast. Consider pancreatitis among other urgent abdominal causes.",
+    "caution": "Abdominal pain cannot identify lysosomal dysfunction. Gallstones, alcohol, medications, and other triggers can cause pancreatitis. The detailed lysosome–enzyme sequence draws heavily on experimental work and is not identical in every patient.",
+    "sources": [
+      {
+        "label": "Acute Pancreatitis: A Multifaceted Set of Organelle and Cellular Interactions (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6613790/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Autophagy, Acute Pancreatitis and the Metamorphoses of a Trypsinogen-Activating Organelle (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406838/",
+        "kind": "Peer-reviewed review; substantial experimental evidence"
+      },
+      {
+        "label": "Autophagy and pancreatitis (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517664/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "American College of Gastroenterology Guidelines: Management of Acute Pancreatitis (2024)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38857482/",
+        "kind": "Peer-reviewed clinical guideline"
+      },
+      {
+        "label": "Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis (WATERFALL, 2022)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36103415/",
+        "kind": "Randomized clinical trial"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Recycle cell material",
+        "lead": "Recycle cell material",
+        "levels": {
+          "emt": "Lysosomes use enzymes to break down worn-out cell material for recycling.",
+          "aemt": "Lysosomes receive cargo from autophagy and other pathways. Their acidic interior allows enzymes to digest material within a separated compartment.",
+          "paramedic": "Autophagic flux requires cargo sequestration, fusion, and effective lysosomal degradation. More autophagic vacuoles can reflect failed clearance rather than successful recycling."
+        },
+        "question": "What do lysosomes normally do?",
+        "answers": [
+          "Break down and recycle material inside the cell.",
+          "Pump blood around the body.",
+          "Deliver oxygen from the lungs."
+        ],
+        "correct": 0,
+        "feedback": "Lysosomes are part of controlled intracellular cleanup.",
+        "refs": [
+          1,
+          3
+        ]
+      },
+      {
+        "title": "Keep digestive enzymes controlled",
+        "lead": "Keep digestive enzymes controlled",
+        "levels": {
+          "emt": "The pancreas makes digestive enzymes that should work mainly in the intestine.",
+          "aemt": "Acinar cells package digestive enzyme precursors for secretion. Compartmental separation and protective mechanisms help prevent enzymes from injuring the pancreas.",
+          "paramedic": "Trypsinogen activation is normally controlled. Abnormal endolysosomal interactions can bring precursors into contact with activating enzymes; cathepsin B is implicated in experimental trypsin activation."
+        },
+        "question": "Why does enzyme location matter?",
+        "answers": [
+          "Premature activation inside the pancreas can injure tissue.",
+          "Digestive enzymes are harmless everywhere.",
+          "All pancreatic enzymes normally digest the acinar cell."
+        ],
+        "correct": 0,
+        "feedback": "Activation and compartmental location both matter.",
+        "refs": [
+          2
+        ]
+      },
+      {
+        "title": "Disrupted recycling → injury",
+        "lead": "Disrupted recycling → injury",
+        "levels": {
+          "emt": "Disrupted recycling and premature enzyme activation can contribute to pancreatic injury and inflammation.",
+          "aemt": "Impaired lysosomal clearance can accompany abnormal enzyme activation, damaged organelles, and acinar-cell injury. These processes can reinforce each other.",
+          "paramedic": "Defective autophagic degradation, disturbed calcium signaling, and mitochondrial dysfunction interact. Trypsin-related pathways contribute, but inflammation and cell death cannot be reduced to a single enzyme or a universal one-way sequence."
+        },
+        "question": "Does one enzyme explain all pancreatitis?",
+        "answers": [
+          "No. Several cellular pathways interact.",
+          "Yes. Every case follows an identical sequence.",
+          "Yes. Other organelles are unaffected."
+        ],
+        "correct": 0,
+        "feedback": "The trail simplifies a network; it does not establish the patient's molecular cause.",
+        "refs": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Local injury becomes inflammation",
+        "lead": "Local injury becomes inflammation",
+        "levels": {
+          "emt": "Inflammation can cause severe pain and swelling.",
+          "aemt": "Local inflammation increases vascular leak and fluid movement out of the circulation. Vomiting and poor intake add to volume loss.",
+          "paramedic": "Inflammatory mediators and endothelial permeability can produce third spacing and reduced effective circulating volume. Severe disease can progress beyond the pancreas to organ dysfunction."
+        },
+        "question": "Why can a patient become hypovolemic without bleeding?",
+        "answers": [
+          "Vomiting and fluid shifting out of the circulation.",
+          "Lysosomes remove all blood cells.",
+          "Abdominal pain always increases circulating volume."
+        ],
+        "correct": 0,
+        "feedback": "Fluid loss and redistribution can both lower effective circulation.",
+        "refs": [
+          1,
+          4
+        ]
+      },
+      {
+        "title": "Assess the whole patient",
+        "lead": "Assess the whole patient",
+        "levels": {
+          "emt": "Upper-abdominal pain and vomiting require an assessment for urgent causes.",
+          "aemt": "Compare mental status, vital signs, tenderness, hydration, and perfusion. Pancreatitis is a differential, not a diagnosis based on pain location alone.",
+          "paramedic": "Watch for shock and respiratory deterioration. Pancreatic inflammation can coexist with sepsis or biliary obstruction; diagnostic confirmation requires hospital evaluation and testing."
+        },
+        "question": "Can upper-abdominal pain alone confirm pancreatitis?",
+        "answers": [
+          "No. Assess other serious causes and arrange evaluation.",
+          "Yes. No testing is needed.",
+          "Yes. It proves a lysosome ruptured."
+        ],
+        "correct": 0,
+        "feedback": "The cellular trail explains plausibility, not diagnostic certainty.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "title": "Patient findings → supportive care",
+        "lead": "Patient findings → supportive care",
+        "levels": {
+          "emt": "Pancreatic inflammation may cause severe upper-abdominal pain, vomiting, and poor perfusion. Support ABCs and transport.",
+          "aemt": "Fluid support, analgesia, and antiemetic care address consequences within authorized scope. Reassess response instead of assuming every patient needs the same volume.",
+          "paramedic": "Perfusion support must balance hypovolemia against inflammatory leak and overload. Severe pancreatitis needs organ support and cause-directed hospital care, not a field lysosome-repair treatment."
+        },
+        "question": "Why reassess after giving fluid?",
+        "answers": [
+          "Both inadequate perfusion and fluid overload can harm the patient.",
+          "More fluid is always better.",
+          "Fluids permanently stop pancreatic enzyme production."
+        ],
+        "correct": 0,
+        "feedback": "Restore needed perfusion while watching for overload and worsening breathing.",
+        "refs": [
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Assess pain, vomiting, perfusion, and breathing. Support ABCs and transport for evaluation. Repeated reassessment matters because a patient with abdominal pain can develop shock or respiratory difficulty.",
+      "aemt": "Vomiting, poor intake, and vascular leak can lower circulating volume. Give protocol-directed support and reassess blood pressure, mental status, pulse, and lung findings. Analgesia and antiemetic care improve symptoms but do not establish the cause.",
+      "paramedic": "Prehospital: use protocol-directed crystalloid, analgesia, and antiemetic care to support perfusion and reduce distress. The physiological target is effective circulating volume, not simply a fixed number of liters. Capillary leak can move added fluid into interstitial spaces; reassess respiratory findings, perfusion, and treatment response. Shock still requires prompt resuscitation.\nDefinitive care: the ACG guideline favors lactated Ringer’s and a reassessed, moderately aggressive approach. WATERFALL found more fluid overload with aggressive resuscitation without improved outcomes in its studied early-pancreatitis population; it does not establish a reason to withhold needed fluid from a shocked patient. Hospital care determines severity and the trigger, provides nutrition and organ support, and addresses complications. Antibiotics are not routine treatment for sterile pancreatic inflammation or sterile necrosis. Suspected infection or cholangitis changes the plan, and biliary obstruction with cholangitis may require urgent endoscopic treatment. None of these interventions directly demonstrates that lysosomal function has normalized."
+    },
+    "treatmentRefs": [
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "A pancreatitis patient’s perfusion improves after fluid, but breathing worsens. What is the best physiological interpretation?",
+      "answers": [
+        "Reassess for overload or other respiratory complications before automatic additional fluid.",
+        "More fluid is always required until pain stops.",
+        "Worsening breathing proves digestive enzymes are cured."
+      ],
+      "correct": 0,
+      "feedback": "Fluid may improve intravascular perfusion while also aggravating interstitial accumulation. Reassess the whole clinical picture and titrate care to response."
+    },
+    "complaints": [
+      "abdominal-pain"
+    ],
+    "group": "Inside the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Lysosome connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"101\" cy=\"82\" r=\"49\"/><circle cx=\"101\" cy=\"82\" r=\"44\" stroke-dasharray=\"3 4\"/><path d=\"m80 70 9 14-17 7m36-30 13 6-5 12m-12 21 12-4 7 12\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Lysosome</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "cell-membrane-rhabdomyolysis",
+    "title": "Cell Membrane → Rhabdomyolysis",
+    "subtitle": "From a muscle cell’s boundary to potassium release and kidney injury.",
+    "intro": "The cell membrane separates the inside of a cell from its surroundings. Muscle-cell injury can disrupt that boundary and release contents into blood, producing rhabdomyolysis and potentially dangerous systemic effects.",
+    "case": "A patient has been immobilized for a prolonged period after a fall. They report painful swollen muscles and weakness. Think about muscle breakdown even if their urine is not dark.",
+    "caution": "The classic combination of muscle pain, weakness, and dark urine is not always present. A normal ECG does not exclude hyperkalemia. Rhabdomyolysis requires laboratory evaluation; symptoms alone cannot quantify potassium or kidney injury.",
+    "sources": [
+      {
+        "label": "Rhabdomyolysis: Pathogenesis, Diagnosis, and Treatment (2015)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4365849/",
+        "kind": "Peer-reviewed mechanism and clinical review"
+      },
+      {
+        "label": "Beyond muscle destruction: a systematic review of rhabdomyolysis for clinical practice (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4908773/",
+        "kind": "Peer-reviewed systematic review"
+      },
+      {
+        "label": "AAST Critical Care Committee Clinical Consensus Document: Rhabdomyolysis (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/",
+        "kind": "Peer-reviewed clinical consensus"
+      },
+      {
+        "label": "Management of hyperkalemia in the acutely ill patient (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6395464/",
+        "kind": "Peer-reviewed treatment review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Maintain a boundary",
+        "lead": "Maintain a boundary",
+        "levels": {
+          "emt": "The cell membrane controls movement between the inside and outside of a muscle cell.",
+          "aemt": "The muscle membrane is called the sarcolemma. Channels and energy-dependent transport maintain different ion concentrations inside and outside.",
+          "paramedic": "Ion gradients support excitability. Na+/K+-ATPase and calcium transport rely directly or indirectly on energy; membrane integrity alone is not enough if transport fails."
+        },
+        "question": "What does a healthy muscle membrane help maintain?",
+        "answers": [
+          "Controlled movement and ion gradients.",
+          "Identical ion concentrations everywhere.",
+          "A direct connection from muscle to the urinary bladder."
+        ],
+        "correct": 0,
+        "feedback": "A membrane plus functioning transport helps keep cellular contents controlled.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "Injury overwhelms control",
+        "lead": "Injury overwhelms control",
+        "levels": {
+          "emt": "Crushing, heat, or prolonged pressure can damage muscle cells.",
+          "aemt": "Direct injury or energy depletion disrupts ion regulation. Calcium can accumulate inside the cell and activate damaging processes.",
+          "paramedic": "Intracellular calcium overload activates proteases and phospholipases, increasing membrane and organelle injury. Sustained contraction and mitochondrial dysfunction can worsen ATP depletion, reinforcing the cycle."
+        },
+        "question": "Why is excess intracellular calcium harmful here?",
+        "answers": [
+          "It can activate processes that damage the cell.",
+          "It always shuts down all damaging enzymes.",
+          "It makes membrane rupture impossible."
+        ],
+        "correct": 0,
+        "feedback": "Calcium overload can amplify injury rather than simply trigger normal contraction.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Membrane failure → muscle breakdown",
+        "lead": "Membrane failure → muscle breakdown",
+        "levels": {
+          "emt": "Damaged muscle cells leak potassium and proteins into blood. This muscle breakdown is called rhabdomyolysis.",
+          "aemt": "Released potassium can alter cardiac conduction. Myoglobin reaches the kidneys, where hypoperfusion and its effects can contribute to acute kidney injury.",
+          "paramedic": "Necrotic muscle releases electrolytes, myoglobin, and CK. Myoglobin-associated tubular injury and obstruction interact with volume depletion; circulating CK helps detect injury but is not itself the main renal toxin."
+        },
+        "question": "What makes muscle breakdown a systemic danger?",
+        "answers": [
+          "Released contents can affect the heart and kidneys.",
+          "It can only cause local soreness.",
+          "Every injured membrane stays completely sealed."
+        ],
+        "correct": 0,
+        "feedback": "The consequences extend beyond the original muscle injury.",
+        "refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Potassium changes excitability",
+        "lead": "Potassium changes excitability",
+        "levels": {
+          "emt": "Too much potassium in blood can cause dangerous heart rhythms.",
+          "aemt": "Rising extracellular potassium reduces the gradient across excitable-cell membranes. Severe changes can impair normal conduction.",
+          "paramedic": "Progressive depolarization can inactivate fast sodium channels and slow conduction, producing potentially lethal electrical instability. ECG manifestations vary, so a reassuring tracing does not establish a safe serum potassium."
+        },
+        "question": "Does a normal ECG rule out hyperkalemia?",
+        "answers": [
+          "No. ECG sensitivity is limited.",
+          "Yes. ECG is a potassium laboratory test.",
+          "Yes. Potassium cannot change before dark urine appears."
+        ],
+        "correct": 0,
+        "feedback": "Use context, monitoring, and hospital electrolyte measurement together.",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Kidney risk and perfusion",
+        "lead": "Kidney risk and perfusion",
+        "levels": {
+          "emt": "Weakness, pain, swelling, or dark urine can follow muscle injury; not everyone has all of them.",
+          "aemt": "Fluid sequestration in injured muscle and poor intake can lower circulating volume. Impaired kidney function can further reduce potassium elimination.",
+          "paramedic": "The combination of ongoing potassium release and reduced renal clearance can rapidly magnify risk. Track perfusion, rhythm, and respiratory findings; clinical assessment cannot replace CK, creatinine, and electrolyte testing."
+        },
+        "question": "Which statement avoids missing the disease?",
+        "answers": [
+          "Consider muscle breakdown even without dark urine.",
+          "Only dark urine justifies concern.",
+          "Muscle pain always excludes kidney injury."
+        ],
+        "correct": 0,
+        "feedback": "The classic symptom triad is incomplete in many patients.",
+        "refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Patient findings → protect circulation",
+        "lead": "Patient findings → protect circulation",
+        "levels": {
+          "emt": "Muscle breakdown can cause weakness, kidney injury, or dangerous rhythms. Support ABCs and arrange urgent evaluation.",
+          "aemt": "Assess the injury context, perfusion, and rhythm. Fluid and other interventions depend on authorized scope and repeated reassessment.",
+          "paramedic": "Separate three goals: support perfusion, protect the myocardium from hyperkalemia when indicated, and reduce or remove excess potassium. Those actions are not interchangeable."
+        },
+        "question": "Does IV calcium remove excess potassium?",
+        "answers": [
+          "No. It stabilizes cardiac excitability when indicated.",
+          "Yes. It filters potassium through the kidneys.",
+          "Yes. It stops all muscle breakdown."
+        ],
+        "correct": 0,
+        "feedback": "Cardiac protection buys time; shifting and removing potassium are different tasks.",
+        "refs": [
+          3,
+          4
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Support ABCs, identify crush injury or prolonged immobilization, assess perfusion, and expedite transport. Do not wait for dark urine. Escalate care for altered mental status, shock, or rhythm concerns.",
+      "aemt": "Protocol-directed fluids may support renal perfusion and circulating volume. Reassess lungs and perfusion; injured muscle can sequester fluid while kidney dysfunction limits excretion. Obtain monitoring and higher-level support as indicated.",
+      "paramedic": "Prehospital: use the injury context and serial ECG assessment to anticipate hyperkalemia, while recognizing that an ECG cannot measure or exclude it. Give protocol-directed isotonic crystalloid to support perfusion, with reassessment for overload, particularly when renal clearance is impaired.\nFor suspected hyperkalemia with appropriate clinical or ECG indications, calcium protects cardiac excitability but does not lower potassium. Insulin with glucose shifts potassium into cells by stimulating cellular uptake; glucose surveillance is essential because hypoglycemia can follow. A beta-2 agonist can also shift potassium, but neither approach removes it from the body. Use only therapies authorized by medical direction and local protocols.\nDefinitive care: repeat electrolytes and renal assessment guide ongoing treatment; selected patients require dialysis for refractory hyperkalemia or other standard indications. Routine bicarbonate or mannitol solely to prevent rhabdomyolysis-associated kidney injury is not supported by the AAST consensus. The clinical target is safe circulation and electrolyte control, not a falsely reassuring improvement in muscle pain."
+    },
+    "treatmentRefs": [
+      3,
+      4
+    ],
+    "advanced": {
+      "question": "The ECG improves after calcium in suspected severe hyperkalemia. What still needs attention?",
+      "answers": [
+        "Potassium shifting/removal, repeat assessment, and the continuing source of potassium.",
+        "Nothing; calcium has removed all potassium.",
+        "Only muscle pain; electrical improvement proves normal kidney function."
+      ],
+      "correct": 0,
+      "feedback": "Calcium protects the myocardium without reducing the potassium burden. Redistribution is temporary, and removal plus management of ongoing injury may still be needed."
+    },
+    "complaints": [
+      "muscle-pain"
+    ],
+    "group": "Inside the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Membrane connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M43 56q57-13 114 0M43 108q57-13 114 0\"/><circle cx=\"49\" cy=\"60\" r=\"4\"/><path d=\"m49 65-3 14m3-14 4 14\"/><circle cx=\"49\" cy=\"104\" r=\"4\"/><path d=\"m49 99-3-14m3 14 4-14\"/><circle cx=\"67\" cy=\"60\" r=\"4\"/><path d=\"m67 65-3 14m3-14 4 14\"/><circle cx=\"67\" cy=\"104\" r=\"4\"/><path d=\"m67 99-3-14m3 14 4-14\"/><circle cx=\"85\" cy=\"60\" r=\"4\"/><path d=\"m85 65-3 14m3-14 4 14\"/><circle cx=\"85\" cy=\"104\" r=\"4\"/><path d=\"m85 99-3-14m3 14 4-14\"/><circle cx=\"103\" cy=\"60\" r=\"4\"/><path d=\"m103 65-3 14m3-14 4 14\"/><circle cx=\"103\" cy=\"104\" r=\"4\"/><path d=\"m103 99-3-14m3 14 4-14\"/><circle cx=\"121\" cy=\"60\" r=\"4\"/><path d=\"m121 65-3 14m3-14 4 14\"/><circle cx=\"121\" cy=\"104\" r=\"4\"/><path d=\"m121 99-3-14m3 14 4-14\"/><circle cx=\"139\" cy=\"60\" r=\"4\"/><path d=\"m139 65-3 14m3-14 4 14\"/><circle cx=\"139\" cy=\"104\" r=\"4\"/><path d=\"m139 99-3-14m3 14 4-14\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Membrane</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "cytoplasm-sepsis",
+    "title": "Cytoplasm & Cytosol → Sepsis",
+    "subtitle": "Connect cellular metabolism, lactate, and failing organ function.",
+    "intro": "Cytoplasm includes the cytosol and structures outside the nucleus. Glycolysis occurs in the cytosol. Sepsis can disrupt metabolism and perfusion, but an elevated lactate is not proof that the cytoplasm has been destroyed.",
+    "case": "A patient with a suspected infection is newly confused, tachypneic, and poorly perfused. Use the pattern to consider sepsis rather than waiting for any single number to confirm it.",
+    "caution": "Lactate can rise through increased production or reduced clearance, with or without severe tissue hypoxia. Sepsis is a clinical syndrome of infection-associated organ dysfunction, not a lactate diagnosis or a direct measure of cellular destruction.",
+    "sources": [
+      {
+        "label": "Sepsis-associated hyperlactatemia (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4421917/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Lactate kinetics in sepsis and septic shock: a review of the literature (2015)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4594907/",
+        "kind": "Peer-reviewed review"
+      },
+      {
+        "label": "Lactate and Lactylation in Sepsis: A Comprehensive Review (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11244620/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock (2026)",
+        "url": "https://doi.org/10.1007/s00134-026-08361-1",
+        "kind": "Peer-reviewed clinical guideline"
+      },
+      {
+        "label": "2026 guideline recommendations and evidence ratings",
+        "url": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "kind": "Official guideline companion"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Metabolism in the cytosol",
+        "lead": "Metabolism in the cytosol",
+        "levels": {
+          "emt": "The cytosol is fluid inside the cell where glycolysis begins breaking down glucose for energy.",
+          "aemt": "Cytoplasm includes cytosol and organelles outside the nucleus. Glycolysis in cytosol produces pyruvate; subsequent metabolism depends on cellular conditions.",
+          "paramedic": "Lactate dehydrogenase interconverts pyruvate and lactate while coupling NADH/NAD+ balance. Lactate production is compatible with oxygen availability and can participate in normal fuel exchange."
+        },
+        "question": "Where does glycolysis occur?",
+        "answers": [
+          "In the cytosol, part of the cytoplasm.",
+          "Only outside cells.",
+          "Only inside the nucleus."
+        ],
+        "correct": 0,
+        "feedback": "Cytosol and cytoplasm are related terms, not exact synonyms.",
+        "refs": [
+          1,
+          3
+        ]
+      },
+      {
+        "title": "Infection provokes a systemic response",
+        "lead": "Infection provokes a systemic response",
+        "levels": {
+          "emt": "Infection can trigger a harmful body-wide response.",
+          "aemt": "In sepsis, a dysregulated host response can impair organs. Vascular tone, permeability, and microcirculatory flow may all change.",
+          "paramedic": "Inflammatory and endothelial dysfunction interact with altered cellular energetics. Macrohemodynamic improvement does not guarantee uniform restoration of microvascular flow or oxygen use."
+        },
+        "question": "What makes sepsis more than an uncomplicated infection?",
+        "answers": [
+          "Infection-associated organ dysfunction from a dysregulated response.",
+          "Any fever alone.",
+          "A mandatory destruction of every cytoplasmic structure."
+        ],
+        "correct": 0,
+        "feedback": "Organ dysfunction and the clinical context matter.",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Stress changes metabolism and perfusion",
+        "lead": "Stress changes metabolism and perfusion",
+        "levels": {
+          "emt": "Sepsis can disrupt circulation and cell metabolism, contributing to organ dysfunction.",
+          "aemt": "Lactate may rise from impaired oxygen delivery, accelerated glycolysis during stress, or reduced clearance. An elevated value does not prove one mechanism.",
+          "paramedic": "Catecholamine-driven aerobic glycolysis can increase lactate production, while liver dysfunction can reduce clearance. Interpret lactate alongside perfusion and trajectory rather than equating every elevation with anaerobic cell death."
+        },
+        "question": "Does high lactate always prove oxygen-starved cells?",
+        "answers": [
+          "No. Production and clearance have several determinants.",
+          "Yes. It is a direct organelle-destruction measurement.",
+          "Yes. Adrenergic stress cannot affect lactate."
+        ],
+        "correct": 0,
+        "feedback": "Lactate is useful context, not a unique molecular explanation.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Circulatory dysfunction",
+        "lead": "Circulatory dysfunction",
+        "levels": {
+          "emt": "Low pressure or uneven flow can reduce delivery to organs.",
+          "aemt": "Vasodilation and vascular leak may lower effective filling and arterial pressure. Some patients also develop myocardial dysfunction.",
+          "paramedic": "Reduced vascular resistance, altered venous return, and cardiac dysfunction can coexist. A restored arterial pressure is a useful target but does not, by itself, confirm adequate tissue-level perfusion."
+        },
+        "question": "Why might fluid alone fail to restore circulation?",
+        "answers": [
+          "Vasodilation or cardiac dysfunction may persist.",
+          "Fluids always correct every mechanism.",
+          "Only cytoplasmic volume determines blood pressure."
+        ],
+        "correct": 0,
+        "feedback": "Different mechanisms require different support and repeated assessment.",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Look for organ dysfunction",
+        "lead": "Look for organ dysfunction",
+        "levels": {
+          "emt": "New confusion, fast breathing, and poor perfusion during infection are concerning.",
+          "aemt": "Assess respiratory status, mental status, circulation, temperature, and the suspected source. Older or immunocompromised patients may not have a high fever.",
+          "paramedic": "Integrate the history with trends in vital signs, capillary refill, mental status, and available testing. No isolated screening score or lactate result should replace clinical assessment."
+        },
+        "question": "Which finding matters even without fever?",
+        "answers": [
+          "New confusion or poor perfusion with suspected infection.",
+          "Only a normal temperature.",
+          "Only the appearance of the skin without vital signs."
+        ],
+        "correct": 0,
+        "feedback": "Sepsis can present without a classic high fever.",
+        "refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Patient findings → restore perfusion",
+        "lead": "Patient findings → restore perfusion",
+        "levels": {
+          "emt": "Infection with new confusion, fast breathing, or poor perfusion needs urgent assessment, support, and transport.",
+          "aemt": "Support oxygenation and protocol-directed circulation care. Communicate the suspected infection and organ dysfunction early to the receiving team.",
+          "paramedic": "Treat the physiology and the infection together. Reassess fluid response and consider authorized vasopressor support for persistent hypotension; hospital antibiotics and source control address the trigger."
+        },
+        "question": "Should fluid continue automatically until lactate is normal?",
+        "answers": [
+          "No. Reassess perfusion and response; avoid chasing lactate alone.",
+          "Yes. Lactate is the only treatment target.",
+          "Yes. More fluid cannot cause harm."
+        ],
+        "correct": 0,
+        "feedback": "Lactate trends belong alongside clinical perfusion and fluid responsiveness.",
+        "refs": [
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Support ABCs, identify suspected infection plus new organ dysfunction, and arrange prompt transport. Reassess mental status, breathing, and perfusion, and provide an early receiving-team report.",
+      "aemt": "Vascular leak and vasodilation can compromise effective circulation. Use protocol-directed fluids and reassess their effect rather than treating tachycardia alone. Support oxygenation and monitor for worsening respiratory findings.",
+      "paramedic": "Prehospital: assess likely infection, organ dysfunction, and hemodynamic response. Crystalloid can improve filling and venous return, but capillary leak or cardiac dysfunction can limit benefit and increase congestion. Reassess after fluid using perfusion findings and authorized response measures. Persistent hypotension may require protocol-directed vasopressor support; unstable shock may require concurrent support rather than prolonged fluid-only treatment.\nNorepinephrine generally restores pressure by increasing vascular tone, but pressure recovery does not guarantee normal microcirculation. Interpret lactate trends with mental status, capillary refill, urine output when available, and respiratory status. Do not repeatedly add fluid solely to normalize lactate.\nDefinitive care: timely antimicrobials and source control address the infection; give antimicrobials in the field only where specifically authorized. The 2026 guideline generally recommends norepinephrine first line, with individualized choices for concomitant cardiac dysfunction. Continued management balances perfusion, oxygen delivery, organ function, and adverse effects. There is no routine EMS therapy that directly measures or repairs cytosolic metabolism."
+    },
+    "treatmentRefs": [
+      1,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "Pressure improves after treatment, but lactate remains elevated. What follows?",
+      "answers": [
+        "Reassess perfusion, production/clearance, and fluid response before more treatment.",
+        "Give fluid until lactate normalizes regardless of lung findings.",
+        "Assume every cell is irreversibly destroyed."
+      ],
+      "correct": 0,
+      "feedback": "A persistent lactate elevation can have several mechanisms. Pressure and lactate are useful signals, but neither replaces a repeated whole-patient assessment."
+    },
+    "complaints": [
+      "altered-mental-status",
+      "dyspnea"
+    ],
+    "group": "Inside the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Cytoplasm connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"101\" cy=\"82\" rx=\"60\" ry=\"47\"/><circle cx=\"83\" cy=\"75\" r=\"15\"/><path d=\"m119 66 10-5 10 5v12l-10 5-10-5Zm-8 41h29m-20-9 9 9-9 9\"/><circle cx=\"62\" cy=\"103\" r=\"2\"/><circle cx=\"99\" cy=\"113\" r=\"2\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Cytoplasm</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "golgi-cystic-fibrosis",
+    "title": "Golgi Apparatus → Cystic Fibrosis",
+    "subtitle": "Follow protein processing and delivery to an airway ion channel.",
+    "intro": "The Golgi modifies and sorts proteins for delivery. CFTR follows a route from the ER through the Golgi to the cell surface. In cystic fibrosis, variant-dependent folding, trafficking, or channel-function defects disrupt that system; this is not simply destruction of the Golgi.",
+    "case": "A patient with known cystic fibrosis has increasing cough, breathlessness, and lower oxygen saturation than usual. Connect the chronic channel problem to airway disease while considering an acute exacerbation or another complication.",
+    "caution": "Cystic fibrosis has several CFTR defect classes. Some proteins are retained in the ER, others reach the membrane but function poorly. The Golgi is a waypoint in the pathway, not the universal primary site of disease.",
+    "sources": [
+      {
+        "label": "From the endoplasmic reticulum to the plasma membrane: mechanisms of CFTR folding and trafficking",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11107782/",
+        "kind": "Peer-reviewed trafficking review"
+      },
+      {
+        "label": "Distribution and Role of CFTR Protein in Intracellular Compartments (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618639/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Golgi Apparatus Regulates Plasma Membrane Composition and Function (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8834378/",
+        "kind": "Peer-reviewed cell-biology review"
+      },
+      {
+        "label": "Elexacaftor–Tezacaftor–Ivacaftor for Cystic Fibrosis with a Single Phe508del Allele (2019)",
+        "url": "https://doi.org/10.1056/NEJMoa1908639",
+        "kind": "Randomized clinical trial; genotype-specific"
+      },
+      {
+        "label": "Acute pulmonary exacerbation in cystic fibrosis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7528649/",
+        "kind": "Peer-reviewed clinical review"
+      },
+      {
+        "label": "Treatment of pulmonary exacerbations in cystic fibrosis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9487366/",
+        "kind": "Peer-reviewed treatment review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Modify and sort proteins",
+        "lead": "Modify and sort proteins",
+        "levels": {
+          "emt": "The Golgi modifies and sorts proteins so they can reach the right place in a cell.",
+          "aemt": "Proteins travel from the ER to the Golgi for further processing, sorting, and delivery. This includes proteins destined for the cell membrane.",
+          "paramedic": "Golgi processing changes glycans and helps route cargo through the trans-Golgi network. Protein delivery involves coordinated vesicular transport, not a single independent organelle."
+        },
+        "question": "What is a normal Golgi job?",
+        "answers": [
+          "Modify, sort, and route proteins.",
+          "Replace every cell membrane with mucus.",
+          "Generate the patient's entire oxygen supply."
+        ],
+        "correct": 0,
+        "feedback": "The Golgi helps deliver cellular cargo to useful destinations.",
+        "refs": [
+          1,
+          3
+        ]
+      },
+      {
+        "title": "CFTR travels to the surface",
+        "lead": "CFTR travels to the surface",
+        "levels": {
+          "emt": "CFTR is a channel protein that needs to reach the cell surface to do its job.",
+          "aemt": "Properly folded CFTR leaves ER quality control, passes through the Golgi, and is delivered to the membrane. Some variants disrupt this route.",
+          "paramedic": "For folding-defective variants such as Phe508del, ER retention and degradation can greatly reduce delivery. Other variants alter gating or conductance after surface delivery; trafficking failure is not universal."
+        },
+        "question": "Is every CFTR defect a Golgi defect?",
+        "answers": [
+          "No. Folding, delivery, or channel function can be affected.",
+          "Yes. All variants destroy the Golgi.",
+          "Yes. CFTR never passes through the ER."
+        ],
+        "correct": 0,
+        "feedback": "A shared transport pathway does not mean all variants disrupt the same step.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Channel defects → poor clearance",
+        "lead": "Channel defects → poor clearance",
+        "levels": {
+          "emt": "CFTR defects disturb salt and water movement, making airway mucus harder to clear.",
+          "aemt": "Abnormal chloride and bicarbonate transport alters airway surface conditions. Impaired mucus clearance helps promote infection and inflammation.",
+          "paramedic": "Reduced CFTR function changes airway hydration and bicarbonate-dependent mucus properties. Clearance failure and inflammation reinforce each other; the airway disease is more than mucus quantity alone."
+        },
+        "question": "How can a channel defect affect breathing?",
+        "answers": [
+          "It changes airway surface conditions and mucus clearance.",
+          "It directly removes all lung air sacs at birth.",
+          "It only changes the color of the Golgi."
+        ],
+        "correct": 0,
+        "feedback": "Surface transport links a molecular defect to airway defense.",
+        "refs": [
+          2,
+          5
+        ]
+      },
+      {
+        "title": "Obstruction and infection",
+        "lead": "Obstruction and infection",
+        "levels": {
+          "emt": "Retained secretions can contribute to airway obstruction and recurrent infection.",
+          "aemt": "Mucus retention, infection, and inflammation can worsen airway function and contribute to structural damage over time.",
+          "paramedic": "Chronic infection and inflammatory injury can produce bronchiectasis and heterogeneous ventilation. An exacerbation may increase airway obstruction and gas-exchange impairment on top of chronic disease."
+        },
+        "question": "What can make an exacerbation physiologically serious?",
+        "answers": [
+          "Worsened ventilation and gas exchange on top of chronic disease.",
+          "A change in protein names alone.",
+          "A guarantee that all symptoms are harmless mucus."
+        ],
+        "correct": 0,
+        "feedback": "Acute deterioration should be assessed against the patient's baseline.",
+        "refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Compare with baseline",
+        "lead": "Compare with baseline",
+        "levels": {
+          "emt": "More cough, breathlessness, or low oxygen compared with usual needs assessment.",
+          "aemt": "Ask about usual oxygenation, current therapies, sputum changes, fever, chest pain, and hemoptysis. Do not assume all deterioration is an uncomplicated exacerbation.",
+          "paramedic": "Assess ventilation, oxygenation, and perfusion. Sudden pleuritic pain or marked deterioration raises concern for complications such as pneumothorax; substantial hemoptysis also changes urgency and airway risk."
+        },
+        "question": "Why ask about the patient's baseline?",
+        "answers": [
+          "Chronic findings may differ from a new dangerous change.",
+          "Baseline makes vital signs unnecessary.",
+          "Known CF rules out other acute problems."
+        ],
+        "correct": 0,
+        "feedback": "Trend and context help distinguish chronic disease from acute deterioration.",
+        "refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Patient findings → support gas exchange",
+        "lead": "Patient findings → support gas exchange",
+        "levels": {
+          "emt": "CF airway disease can cause worsening cough and breathlessness. Support breathing and arrange evaluation for acute deterioration.",
+          "aemt": "Support oxygenation and ventilation within scope, communicate the baseline and new changes, and arrange appropriate transport. Chronic specialty therapy is not a field rescue substitute.",
+          "paramedic": "Treat acute respiratory failure and complications while specialists evaluate the exacerbation. CFTR modulators address selected underlying defects over time, not an immediate episode of respiratory distress."
+        },
+        "question": "Are CFTR modulators an immediate EMS rescue treatment?",
+        "answers": [
+          "No. They are genotype-dependent chronic specialist therapies.",
+          "Yes. They replace ventilation support in a crisis.",
+          "Yes. They work identically for every CFTR variant."
+        ],
+        "correct": 0,
+        "feedback": "Disease-modifying therapy and immediate respiratory support serve different time scales.",
+        "refs": [
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Assess ABCs and the change from baseline. Provide indicated oxygen and ventilation support under protocol, and transport for evaluation. New major hemoptysis, sudden chest pain, or severe distress requires urgent escalation.",
+      "aemt": "Relate obstruction and uneven ventilation to worsening gas exchange. Support oxygenation and ventilation within scope and reassess work of breathing, mental status, and saturation. Bronchodilator use depends on the clinical picture and local protocol.",
+      "paramedic": "Prehospital: support oxygenation and ventilation according to severity and protocol while assessing for exacerbation, pneumothorax, major hemoptysis, or other causes. Obstruction and secretion burden can create uneven ventilation; reassess breathing effort, oxygenation, mental status, and response. A bronchodilator may address coexisting bronchospasm, but it does not correct CFTR trafficking or clear every obstructed airway.\nDefinitive care: specialist-directed airway clearance and antimicrobial treatment address retained secretions and infection, with selection informed by the patient's prior organisms and current illness. Complications can require a different urgent plan.\nLong-term physiology: in eligible patients, CFTR correctors such as elexacaftor and tezacaftor improve processing and delivery of some defective proteins, while ivacaftor improves channel gating. The 2019 trial demonstrated benefit in its specified Phe508del population; it does not establish identical benefit for every genotype. These therapies help address the upstream defect over time. They do not replace acute respiratory support or prove that a patient's Golgi is structurally repaired."
+    },
+    "treatmentRefs": [
+      4,
+      5,
+      6
+    ],
+    "advanced": {
+      "question": "Why combine a CFTR corrector with a potentiator in eligible patients?",
+      "answers": [
+        "Delivery of usable protein and channel opening are different problems.",
+        "Both are immediate oxygen-replacement therapies.",
+        "Both work by destroying the Golgi."
+      ],
+      "correct": 0,
+      "feedback": "A corrector can improve processing/trafficking of susceptible variants; a potentiator improves channel activity. Eligibility depends on the variant and specialist guidance."
+    },
+    "complaints": [
+      "dyspnea"
+    ],
+    "group": "Inside the cell",
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Golgi connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 57q50-20 100 0M55 72q45-20 90 0M61 87q39-20 78 0M68 102q32-20 64 0\"/><circle cx=\"157\" cy=\"77\" r=\"6\"/><circle cx=\"148\" cy=\"104\" r=\"5\"/><circle cx=\"45\" cy=\"105\" r=\"5\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Golgi</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "cellular-energy-ischemic-stroke",
+    "title": "Cellular Energy → Ischemic Stroke",
+    "subtitle": "Follow loss of blood flow to disrupted neurons and sudden neurological deficits.",
+    "complaints": [
+      "altered-mental-status",
+      "neurological-deficit"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "Brain cells need a continuous energy supply to maintain ion gradients and signaling. An ischemic stroke interrupts that supply. This trail follows one injury pathway; hemorrhagic stroke and stroke mimics require different evaluation and care.",
+    "case": "A patient suddenly has facial asymmetry, arm weakness, and difficulty speaking. Family last saw them at their usual baseline shortly before the symptoms began. Connect the findings to interrupted brain perfusion without delaying stroke assessment.",
+    "caution": "Field findings cannot distinguish ischemic from hemorrhagic stroke with certainty or define the salvageable tissue. Hypoglycemia and other conditions can mimic stroke. Improvement or mild symptoms do not make the initial event unimportant.",
+    "sources": [
+      {
+        "label": "Ionic Regulation of Cell Volume Changes and Cell Death after Ischemic Stroke (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3978072/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "The science of cerebral ischemia and the quest for neuroprotection: navigating past failure to future success",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4652647/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Role of Na+/K+-ATPase in ischemic stroke: in-depth perspectives from physiology to pharmacology (2021)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34839371/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke",
+        "url": "https://doi.org/10.1161/STR.0000000000000513",
+        "kind": "Peer-reviewed clinical guideline"
+      },
+      {
+        "label": "2025 update to ESO guideline on blood pressure management in acute ischaemic stroke and intracerebral haemorrhage",
+        "url": "https://academic.oup.com/esj/article/11/5/aakag004/8671384",
+        "kind": "Peer-reviewed clinical guideline"
+      },
+      {
+        "label": "Acute Ischemic Stroke: Acute Management and Selection for Endovascular Therapy (2020)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7224969/",
+        "kind": "Peer-reviewed foundational assessment review; use current guideline for eligibility"
+      },
+      {
+        "label": "Redefining the Cerebral Ischemic Core–Penumbra–Oligemia Continuum (2026)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13296640/",
+        "kind": "Peer-reviewed physiology review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Energy maintains signaling",
+        "lead": "Energy maintains signaling",
+        "levels": {
+          "emt": "Neurons need energy to maintain the ion differences that allow brain signals.",
+          "aemt": "ATP supports sodium–potassium pumping and other transport. These gradients help neurons send signals and regulate cell volume.",
+          "paramedic": "Na+/K+-ATPase maintains electrochemical gradients at substantial energy cost. Signaling, calcium control, and volume regulation depend on that energy-supported homeostasis."
+        },
+        "question": "What does energy help a neuron maintain?",
+        "answers": [
+          "Ion gradients and signaling.",
+          "Unlimited energy storage for days without blood flow.",
+          "Identical ion concentrations inside and outside."
+        ],
+        "correct": 0,
+        "feedback": "Neuronal signaling depends on maintained gradients, not merely the presence of a membrane.",
+        "refs": [
+          1,
+          3
+        ]
+      },
+      {
+        "title": "Blood flow is interrupted",
+        "lead": "Blood flow is interrupted",
+        "levels": {
+          "emt": "A blocked brain artery can reduce delivery of oxygen and glucose.",
+          "aemt": "Reduced perfusion limits substrates needed for ATP production. The effect varies with the obstruction, collateral blood flow, and duration.",
+          "paramedic": "The ischemic core and surrounding threatened tissue have different perfusion and injury states. Collateral circulation and metabolic demand influence the rate at which injury develops."
+        },
+        "question": "Do all affected brain cells become irreversibly injured at the same instant?",
+        "answers": [
+          "Yes. There is never threatened tissue.",
+          "No. Perfusion and tissue states vary.",
+          "Yes. Collateral blood flow cannot matter."
+        ],
+        "correct": 1,
+        "feedback": "The tissue pattern is variable; timely evaluation remains essential.",
+        "refs": [
+          2,
+          7
+        ]
+      },
+      {
+        "title": "Pump failure → cell injury",
+        "lead": "Pump failure → cell injury",
+        "levels": {
+          "emt": "Insufficient energy disrupts neuronal signaling and can injure brain cells.",
+          "aemt": "Failing transport allows ion redistribution and cellular swelling. Abnormal signaling can amplify injury beyond the initial energy shortage.",
+          "paramedic": "Depolarization, excessive glutamate signaling, and calcium entry promote excitotoxic injury. Cytotoxic edema is intracellular swelling; it is not identical to later barrier-leak edema."
+        },
+        "question": "Why does an ATP shortage affect more than energy supply?",
+        "answers": [
+          "It stops every chemical reaction harmlessly.",
+          "It makes neurons independent of blood flow.",
+          "It disrupts ion control, signaling, and cell volume."
+        ],
+        "correct": 2,
+        "feedback": "Energy failure changes several connected processes.",
+        "refs": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Location determines function lost",
+        "lead": "Location determines function lost",
+        "levels": {
+          "emt": "Injury in different brain areas causes different neurological problems.",
+          "aemt": "Weakness, language difficulty, visual changes, or imbalance depend on the affected structures. No single symptom covers every stroke.",
+          "paramedic": "Deficits reflect disrupted neural networks and vascular territories. Posterior-circulation presentations may not fit a simple face–arm–speech pattern; maintain a broader assessment."
+        },
+        "question": "Can a normal face–arm–speech screen exclude every stroke?",
+        "answers": [
+          "No. Other patterns can occur.",
+          "Yes. All strokes affect the same network.",
+          "Yes. Only a headache can occur outside that screen."
+        ],
+        "correct": 0,
+        "feedback": "Screening supports recognition but does not capture every presentation.",
+        "refs": [
+          4,
+          6
+        ]
+      },
+      {
+        "title": "Preserve the timeline",
+        "lead": "Preserve the timeline",
+        "levels": {
+          "emt": "Sudden neurological changes need prompt assessment and an accurate last-known-well time.",
+          "aemt": "Obtain last-known-well, symptoms, glucose when authorized, and relevant medications. Use the local stroke screen and destination pathway.",
+          "paramedic": "Differentiate symptom discovery from last-known-well and communicate both. Stroke severity, suspected large-vessel occlusion, transport time, and local system capabilities shape destination decisions."
+        },
+        "question": "Which time is essential when symptoms are discovered after sleep?",
+        "answers": [
+          "Only the ambulance arrival time.",
+          "The last time the patient was known to be at baseline.",
+          "A guessed time halfway through the night."
+        ],
+        "correct": 1,
+        "feedback": "Do not invent onset; provide the known timeline and uncertainty.",
+        "refs": [
+          4,
+          6
+        ]
+      },
+      {
+        "title": "Patient findings → stroke pathway",
+        "lead": "Patient findings → stroke pathway",
+        "levels": {
+          "emt": "Sudden weakness or speech changes can mean stroke. Support ABCs and activate the local stroke pathway.",
+          "aemt": "Support oxygenation and perfusion, correct documented hypoglycemia within scope, and arrange timely stroke evaluation. Continue reassessment even if deficits improve.",
+          "paramedic": "Care aims to preserve threatened tissue and enable safe reperfusion assessment. Field neurological findings cannot authorize thrombolysis without the required imaging and eligibility evaluation."
+        },
+        "question": "Does symptom improvement cancel the need for urgent stroke evaluation?",
+        "answers": [
+          "Yes. All threatened tissue is proven safe.",
+          "Yes. Improvement excludes a vascular cause.",
+          "No. The event still needs prompt evaluation."
+        ],
+        "correct": 2,
+        "feedback": "Clinical improvement does not reveal the full vascular or tissue state.",
+        "refs": [
+          4,
+          6
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Support ABCs, use an approved stroke screen, check glucose if authorized, document last-known-well, and follow the destination and notification pathway. Avoid delays for the science explanation. Reassess symptoms and perfusion.",
+      "aemt": "Connect cerebral blood flow to substrate delivery and neuronal function. Support oxygenation and circulation within scope, treat documented hypoglycemia, and communicate the timeline, medications, and changing deficits. A stroke mimic can coexist with another illness.",
+      "paramedic": "Prehospital: prioritize stroke recognition, last-known-well, serial neurological assessment, glucose, and timely transport to the appropriate facility. Support hypoxemia and avoid hypotension. A high blood pressure is not, by itself, a reason for routine field normalization: impaired autoregulation can make threatened tissue dependent on perfusion pressure. Follow the stroke protocol and medical direction rather than applying a chronic hypertension target.\nDefinitive care: brain and vascular imaging distinguish hemorrhage, occlusion, and treatment eligibility. Selected patients receive intravenous thrombolysis or thrombectomy to restore flow; the benefit must be balanced with bleeding risk and patient-specific criteria. Blood-pressure requirements differ before and after treatment and with competing emergencies. Restoring perfusion may salvage threatened tissue, but it cannot guarantee recovery of already infarcted cells. Reassess neurological status, airway protection, oxygenation, circulation, and the timeline. Do not infer an individual molecular injury stage from a field symptom or a single blood-pressure reading."
+    },
+    "treatmentRefs": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "advanced": {
+      "question": "Why can indiscriminate blood-pressure lowering be risky before stroke imaging?",
+      "answers": [
+        "Threatened ischemic tissue may depend on systemic perfusion pressure, and stroke type is uncertain.",
+        "All elevated pressure is harmless and never needs treatment.",
+        "Lower pressure always increases cerebral oxygen delivery."
+      ],
+      "correct": 0,
+      "feedback": "Maintain perfusion while following the stroke pathway. Imaging, treatment eligibility, and competing conditions determine the appropriate blood-pressure plan."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Neuron connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"87\" cy=\"83\" r=\"22\"/><circle cx=\"87\" cy=\"83\" r=\"6\"/><path d=\"M65 83H49l-12-17m12 17-12 17m41-38-9-22m9 22 14-24m9 67-2 25m22-47h31l14-15m-14 15 14 15\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Neuron</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "mast-cells-anaphylaxis",
+    "title": "Mast Cells → Anaphylaxis",
+    "subtitle": "From mediator release to airway problems and circulatory collapse.",
+    "complaints": [
+      "dyspnea",
+      "allergic-reaction"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "Mast cells participate in immune defense. In anaphylaxis, widespread mediator release can rapidly affect airways and circulation. The familiar IgE pathway is one mechanism; not all anaphylaxis follows an identical immune route.",
+    "case": "After a likely allergen exposure, a patient develops throat tightness, wheezing, dizziness, and a spreading itchy rash. Connect the reaction to both breathing and circulatory risk.",
+    "caution": "Anaphylaxis can occur without a rash. A normal early blood pressure does not exclude progression. Different immune mechanisms can produce similar clinical emergencies; field treatment should not await molecular confirmation.",
+    "sources": [
+      {
+        "label": "Mechanisms of mast cell signaling in anaphylaxis (2009)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2788154/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Regulation of vascular permeability in anaphylaxis (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003654/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Pathophysiological, Cellular, and Molecular Events of the Vascular System in Anaphylaxis (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8965328/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Evidence update for the treatment of anaphylaxis (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8139870/",
+        "kind": "Peer-reviewed evidence review and treatment recommendations"
+      },
+      {
+        "label": "Management of anaphylaxis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594539/",
+        "kind": "Peer-reviewed clinical treatment review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Immune cells release mediators",
+        "lead": "Immune cells release mediators",
+        "levels": {
+          "emt": "Mast cells release chemical signals that help coordinate immune responses.",
+          "aemt": "Mast cells store some mediators in granules and synthesize others after activation. Their location near vessels and tissues helps shape the response.",
+          "paramedic": "In a common pathway, allergen cross-linking of receptor-bound IgE initiates signaling and degranulation. Histamine, lipid mediators, and other signals have overlapping but distinct effects."
+        },
+        "question": "What is released when mast cells activate?",
+        "answers": [
+          "A complete replacement for oxygen.",
+          "Chemical mediators.",
+          "Only red blood cells."
+        ],
+        "correct": 1,
+        "feedback": "Immune mediators act on nearby and distant tissues.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "The response becomes systemic",
+        "lead": "The response becomes systemic",
+        "levels": {
+          "emt": "A severe reaction can spread beyond a local itch or swelling.",
+          "aemt": "Mediator effects can involve skin, the airway, breathing, and circulation at the same time. The clinical pattern matters more than identifying one mediator.",
+          "paramedic": "IgE-independent mechanisms can also generate anaphylaxis. Heterogeneous signaling converges on airway and cardiovascular dysfunction; an IgE test is not a prerequisite for emergency treatment."
+        },
+        "question": "Must the exact immune pathway be known before responding?",
+        "answers": [
+          "Yes. Treatment waits for an IgE result.",
+          "Yes. A rash establishes every mechanism.",
+          "No. Recognize the clinical emergency."
+        ],
+        "correct": 2,
+        "feedback": "The syndrome can require treatment before laboratory evidence is available.",
+        "refs": [
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "title": "Mediator effects → airway and vessel changes",
+        "lead": "Mediator effects → airway and vessel changes",
+        "levels": {
+          "emt": "Anaphylaxis can narrow airways and make vessels dilate and leak, causing breathing difficulty or shock.",
+          "aemt": "Bronchospasm and mucosal swelling threaten airflow. Vasodilation and capillary leak reduce effective circulation through different mechanisms.",
+          "paramedic": "Endothelial barrier changes permit fluid escape while vascular relaxation reduces resistance. These can sharply lower filling and pressure even without external fluid loss."
+        },
+        "question": "Why can anaphylaxis impair circulation without bleeding?",
+        "answers": [
+          "Vasodilation and vascular leakage can reduce effective circulation.",
+          "Histamine replaces all circulating blood.",
+          "Only bronchospasm determines blood pressure."
+        ],
+        "correct": 0,
+        "feedback": "The airway and circulation may both need urgent treatment.",
+        "refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "One drug addresses several mechanisms",
+        "lead": "One drug addresses several mechanisms",
+        "levels": {
+          "emt": "Epinephrine acts on several parts of the reaction.",
+          "aemt": "Alpha effects support vascular tone and reduce mucosal edema; beta effects help cardiac support and bronchodilation.",
+          "paramedic": "Adrenergic receptor effects counter multiple physiological threats. The first-line intramuscular route offers a practical safety–effectiveness balance; IV bolus dosing errors can cause serious harm."
+        },
+        "question": "Why is epinephrine central to anaphylaxis care?",
+        "answers": [
+          "It only reduces itching.",
+          "It addresses multiple airway and circulatory effects.",
+          "It replaces the need to assess breathing."
+        ],
+        "correct": 1,
+        "feedback": "Epinephrine has actions that an antihistamine does not.",
+        "refs": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Recognize severity and progression",
+        "lead": "Recognize severity and progression",
+        "levels": {
+          "emt": "Exposure plus breathing difficulty or circulatory problems can indicate anaphylaxis even without a rash.",
+          "aemt": "Assess airway sounds, breathing effort, perfusion, mental status, and exposure history. Reassess because symptoms can evolve quickly.",
+          "paramedic": "Distinguish a limited skin reaction from anaphylaxis while recognizing incomplete presentations. Persistent or recurrent symptoms require further assessment and protocol-directed escalation."
+        },
+        "question": "Can absent hives rule out anaphylaxis?",
+        "answers": [
+          "Yes. Hives are always required.",
+          "Yes. Shock cannot occur without itching.",
+          "No. Serious airway or circulation involvement may occur without them."
+        ],
+        "correct": 2,
+        "feedback": "Skin findings are helpful but not mandatory in every presentation.",
+        "refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Patient findings → prompt epinephrine",
+        "lead": "Patient findings → prompt epinephrine",
+        "levels": {
+          "emt": "Anaphylaxis may cause airway swelling, wheeze, or shock. Give authorized epinephrine promptly and support ABCs.",
+          "aemt": "Follow the anaphylaxis protocol for epinephrine and supportive care. Reassess breathing and circulation; adjuncts should not delay first-line treatment.",
+          "paramedic": "Separate treatment of the life-threatening physiology from relief of skin symptoms. Refractory reactions can require advanced circulatory support and hospital monitoring."
+        },
+        "question": "Can an antihistamine replace epinephrine for airway obstruction or shock?",
+        "answers": [
+          "No. It does not reverse those threats adequately.",
+          "Yes. Relief of itching guarantees stable circulation.",
+          "Yes. Both drugs act identically."
+        ],
+        "correct": 0,
+        "feedback": "A less itchy patient can still have a life-threatening reaction.",
+        "refs": [
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Recognize the exposure and multisystem pattern, provide authorized intramuscular epinephrine promptly, support ABCs, and arrange transport. Reassess frequently. Do not wait for hives or for low blood pressure to appear.",
+      "aemt": "Treat both breathing and circulation under the anaphylaxis protocol. Vascular leak and vasodilation may require protocol-directed fluid support; bronchospasm may require an adjunct bronchodilator. Neither replaces epinephrine.",
+      "paramedic": "Prehospital: intramuscular epinephrine is first-line treatment for anaphylaxis. Alpha-mediated vasoconstriction counters loss of vascular tone and mucosal swelling; beta effects support the heart and relax airway smooth muscle. Support oxygenation and ventilation when needed, and reassess perfusion, mental status, airway sounds, and breathing after treatment. Crystalloid can support reduced effective circulating volume, but repeated assessment still matters.\nPersistent shock or airway compromise requires protocol-directed escalation and early medical direction. An authorized epinephrine infusion may be needed for refractory physiology with appropriate monitoring; routine unmonitored IV bolus epinephrine is not equivalent to the first-line IM approach. Bronchodilators can supplement care for bronchospasm but cannot correct vascular collapse. Antihistamines chiefly relieve skin symptoms, and current evidence does not support them or corticosteroids as substitutes for epinephrine or reliable prevention of biphasic reactions.\nDefinitive care: continued observation and escalation are individualized to severity and response. Initial improvement does not establish that recurrence is impossible or that discharge is safe."
+    },
+    "treatmentRefs": [
+      3,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "Wheezing improves after an adjunct bronchodilator, but the patient remains hypotensive. What still needs treatment?",
+      "answers": [
+        "Nothing; improved wheezing proves the reaction is over.",
+        "The anaphylactic circulatory physiology; bronchodilation does not replace epinephrine and support.",
+        "Only itching; airway drugs always restore vascular tone."
+      ],
+      "correct": 1,
+      "feedback": "Different symptoms arise through different mechanisms. Treat and reassess the airway and circulation, not just one improved finding."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Mast cell connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"99\" cy=\"82\" r=\"45\"/><circle cx=\"90\" cy=\"78\" r=\"14\"/><circle cx=\"70\" cy=\"64\" r=\"3\"/><circle cx=\"73\" cy=\"95\" r=\"3\"/><circle cx=\"100\" cy=\"110\" r=\"3\"/><circle cx=\"119\" cy=\"96\" r=\"3\"/><circle cx=\"117\" cy=\"64\" r=\"3\"/><circle cx=\"99\" cy=\"48\" r=\"3\"/><circle cx=\"137\" cy=\"70\" r=\"3\"/><circle cx=\"153\" cy=\"67\" r=\"3\"/><circle cx=\"155\" cy=\"98\" r=\"3\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Mast cell</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "opioid-receptors-respiratory-depression",
+    "title": "Opioid Receptors → Respiratory Depression",
+    "subtitle": "Follow suppressed respiratory signaling to inadequate gas exchange.",
+    "complaints": [
+      "dyspnea",
+      "altered-mental-status"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "Opioid receptors influence neural signaling. Opioid effects on breathing networks can reduce ventilation, leading to carbon dioxide retention and hypoxemia. This trail explains why respiratory support and receptor reversal serve complementary goals.",
+    "case": "An unresponsive patient has slow, shallow breathing and a possible opioid exposure. Focus on airway and ventilation while assessing other causes of altered mental status.",
+    "caution": "Small pupils or reported exposure do not establish the only cause. Co-ingestants, hypoglycemia, brain injury, and other problems can coexist. A reassuring saturation on supplemental oxygen does not prove adequate ventilation.",
+    "sources": [
+      {
+        "label": "Multi-Level Regulation of Opioid-Induced Respiratory Depression (2020)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7864237/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Opioid-induced respiratory depression (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10874713/",
+        "kind": "Peer-reviewed physiology and rescue-treatment review"
+      },
+      {
+        "label": "Treatment of opioid overdose: current approaches and recent advances (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8986509/",
+        "kind": "Peer-reviewed treatment review"
+      },
+      {
+        "label": "Review of naloxone safety for opioid overdose: practical considerations for new technology and expanded public access (2015)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4308412/",
+        "kind": "Peer-reviewed safety review"
+      },
+      {
+        "label": "Management of Opioid Analgesic Overdose (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3739053/",
+        "kind": "Peer-reviewed clinical review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Brain signals organize breathing",
+        "lead": "Brain signals organize breathing",
+        "levels": {
+          "emt": "Brainstem networks help control breathing rate and depth.",
+          "aemt": "Breathing reflects rhythm generation plus inputs from chemical sensors and higher centers. Opioid receptors are present in several relevant networks.",
+          "paramedic": "Mu-opioid receptor activation modifies neural excitability and synaptic transmission across breathing circuits. Respiratory control is distributed, not confined to a single switch."
+        },
+        "question": "What controls automatic breathing?",
+        "answers": [
+          "Only the patient's voluntary effort.",
+          "Only the amount of oxygen in the room.",
+          "Interacting neural networks and inputs."
+        ],
+        "correct": 2,
+        "feedback": "Automatic breathing integrates multiple signals.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "Opioids suppress the drive",
+        "lead": "Opioids suppress the drive",
+        "levels": {
+          "emt": "Opioids can weaken the signals that maintain breathing.",
+          "aemt": "Opioid effects can reduce respiratory rhythm and the response to rising carbon dioxide. Sedation and upper-airway effects may add to the problem.",
+          "paramedic": "Effects vary with receptor occupancy, drug kinetics, co-ingestants, and individual susceptibility. Rate and tidal volume may both fall, decreasing alveolar ventilation."
+        },
+        "question": "Can shallow breathing matter even if a few breaths are present?",
+        "answers": [
+          "Yes. Rate and depth both affect ventilation.",
+          "No. Any breathing rate guarantees gas exchange.",
+          "No. Respiratory depth cannot change."
+        ],
+        "correct": 0,
+        "feedback": "Count and assess breaths; do not use rate alone.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Less ventilation → CO2 retention",
+        "lead": "Less ventilation → CO2 retention",
+        "levels": {
+          "emt": "Slow or shallow breathing removes too little carbon dioxide and can also cause low oxygen.",
+          "aemt": "Hypoventilation raises arterial carbon dioxide and can lead to respiratory acidemia. Oxygen alone does not restore the missing ventilation.",
+          "paramedic": "Alveolar ventilation determines CO2 clearance. Supplemental oxygen may improve saturation while hypoventilation continues; saturation and ventilation are different physiological signals."
+        },
+        "question": "Does oxygen alone ensure adequate CO2 clearance?",
+        "answers": [
+          "Yes. Oxygen mechanically creates breaths.",
+          "No. Ventilation is still required.",
+          "Yes. A normal saturation excludes hypoventilation."
+        ],
+        "correct": 1,
+        "feedback": "Oxygen support and ventilation support address different needs.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Naloxone competes at receptors",
+        "lead": "Naloxone competes at receptors",
+        "levels": {
+          "emt": "Naloxone can reverse opioid effects on breathing.",
+          "aemt": "Naloxone blocks opioid receptor effects but does not remove the opioid from the body. Response depends on the drug, route, and timing.",
+          "paramedic": "Competitive antagonism can restore respiratory activity, but antagonist exposure may decline while opioid effects persist. Recurrent depression is therefore possible even after an initial response."
+        },
+        "question": "Does naloxone remove every opioid molecule?",
+        "answers": [
+          "Yes. It filters all opioids into urine immediately.",
+          "Yes. A response prevents any recurrence.",
+          "No. It antagonizes receptor effects."
+        ],
+        "correct": 2,
+        "feedback": "Receptor blockade and drug elimination are different.",
+        "refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Measure response in breathing",
+        "lead": "Measure response in breathing",
+        "levels": {
+          "emt": "Improved breathing is more useful than wakefulness alone.",
+          "aemt": "Reassess airway protection, respiratory rate and depth, oxygenation, and mental status. Continue evaluating coexisting causes.",
+          "paramedic": "Capnography, when available, complements clinical assessment but must be interpreted with waveform quality and perfusion. Vomiting or withdrawal after reversal can add airway and safety risks."
+        },
+        "question": "What is a meaningful immediate response?",
+        "answers": [
+          "Adequate breathing and airway support with ongoing reassessment.",
+          "Only opening the eyes once.",
+          "Only a change in pupil size."
+        ],
+        "correct": 0,
+        "feedback": "The rescue goal centers on sustained respiratory function.",
+        "refs": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Patient findings → support ventilation",
+        "lead": "Patient findings → support ventilation",
+        "levels": {
+          "emt": "Suspected opioid depression with inadequate breathing needs airway support, ventilation, and authorized naloxone.",
+          "aemt": "Provide protocol-directed respiratory support while giving naloxone; do not delay needed ventilation awaiting drug response. Reassess and arrange further evaluation.",
+          "paramedic": "Match naloxone use to the rescue protocol, the route, and repeated assessment. Lack of response or recurrent depression requires continued respiratory support and a broader differential."
+        },
+        "question": "Should needed ventilation wait until naloxone works?",
+        "answers": [
+          "Yes. Oxygen saturation always stays safe.",
+          "No. Support breathing immediately.",
+          "Yes. Naloxone eliminates all airway risks."
+        ],
+        "correct": 1,
+        "feedback": "Rescue treatment and gas-exchange support should proceed together.",
+        "refs": [
+          2,
+          3,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Support the airway and assist ventilation when breathing is inadequate. Give naloxone if authorized and follow the rescue protocol. Reassess rate, depth, airway protection, and mental status; improvement can be temporary.",
+      "aemt": "Connect insufficient ventilation to CO2 retention as well as low oxygen. Respiratory support is essential even when naloxone is being given. Use available monitoring and reassess for recurrent depression and co-ingestants.",
+      "paramedic": "Prehospital: establish effective ventilation and oxygenation while treating suspected opioid effects under protocol. Naloxone antagonizes receptors; it does not clear the opioid or reverse unrelated sedatives. Where protocols permit titration, aim for adequate ventilation rather than an unnecessarily abrupt full reversal, while never delaying adequate rescue in apnea or severe deterioration. Precipitated withdrawal can cause agitation and vomiting, creating additional airway and safety concerns.\nReassess respiratory rate, tidal excursion, airway protection, oxygenation, mental status, and capnography when available. Supplemental oxygen may mask hypoventilation on pulse oximetry. Persistent respiratory failure warrants escalation regardless of whether some arousal occurs.\nDefinitive care: recurrence may require further antagonist dosing, an infusion, or advanced respiratory support, especially with longer-acting exposures. Observation depends on the agent, response, and clinical context; one successful dose does not establish safe discharge. Maintain the differential for co-ingestion, hypoglycemia, trauma, or other neurological disease. Sustained gas exchange is the practical endpoint, not a single moment of wakefulness."
+    },
+    "treatmentRefs": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "A patient wakes after naloxone, then becomes slow-breathing again. What explains the risk?",
+      "answers": [
+        "Naloxone has permanently removed the opioid, so recurrence is impossible.",
+        "A normal earlier saturation proves the new breathing pattern is safe.",
+        "Opioid effects can outlast antagonist effects, so respiratory support and reassessment remain necessary."
+      ],
+      "correct": 2,
+      "feedback": "Duration of receptor blockade may be shorter than the exposure's effect. Reassess and repeat or escalate treatment under protocol while supporting ventilation."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Receptor connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 86h41m28 0h43M44 104h112m-71-18V65l14 12 14-12v21m-28 0v28h28V86\"/><path d=\"m89 47 10-12 10 12-10 12Z\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Receptor</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "glucose-hypoglycemia-brain",
+    "title": "Glucose → Hypoglycemia & the Brain",
+    "subtitle": "Connect inadequate fuel to confusion, seizures, and recurrent risk.",
+    "complaints": [
+      "altered-mental-status",
+      "neurological-deficit"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "Glucose is a major brain fuel. When circulating glucose is too low, both protective stress responses and impaired brain function can appear. This complements the DKA trail: high and low glucose create different physiological problems.",
+    "case": "A patient with diabetes is confused and sweaty after taking medication and missing a meal. Their measured glucose is low. Connect the symptoms to both counterregulation and inadequate brain fuel.",
+    "caution": "Not every confused or sweaty patient is hypoglycemic. Confirm glucose when possible and keep the differential open. Symptoms may be less noticeable after recurrent episodes, and recovery after treatment can be temporary.",
+    "sources": [
+      {
+        "label": "Impact of hypoglycemia on brain metabolism during diabetes (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179939/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Central Mechanisms of Glucose Sensing and Counterregulation in Defense of Hypoglycemia (2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6505456/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/",
+        "kind": "Peer-reviewed clinical standards"
+      },
+      {
+        "label": "Diabetes: how to manage patients experiencing hypoglycaemia (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205569/",
+        "kind": "Peer-reviewed clinical review"
+      },
+      {
+        "label": "Treatment of sulfonylurea and insulin overdose (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4767194/",
+        "kind": "Peer-reviewed toxicology treatment review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Glucose supports brain function",
+        "lead": "Glucose supports brain function",
+        "levels": {
+          "emt": "The brain uses glucose as a major fuel for normal activity.",
+          "aemt": "Blood glucose supplies substrate for brain metabolism. A limited available supply can impair neuronal function before causing permanent injury.",
+          "paramedic": "Glucose uptake, glycolysis, and oxidative metabolism support ATP generation. Fuel alternatives and adaptation exist, but they do not make severe acute hypoglycemia safe."
+        },
+        "question": "Why is low glucose clinically important?",
+        "answers": [
+          "It can impair brain function.",
+          "The brain never uses glucose.",
+          "Only skin cells need circulating fuel."
+        ],
+        "correct": 0,
+        "feedback": "Fuel availability affects neuronal function.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "title": "The body detects falling glucose",
+        "lead": "The body detects falling glucose",
+        "levels": {
+          "emt": "The body tries to protect against falling blood glucose.",
+          "aemt": "Reduced insulin secretion and increased counterregulatory hormones help preserve glucose. Diabetes treatment or impaired responses can overwhelm those defenses.",
+          "paramedic": "Glucagon and sympathoadrenal responses promote fuel availability. Recurrent hypoglycemia can shift warning and counterregulatory thresholds, contributing to impaired awareness."
+        },
+        "question": "Are warning symptoms equally reliable in every patient?",
+        "answers": [
+          "Yes. Everyone always sweats first.",
+          "No. Recurrent episodes can blunt awareness.",
+          "Yes. A patient without tremor cannot be hypoglycemic."
+        ],
+        "correct": 1,
+        "feedback": "A lack of typical warnings does not establish safe glucose.",
+        "refs": [
+          2
+        ]
+      },
+      {
+        "title": "Low fuel → brain dysfunction",
+        "lead": "Low fuel → brain dysfunction",
+        "levels": {
+          "emt": "Too little glucose can cause confusion, seizures, or unconsciousness.",
+          "aemt": "Neuroglycopenia is impaired brain function from insufficient glucose. Sweating and tremor often reflect the accompanying autonomic response.",
+          "paramedic": "Separate substrate-related neurological dysfunction from adrenergic warning symptoms. Severity and duration influence risk; a measured glucose and serial examination are more useful than symptom stereotypes."
+        },
+        "question": "Which symptom most directly reflects impaired brain function?",
+        "answers": [
+          "A glucose meter turning on.",
+          "Only a fast pulse without any context.",
+          "Confusion or seizure."
+        ],
+        "correct": 2,
+        "feedback": "Autonomic warning signs and neuroglycopenia are related but distinct.",
+        "refs": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Restore substrate safely",
+        "lead": "Restore substrate safely",
+        "levels": {
+          "emt": "Glucose treatment supplies fuel, but the route must be safe.",
+          "aemt": "Oral glucose requires safe swallowing and adequate alertness. Parenteral treatment is needed when oral intake is unsafe, according to scope and protocol.",
+          "paramedic": "Dextrose directly increases available glucose. Glucagon promotes hepatic glucose release, so its effect can be limited when glycogen stores are depleted; treatment selection depends on access and context."
+        },
+        "question": "Why is oral glucose unsafe in a patient who cannot protect the airway?",
+        "answers": [
+          "They may aspirate and cannot safely swallow.",
+          "It always destroys brain cells.",
+          "All glucose preparations are inhaled."
+        ],
+        "correct": 0,
+        "feedback": "Choose the route according to airway safety and authorized care.",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Look for recurrence and cause",
+        "lead": "Look for recurrence and cause",
+        "levels": {
+          "emt": "Improvement does not prove that glucose will remain normal.",
+          "aemt": "Medication duration, reduced intake, illness, or impaired clearance can cause recurrence. Repeat glucose and neurological assessment.",
+          "paramedic": "Long-acting insulin and sulfonylureas can sustain risk after a brief glucose response. In sulfonylurea toxicity, glucose-stimulated insulin release can contribute to repeated hypoglycemia."
+        },
+        "question": "Why repeat glucose after initial improvement?",
+        "answers": [
+          "One treatment always lasts indefinitely.",
+          "The underlying medication or illness may still be active.",
+          "Normal speech proves all drug effects have ended."
+        ],
+        "correct": 1,
+        "feedback": "Correction and elimination of the trigger happen on different timelines.",
+        "refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Patient findings → correct and reassess",
+        "lead": "Patient findings → correct and reassess",
+        "levels": {
+          "emt": "Low glucose can cause altered behavior or unconsciousness. Treat by an authorized safe route and reassess.",
+          "aemt": "Support ABCs, confirm and correct low glucose under protocol, and reassess mental status and glucose. Continued deficits need further evaluation.",
+          "paramedic": "Treat the measured abnormality and the patient. Persistent neurological findings after correction may indicate additional pathology; a single recovery is not a universal discharge criterion."
+        },
+        "question": "What if weakness persists after glucose correction?",
+        "answers": [
+          "Assume every neurological problem is cured.",
+          "Ignore the exam because the number improved.",
+          "Continue urgent assessment for another or coexisting cause."
+        ],
+        "correct": 2,
+        "feedback": "A corrected number does not replace reassessment of brain function.",
+        "refs": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Check glucose when authorized. Use oral glucose only when alertness and swallowing are adequate, and follow protocol for other authorized options. Support ABCs, reassess glucose and mental status, and arrange appropriate evaluation.",
+      "aemt": "Dextrose provides glucose directly; glucagon mobilizes liver stores and may work less well when those stores are depleted. Choose an authorized route that protects the airway, and reassess for recurrent low glucose.",
+      "paramedic": "Prehospital: confirm and correct hypoglycemia while protecting the airway. Protocol-directed dextrose supplies circulating substrate; titrate and reassess rather than judging success by a large glucose overshoot. Verify vascular access because extravasation of concentrated solutions can injure tissue. Glucagon can provide rescue when appropriate but depends partly on hepatic reserves and may be less effective in depleted states. Vomiting can add aspiration risk.\nRepeat glucose and neurological assessment. A recovering patient can deteriorate again if long-acting insulin, a sulfonylurea, organ dysfunction, or another trigger persists. Continued focal deficits require assessment for stroke or another coexisting problem.\nDefinitive care: prolonged insulin effects may require monitored dextrose support. Sulfonylurea toxicity has a different mechanism: drug-driven insulin secretion can continue, and hospital-directed octreotide can suppress that secretion after initial glucose correction. Treatment and observation depend on the exposure and trajectory. Improving one glucose reading does not demonstrate stable brain function or elimination of the cause."
+    },
+    "treatmentRefs": [
+      3,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "Why might sulfonylurea-associated hypoglycemia recur after dextrose?",
+      "answers": [
+        "The drug can continue driving insulin release; specialist care may need to suppress that process.",
+        "Dextrose is never useful for initial rescue.",
+        "A corrected glucose value proves the drug has been eliminated."
+      ],
+      "correct": 0,
+      "feedback": "Initial glucose rescues substrate deficiency, but continued insulin secretion can recreate it. Repeated monitoring and cause-directed care remain important."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Glucose connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m73 55 52 0 24 40-24 35H73L49 95Zm76 40h13m-37 35 8 13M73 55l-8-13\"/><text x=\"99\" y=\"101\">Glucose</text><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Glucose</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "hemoglobin-carbon-monoxide",
+    "title": "Hemoglobin → Carbon Monoxide Poisoning",
+    "subtitle": "Follow impaired oxygen carriage and cellular toxicity to brain and heart injury.",
+    "complaints": [
+      "altered-mental-status",
+      "chest-discomfort",
+      "toxic-exposure"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "Hemoglobin transports oxygen in blood. Carbon monoxide (CO) interferes with oxygen carriage and unloading, and also affects cellular respiration. A familiar oxygen-saturation number may therefore be misleading.",
+    "case": "Several people in one building develop headache and nausea while a fuel-burning appliance is running. One becomes confused. Consider a shared exposure and scene safety before entering or treating.",
+    "caution": "Do not enter an unsafe atmosphere without appropriate protection and scene clearance. Normal conventional pulse oximetry does not exclude CO poisoning. COHb concentration alone does not reliably predict the full clinical severity.",
+    "sources": [
+      {
+        "label": "Carbon Monoxide Poisoning: Pathogenesis, Management, and Future Directions of Therapy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5363978/",
+        "kind": "Peer-reviewed mechanism and treatment review"
+      },
+      {
+        "label": "Carbon Monoxide Poisoning: From Microbes to Therapeutics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11160397/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "S2k guideline diagnosis and treatment of carbon monoxide poisoning (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8607608/",
+        "kind": "Peer-reviewed clinical consensus guideline"
+      },
+      {
+        "label": "The Diagnosis and Treatment of Carbon Monoxide Poisoning (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6381775/",
+        "kind": "Peer-reviewed clinical review"
+      },
+      {
+        "label": "BTS guideline for oxygen use in adults in healthcare and emergency settings (2017)",
+        "url": "https://doi.org/10.1136/thoraxjnl-2016-209729",
+        "kind": "Peer-reviewed clinical guideline"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Hemoglobin transports oxygen",
+        "lead": "Hemoglobin transports oxygen",
+        "levels": {
+          "emt": "Hemoglobin in red blood cells carries oxygen from the lungs to tissues.",
+          "aemt": "Oxygen bound to hemoglobin supplies most arterial oxygen content. Dissolved oxygen contributes a smaller portion under ordinary conditions.",
+          "paramedic": "Oxygen delivery depends on hemoglobin concentration, its oxygen loading and unloading, and blood flow. Oxygen tension and oxygen content describe different properties."
+        },
+        "question": "What carries most oxygen in normal arterial blood?",
+        "answers": [
+          "Only oxygen dissolved in plasma.",
+          "Hemoglobin.",
+          "The pulse oximeter itself."
+        ],
+        "correct": 1,
+        "feedback": "Gas tension is not the same as total oxygen content.",
+        "refs": [
+          1,
+          5
+        ]
+      },
+      {
+        "title": "CO competes for binding",
+        "lead": "CO competes for binding",
+        "levels": {
+          "emt": "Carbon monoxide binds hemoglobin and interferes with its oxygen job.",
+          "aemt": "CO occupies binding sites and impairs release of oxygen from remaining oxygenated sites. Tissue delivery can fall even when lungs contain oxygen.",
+          "paramedic": "Carboxyhemoglobin reduces available oxygen-binding capacity and shifts the remaining oxygen-binding relationship toward tighter retention. Arterial oxygen tension can remain normal despite impaired carriage."
+        },
+        "question": "Can normal oxygen tension prove normal oxygen delivery in CO exposure?",
+        "answers": [
+          "Yes. It measures every hemoglobin site.",
+          "Yes. CO affects only the air outside the patient.",
+          "No. Hemoglobin carriage and unloading may still be impaired."
+        ],
+        "correct": 2,
+        "feedback": "A normal PaO2 is not proof of adequate oxygen content or unloading.",
+        "refs": [
+          1,
+          5
+        ]
+      },
+      {
+        "title": "Delivery and respiration fail",
+        "lead": "Delivery and respiration fail",
+        "levels": {
+          "emt": "CO can reduce oxygen delivery and disrupt cellular energy use, causing brain or heart dysfunction.",
+          "aemt": "CO toxicity extends beyond hemoglobin. Interactions with cellular proteins can impair respiration and contribute to oxidative injury.",
+          "paramedic": "Binding at cytochrome c oxidase can interfere with the mitochondrial electron transport chain. Inflammatory and oxidative pathways contribute to injury, so COHb alone does not summarize the entire toxic effect."
+        },
+        "question": "Is CO poisoning only a problem of occupied hemoglobin sites?",
+        "answers": [
+          "No. Cellular respiration and other injury pathways also matter.",
+          "Yes. Mitochondria are always unaffected.",
+          "Yes. Symptoms exactly match one COHb percentage."
+        ],
+        "correct": 0,
+        "feedback": "The blood-carriage effect is central but not the whole disease.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "A saturation can mislead",
+        "lead": "A saturation can mislead",
+        "levels": {
+          "emt": "A conventional pulse oximeter may appear reassuring despite CO poisoning.",
+          "aemt": "Conventional two-wavelength oximetry does not adequately distinguish oxyhemoglobin from carboxyhemoglobin. History and the clinical pattern remain essential.",
+          "paramedic": "Blood co-oximetry measures hemoglobin species. A conventional SpO2 or normal PaO2 cannot rule out exposure; interpretation of COHb also depends on elapsed time and prior oxygen treatment."
+        },
+        "question": "Does normal conventional SpO2 rule out CO poisoning?",
+        "answers": [
+          "Yes. It is a blood COHb test.",
+          "No. Its measurement can be misleading.",
+          "Yes. CO must always make the displayed value zero."
+        ],
+        "correct": 1,
+        "feedback": "Use the exposure history and appropriate diagnostic testing.",
+        "refs": [
+          3,
+          5
+        ]
+      },
+      {
+        "title": "Recognize the shared exposure",
+        "lead": "Recognize the shared exposure",
+        "levels": {
+          "emt": "Headache, nausea, confusion, or chest symptoms in several people can suggest a shared CO exposure.",
+          "aemt": "Assess symptoms, potential combustion sources, duration, pregnancy, and cardiac or neurological involvement. Protect responders and remove patients only through a safe rescue process.",
+          "paramedic": "Brain and heart dysfunction indicate important severity even when the measured COHb is lower than expected. Exposure may have ended or oxygen treatment begun before sampling."
+        },
+        "question": "What matters beyond a COHb value?",
+        "answers": [
+          "Only the color of the patient's skin.",
+          "Only one normal saturation reading.",
+          "Symptoms, organ involvement, exposure timing, and treatment already given."
+        ],
+        "correct": 2,
+        "feedback": "The clinical pattern and sampling context shape interpretation.",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Patient findings → oxygen and evaluation",
+        "lead": "Patient findings → oxygen and evaluation",
+        "levels": {
+          "emt": "Suspected CO exposure needs a safe scene, oxygen treatment, and urgent evaluation.",
+          "aemt": "Provide high-concentration oxygen and support ventilation under protocol. Notify the receiving team about the exposure, neurological or cardiac findings, and pregnancy when relevant.",
+          "paramedic": "Oxygen speeds CO elimination and supports oxygenation, while hospital assessment determines organ injury and specialist treatment needs. Improvement does not rule out delayed neurological complications."
+        },
+        "question": "Should oxygen be withheld because conventional SpO2 is normal?",
+        "answers": [
+          "No. Suspected CO poisoning is a special oxygen indication.",
+          "Yes. Displayed SpO2 proves no exposure.",
+          "Yes. Oxygen prevents diagnostic history taking."
+        ],
+        "correct": 0,
+        "feedback": "Do not use conventional saturation as a reason to withhold indicated CO treatment.",
+        "refs": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Prioritize scene safety and a protected rescue. Provide high-concentration oxygen and ventilation support as indicated by local protocol. Arrange evaluation and communicate exposure details and the number of potentially affected people.",
+      "aemt": "Oxygen increases the gradient for CO elimination and supports tissue oxygen availability. Conventional saturation does not guide exclusion of poisoning. Reassess neurological function, chest symptoms, breathing, and perfusion.",
+      "paramedic": "Prehospital: provide high-concentration oxygen without waiting for conventional SpO2 to fall, and support ventilation if inadequate. The goal is faster displacement and elimination of CO plus support of oxygen delivery. Monitor for dysrhythmia, myocardial ischemia, altered consciousness, and other complications. A normal PaO2 reflects dissolved oxygen, not intact hemoglobin transport; normal conventional saturation can also mislead.\nDefinitive care: blood co-oximetry and organ assessment help characterize the exposure, but COHb can fall with time and oxygen and does not reliably encode injury severity. Hyperbaric oxygen may be considered through urgent specialist consultation for selected patients, including serious neurological or cardiac involvement and pregnancy-related risk. Its additional long-term benefit is debated across studies; it should not be presented as an automatic treatment for every exposure or as proven by one cutoff.\nContinue serial neurological and cardiovascular assessment and provide the receiving team with exposure duration, treatment timing, and observed findings. Initial recovery does not exclude delayed neurological effects, so hospital guidance and follow-up matter."
+    },
+    "treatmentRefs": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "Why can normal PaO2 and conventional SpO2 coexist with serious CO poisoning?",
+      "answers": [
+        "They prove every hemoglobin binding site is normal.",
+        "They do not establish normal usable hemoglobin carriage or cellular respiration.",
+        "CO only affects pulse-oximeter batteries."
+      ],
+      "correct": 1,
+      "feedback": "Oxygen tension, conventional saturation, hemoglobin species, and tissue utilization measure different things. Treat the exposure and clinical pattern."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Hemoglobin connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"99\" cy=\"83\" rx=\"58\" ry=\"37\"/><ellipse cx=\"99\" cy=\"83\" rx=\"27\" ry=\"14\"/><circle cx=\"57\" cy=\"40\" r=\"7\"/><circle cx=\"143\" cy=\"40\" r=\"7\"/><path d=\"m66 44 9 9m59-9-9 9\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Hemoglobin</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "pulmonary-circulation-embolism",
+    "title": "Pulmonary Circulation → Pulmonary Embolism",
+    "subtitle": "From an obstructed lung vessel to right-heart strain and shock.",
+    "complaints": [
+      "dyspnea",
+      "chest-discomfort",
+      "syncope"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "The right ventricle normally sends blood through a low-resistance pulmonary circulation. A pulmonary embolism obstructs that route and can disturb gas exchange, right-heart loading, and systemic circulation.",
+    "case": "A patient develops sudden breathlessness and pleuritic chest discomfort after prolonged immobility. They are tachycardic and nearly faint on standing. Consider PE while evaluating other serious causes.",
+    "caution": "Symptoms and risk factors cannot confirm PE or determine its severity alone. A normal oxygen saturation or absence of one classic ECG pattern does not exclude it. Collapse can occur through circulatory failure as well as impaired oxygenation.",
+    "sources": [
+      {
+        "label": "Epidemiology, Etiology, and Pathophysiology of Pulmonary Embolism (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11152621/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Right ventricle in acute and chronic pulmonary embolism (2013 Grover Conference series)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4278597/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Pulmonary Embolism in Critically Ill Patients—Prevention, Diagnosis, and Management (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11475110/",
+        "kind": "Peer-reviewed clinical and physiology review"
+      },
+      {
+        "label": "Critical Care Management of Acute Venous Thromboembolism: Integrating Pharmacotherapy, Thrombectomy, and Temporary Mechanical Support (2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702009/",
+        "kind": "Peer-reviewed critical-care review"
+      },
+      {
+        "label": "2026 AHA/ACC Multisociety Guideline for Evaluation and Management of Acute Pulmonary Embolism in Adults",
+        "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+        "kind": "Peer-reviewed clinical guideline"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Low-resistance lung circulation",
+        "lead": "Low-resistance lung circulation",
+        "levels": {
+          "emt": "The right ventricle pumps blood through the lungs for gas exchange.",
+          "aemt": "The pulmonary circulation normally accepts flow at lower pressures than the systemic circulation. Right-heart function depends on that loading environment.",
+          "paramedic": "The relatively thin-walled RV is adapted to a low-resistance vascular bed. Abrupt afterload increases differ from gradual pressure loading with time for structural adaptation."
+        },
+        "question": "Which loading environment normally suits the RV?",
+        "answers": [
+          "The same high-pressure task as the LV under all conditions.",
+          "No forward flow at all.",
+          "A relatively low-resistance pulmonary circulation."
+        ],
+        "correct": 2,
+        "feedback": "The RV's normal job helps explain its vulnerability to an abrupt obstruction.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "An embolus blocks vessels",
+        "lead": "An embolus blocks vessels",
+        "levels": {
+          "emt": "A clot can travel to a pulmonary artery and obstruct blood flow.",
+          "aemt": "Venous thrombi can embolize to the lungs. Obstructed vessels reduce perfusion to some ventilated regions and increase resistance to RV ejection.",
+          "paramedic": "Mechanical obstruction and vascular responses raise pulmonary vascular resistance. Consequences depend on clot distribution and cardiopulmonary reserve, not clot size alone."
+        },
+        "question": "Does the effect depend only on clot size?",
+        "answers": [
+          "No. Distribution and the patient's reserve also matter.",
+          "Yes. Every embolus produces identical shock.",
+          "Yes. Baseline pulmonary pressure is irrelevant."
+        ],
+        "correct": 0,
+        "feedback": "A patient's reserve changes the response to an obstruction.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Obstruction → gas-exchange and pump problems",
+        "lead": "Obstruction → gas-exchange and pump problems",
+        "levels": {
+          "emt": "Blocked lung circulation can cause breathlessness and strain the right heart, sometimes leading to shock.",
+          "aemt": "Some air reaches lung units with inadequate blood flow. Meanwhile, the RV has to pump against increased resistance.",
+          "paramedic": "PE increases alveolar dead space in affected units and can create broader V/Q abnormalities. RV pressure loading can decrease output even when ventilation continues."
+        },
+        "question": "Can severe PE be a circulatory problem as well as a breathing problem?",
+        "answers": [
+          "No. It only changes breathing sounds.",
+          "Yes. Increased RV afterload can threaten output.",
+          "No. The right heart cannot be affected."
+        ],
+        "correct": 1,
+        "feedback": "PE links gas exchange to obstructive circulatory physiology.",
+        "refs": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "title": "RV strain reduces LV filling",
+        "lead": "RV strain reduces LV filling",
+        "levels": {
+          "emt": "A struggling right heart can reduce blood reaching the left heart.",
+          "aemt": "RV dilation can interfere with LV filling, and reduced forward flow lowers the supply available to the LV. Systemic output may fall.",
+          "paramedic": "Septal displacement and ventricular interdependence compound low LV preload. Systemic hypotension can then impair RV coronary perfusion, worsening the failure cycle."
+        },
+        "question": "How can a lung clot reduce systemic output?",
+        "answers": [
+          "It always increases LV filling.",
+          "It only prevents air entering the mouth.",
+          "It can impair RV ejection and LV filling."
+        ],
+        "correct": 2,
+        "feedback": "Ventricular loading connects the two sides of the circulation.",
+        "refs": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "title": "Assess shock and differential",
+        "lead": "Assess shock and differential",
+        "levels": {
+          "emt": "Sudden breathlessness, chest pain, or fainting needs a serious-cause assessment.",
+          "aemt": "Assess perfusion, mental status, respiratory effort, risk context, and competing diagnoses. Neither a symptom nor a risk factor confirms PE.",
+          "paramedic": "Monitoring and ECG help assess complications but do not exclude PE when normal or nonspecific. Definitive testing and risk assessment guide treatment rather than a single ECG stereotype."
+        },
+        "question": "Does absence of a classic PE ECG pattern rule it out?",
+        "answers": [
+          "No. ECG findings can be nonspecific.",
+          "Yes. Every PE produces one identical tracing.",
+          "Yes. The history is irrelevant when ECG is normal."
+        ],
+        "correct": 0,
+        "feedback": "ECG contributes to assessment; it is not a definitive exclusion test.",
+        "refs": [
+          3,
+          5
+        ]
+      },
+      {
+        "title": "Patient findings → support and escalation",
+        "lead": "Patient findings → support and escalation",
+        "levels": {
+          "emt": "PE may cause sudden breathlessness, chest pain, fainting, or shock. Support ABCs and expedite evaluation.",
+          "aemt": "Support oxygenation and circulation under protocol, reassess, and communicate concern and instability to the receiving team.",
+          "paramedic": "Protect the failing RV while arranging cause-directed care. Fluid, vasopressor, and ventilation decisions require attention to loading conditions and response, not an automatic treatment for every dyspneic patient."
+        },
+        "question": "Does better saturation establish resolution of the obstruction?",
+        "answers": [
+          "Yes. Oxygen immediately dissolves all emboli.",
+          "No. RV loading and the clot may still be a problem.",
+          "Yes. Blood pressure and perfusion no longer matter."
+        ],
+        "correct": 1,
+        "feedback": "Oxygenation and pulmonary vascular obstruction are separate targets.",
+        "refs": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Support ABCs, assess perfusion and respiratory status, and arrange prompt transport. Provide indicated oxygen and ventilation support under protocol. Communicate sudden onset, risk context, syncope, and shock findings.",
+      "aemt": "Connect obstruction to both gas exchange and increased RV work. Support circulation within scope and reassess after interventions. Improving oxygenation does not establish normal cardiac output or eliminate the clot.",
+      "paramedic": "Prehospital: in suspected severe PE, support oxygenation and systemic perfusion while anticipating RV failure. Fluid may help a genuinely underfilled circulation, but indiscriminate large volumes can worsen RV dilation, septal shift, and LV filling. Protocol-directed vasopressor support may be needed for shock. Reassess pressure, mental status, rhythm, respiratory status, and response.\nPositive-pressure ventilation can reduce venous return and increase RV loading. Needed ventilatory support must not be withheld, but severe RV failure makes sedation and airway transition high risk; prepare hemodynamic support and use authorized strategies that avoid unnecessary pressure. Oxygen improvement alone does not correct vascular obstruction.\nDefinitive care: anticoagulation limits thrombus propagation and recurrence; it is not immediate mechanical removal of the existing clot. Selected higher-risk patients may need thrombolysis, catheter-based treatment, or surgical embolectomy, balancing hemodynamic benefit against bleeding and procedural risks. Those decisions require diagnostic confirmation and specialist assessment under the current PE pathway. Keep supportive physiology separate from clot-directed therapy."
+    },
+    "treatmentRefs": [
+      3,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "Why can an automatic large fluid load worsen severe PE with RV failure?",
+      "answers": [
+        "Fluid always lowers pulmonary vascular resistance to zero.",
+        "The RV and LV cannot influence each other's filling.",
+        "It may worsen RV dilation and septal shift, reducing LV filling."
+      ],
+      "correct": 2,
+      "feedback": "Assess volume status and response. Supporting an underfilled patient is different from overloading an already strained RV."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Pulmonary flow connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M43 62h37l22 18h55M43 100h37l22-18h55M82 62l15-22h59m-53 40 16 26h38\"/><path d=\"M123 76q7-9 16 0l-4 12-12-3Z\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Pulmonary flow</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  },
+  {
+    "slug": "alveolar-cells-surfactant-ards",
+    "title": "Alveolar Cells & Surfactant → ARDS",
+    "subtitle": "From barrier injury and unstable alveoli to difficult oxygenation.",
+    "complaints": [
+      "dyspnea"
+    ],
+    "group": "From physiology to field calls",
+    "intro": "Alveolar cells, capillary barriers, and surfactant help maintain gas exchange. In ARDS, inflammatory injury can disrupt the barrier and surfactant function, causing edema, collapse, and poor oxygenation. This differs from primarily pressure-driven cardiogenic edema.",
+    "case": "A patient with a serious infection has worsening respiratory distress and low oxygen despite increasing support. Consider inflammatory lung injury alongside heart failure and other causes of respiratory failure.",
+    "caution": "ARDS is a syndrome requiring clinical and diagnostic assessment; field crackles or low saturation alone cannot establish it. Cardiogenic and inflammatory mechanisms can coexist. Adult ARDS is not simply neonatal surfactant deficiency.",
+    "sources": [
+      {
+        "label": "Pulmonary Surfactant in Adult ARDS: Current Perspectives and Future Directions (2023)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10528901/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "Surfactant Therapy of ALI and ARDS (2011)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153076/",
+        "kind": "Peer-reviewed mechanism review"
+      },
+      {
+        "label": "An Update on Management of Adult Patients with ARDS: An Official ATS Clinical Practice Guideline (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870893/",
+        "kind": "Peer-reviewed clinical guideline"
+      },
+      {
+        "label": "Summary for Clinicians: Mechanical Ventilation in Adult Patients with ARDS Clinical Practice Guideline (2017)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5566274/",
+        "kind": "Peer-reviewed guideline summary"
+      },
+      {
+        "label": "Prone Positioning in Acute Respiratory Distress Syndrome",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10965391/",
+        "kind": "Peer-reviewed physiology and clinical review"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Keep alveoli stable and thin",
+        "lead": "Keep alveoli stable and thin",
+        "levels": {
+          "emt": "Alveoli exchange gases. Their lining and surfactant help keep them stable and functioning.",
+          "aemt": "The alveolar–capillary barrier limits fluid leakage, while type II cells produce surfactant that lowers surface tension.",
+          "paramedic": "Type I cells provide much of the thin exchange surface; type II cells support surfactant and repair. Surfactant reduces surface forces that otherwise promote instability and collapse."
+        },
+        "question": "What is one normal surfactant function?",
+        "answers": [
+          "Reducing alveolar surface tension.",
+          "Pumping blood through the pulmonary artery.",
+          "Eliminating every possible infection."
+        ],
+        "correct": 0,
+        "feedback": "Mechanical stability supports usable gas-exchange units.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Inflammation injures the barrier",
+        "lead": "Inflammation injures the barrier",
+        "levels": {
+          "emt": "Severe inflammation can damage the lung’s gas-exchange surfaces.",
+          "aemt": "Pneumonia, aspiration, sepsis, and other insults can contribute to alveolar epithelial and endothelial injury. Barrier damage allows abnormal fluid movement.",
+          "paramedic": "Inflammatory injury can increase permeability across the gas-exchange unit. Protein-rich edema and cellular debris alter the alveolar environment, rather than merely reflecting elevated left-heart pressure."
+        },
+        "question": "How does inflammatory edema differ from a purely hydrostatic explanation?",
+        "answers": [
+          "It cannot contain any fluid.",
+          "Barrier leak contributes directly, beyond pressure alone.",
+          "It always requires isolated LV failure."
+        ],
+        "correct": 1,
+        "feedback": "Pressure and permeability are different mechanisms and can coexist.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Leak and dysfunction → poor oxygenation",
+        "lead": "Leak and dysfunction → poor oxygenation",
+        "levels": {
+          "emt": "Leaky barriers and impaired surfactant can leave alveoli flooded or collapsed, making oxygenation difficult.",
+          "aemt": "Loss of aerated lung and reduced compliance increase breathing work. Blood may pass through poorly ventilated regions.",
+          "paramedic": "Protein-rich fluid can inhibit surfactant, while epithelial injury affects its production and handling. These processes interact with inflammation and atelectasis; surfactant dysfunction is one contributor, not a complete explanation."
+        },
+        "question": "Is adult ARDS only a shortage of surfactant?",
+        "answers": [
+          "Yes. The blood vessels are always intact.",
+          "Yes. It is identical to every neonatal case.",
+          "No. Barrier injury, inflammation, and other mechanisms interact."
+        ],
+        "correct": 2,
+        "feedback": "Adult inflammatory lung injury involves multiple connected structures.",
+        "refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Shunt limits oxygen response",
+        "lead": "Shunt limits oxygen response",
+        "levels": {
+          "emt": "Blood passing poorly ventilated lung units can remain inadequately oxygenated.",
+          "aemt": "Collapsed or flooded units contribute to shunt-like physiology. Added oxygen helps available units but may not fully compensate for the lost exchange areas.",
+          "paramedic": "Perfused but nonventilated regions create intrapulmonary shunt, and injury is heterogeneous. Escalating oxygen concentration alone does not restore ventilation to every affected unit."
+        },
+        "question": "Why might oxygen alone have an incomplete effect?",
+        "answers": [
+          "Some blood passes units with little or no ventilation.",
+          "Oxygen cannot enter any healthy alveolus.",
+          "Pulse oximetry creates the edema."
+        ],
+        "correct": 0,
+        "feedback": "Support may need to address aeration as well as oxygen concentration.",
+        "refs": [
+          2,
+          4
+        ]
+      },
+      {
+        "title": "Support can also injure",
+        "lead": "Support can also injure",
+        "levels": {
+          "emt": "Ventilation support can help, but excessive stretch or pressure can harm injured lungs.",
+          "aemt": "A smaller functioning lung receives the delivered breath. Repeated collapse and reopening and excessive distension can add injury.",
+          "paramedic": "Lung-protective strategies limit tidal stretch and inspiratory pressures. PEEP may maintain aeration, but recruitment benefit competes with overdistension and hemodynamic effects."
+        },
+        "question": "Why not simply use ever-larger breaths?",
+        "answers": [
+          "Large breaths always repair the barrier.",
+          "They may overstretch the remaining aerated lung.",
+          "Ventilation volume has no physiological effect."
+        ],
+        "correct": 1,
+        "feedback": "Rescue gas exchange while limiting additional lung injury.",
+        "refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Patient findings → reassessed support",
+        "lead": "Patient findings → reassessed support",
+        "levels": {
+          "emt": "Inflammatory lung injury can cause severe breathing difficulty and low oxygen. Support ABCs and arrange urgent evaluation.",
+          "aemt": "Support oxygenation and ventilation under protocol and reassess work of breathing, mental status, and perfusion. Consider the trigger and other respiratory diagnoses.",
+          "paramedic": "Management combines treatment of the precipitating illness with appropriately protective respiratory support. Formal ARDS diagnosis and advanced ventilator strategies require the clinical context and available monitoring."
+        },
+        "question": "Does a better saturation prove the lung injury has resolved?",
+        "answers": [
+          "Yes. All collapsed alveoli are permanently repaired.",
+          "Yes. Perfusion no longer needs assessment.",
+          "No. Oxygenation can improve while injury and treatment risks persist."
+        ],
+        "correct": 2,
+        "feedback": "Improved oxygenation is useful, but it is not the only endpoint.",
+        "refs": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "treatment": {
+      "emt": "Support ABCs and provide indicated oxygen and ventilation support. Assess breathing effort, mental status, and perfusion repeatedly. Communicate infection, aspiration, or other possible triggers and arrange urgent evaluation.",
+      "aemt": "Connect flooding or collapse to lost gas-exchange area and increased work of breathing. Use authorized support and reassess both respiratory and circulatory effects. Low saturation does not identify one specific edema mechanism.",
+      "paramedic": "Prehospital: support gas exchange and assess tolerance of the chosen respiratory support under protocol. Positive pressure may improve aeration but can reduce venous return or cause overdistension; reassess oxygenation, ventilation, work of breathing, and hemodynamics. Avoid treating every crackle as an isolated fluid-overload problem.\nDefinitive care: lung-protective ventilation limits tidal volume according to predicted body weight and controls inspiratory pressures, aiming to reduce injury to the remaining aerated lung. PEEP can stabilize recruitable units, but higher pressure is not universally better; benefit must be balanced against overdistension and circulation. Prone positioning in selected severe ARDS redistributes ventilation and stress across the lungs; it is a monitored team intervention, not an automatic field maneuver.\nThe ATS guideline also discusses selected adjuncts according to severity. Treat the precipitating illness and distinguish improved oxygenation from improved survival. Adult surfactant replacement has not demonstrated routine survival benefit, so the trail should not imply that a simple replacement drug repairs all ARDS. Ongoing reassessment balances recruitment, ventilation, perfusion, and treatment-related injury."
+    },
+    "treatmentRefs": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "advanced": {
+      "question": "Why might increasing PEEP improve oxygenation yet worsen circulation?",
+      "answers": [
+        "Recruitment can improve gas exchange while increased intrathoracic pressure reduces venous return.",
+        "Improved saturation guarantees increased cardiac output.",
+        "PEEP directly removes every inflammatory mediator."
+      ],
+      "correct": 0,
+      "feedback": "Respiratory and hemodynamic effects can diverge. Reassess recruitment benefit, overdistension, and perfusion."
+    },
+    "sketch": "<svg class=\"trail-sketch\" viewBox=\"0 0 530 185\" role=\"img\" aria-label=\"Concept sketch: Alveoli connects through dysfunction to patient findings\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M94 38v30m12-30v30m-6-2-21 18m21-18 21 18\"/><circle cx=\"69\" cy=\"95\" r=\"21\"/><circle cx=\"104\" cy=\"110\" r=\"21\"/><circle cx=\"135\" cy=\"93\" r=\"21\"/><path d=\"M47 121q47 25 110 0\"/><path d=\"M174 82h48m-9-7 9 7-9 7\"/><path d=\"M259 50h53v66h-53zm9 14h35m-35 13h35m-35 13h25\"/><path d=\"M330 82h47m-9-7 9 7-9 7\"/><circle cx=\"426\" cy=\"53\" r=\"16\"/><path d=\"M426 69v49m0-31-24 15m24-15 24 15m-24 16-18 17m18-17 18 17\"/><text x=\"101\" y=\"165\">Alveoli</text><text x=\"286\" y=\"165\">Dysfunction</text><text x=\"427\" y=\"165\">Patient findings</text></g></svg>"
+  }
+]
