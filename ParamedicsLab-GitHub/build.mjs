@@ -30,7 +30,8 @@ const comprehensive = {
 const tests = [foundationalTests[0],comprehensive,...baseTests.slice(1)];
 const scenarios = [...foundationalCases, ...expandedScenarios];
 
-const origin = (process.env.PARAMEDICSLAB_ORIGIN || 'http://localhost:4173').replace(/\/$/,'');
+const defaultOrigin = process.env.WORKERS_CI === '1' ? 'https://paramedicslab.com' : 'http://localhost:4173';
+const origin = (process.env.PARAMEDICSLAB_ORIGIN || defaultOrigin).replace(/\/$/,'');
 const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const paths = {guides:'/study-guides/',tests:'/practice-tests/',scenarios:'/case-lab/',topics:'/topics/',resuscitation:'/resuscitation/',posts:'/posts/'};
 const guideURL = slug => paths.guides + slug + '/';
