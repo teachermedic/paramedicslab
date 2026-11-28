@@ -40,7 +40,6 @@
 .shared-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .shared-grid>div{background:white;border:1px solid var(--line);padding:1.05rem;border-radius:12px}
 .shared-grid h3{font-size:1.1rem}
-@media(max-width:1050px){.nav-row{flex-wrap:wrap;column-gap:.8rem;row-gap:.25rem;padding:.6rem 0}.main-nav{order:3;flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;gap:0 .9rem}}
 @media(max-width:650px){.shared-grid{grid-template-columns:1fr}}
 .destination .track-level{margin-top:.45rem;font-size:.85rem;font-weight:700;color:var(--green)}
 
@@ -70,3 +69,59 @@
 .bank-question input:is([type="radio"],[type="checkbox"]){flex:none;accent-color:var(--green)}
 .bank-question .bank-feedback{margin-top:.7rem}
 #bank-progress{margin-top:1rem}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: none;
+}
+.header-search {
+  gap: .45rem;
+  color: var(--green);
+  background: var(--mint);
+}
+.header-search:hover { background: #dcebdd; }
+.header-search svg { width: 20px; height: 20px; }
+.hero-content .search-box {
+  width: min(100%, 32rem);
+  margin-top: 1.25rem;
+}
+.hero-content .search-box button,
+.search-dialog .search-box button {
+  background: var(--green);
+  color: var(--white);
+  min-height: 44px;
+  padding-inline: .9rem;
+}
+.hero-content .search-box button:hover,
+.search-dialog .search-box button:hover { background: var(--green-deep); }
+.search-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--body);
+  color: var(--ink);
+  box-shadow: 0 18px 60px #142c2833;
+}
+.search-dialog::backdrop { background: #142c2870; }
+.search-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.search-dialog-heading h2 { font-size: clamp(1.15rem, 4vw, 1.5rem); }
+.search-dialog .search-box { width: 100%; }
+
+@media (max-width: 1180px) {
+  .nav-row { flex-wrap: wrap; column-gap: .8rem; row-gap: .25rem; padding: .6rem 0; }
+  .main-nav { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 0 .9rem; }
+}
+@media (max-width: 700px) {
+  .header-actions { gap: .35rem; }
+  .header-search { width: 44px; padding: 0; }
+  .header-search span { display: none; }
+}
