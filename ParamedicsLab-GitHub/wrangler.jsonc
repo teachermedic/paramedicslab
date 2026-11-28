@@ -1,0 +1,9 @@
+{
+  "name": "paramedicslab",
+  "compatibility_date": "2025-11-01",
+  "build": { "command": "node build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash"
+  }
+}

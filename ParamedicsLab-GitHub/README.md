@@ -47,3 +47,22 @@ After this setup, push content changes to `main` to trigger a new production dep
 - [GitHub repository setup](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 - [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)
 - [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+## Publish with Cloudflare Workers Builds
+
+If the dashboard lists a Worker named `paramedicslab`, use the checked-in Wrangler configuration. It generates and serves the HTML as static assets. The configuration works from the repository root and from `ParamedicsLab-GitHub`.
+
+| Workers Builds setting | Value |
+|---|---|
+| Root directory | Existing setting, either repository root or `ParamedicsLab-GitHub` |
+| Build command | Leave blank (Wrangler runs the build) |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | Keep Cloudflare's default |
+
+Workers Builds defaults canonical URLs and the sitemap to `https://paramedicslab.com`. A custom `PARAMEDICSLAB_ORIGIN` build variable takes precedence.
+
+## Send a post for publishing
+
+Draft it in Pages, Word, Google Docs, or Apple Notes. Use a title, a short summary, and headings. Put each image where it belongs in the draft and add a caption or a short description of what the reader should see. Include source links for clinical claims. Send the Word document or a shareable Google Docs link, or send the Notes text or Markdown and original images. State whether the post should be prepared for review or published.
+
+The website keeps post order in `src/posts.mjs`. It supports headings, paragraphs, and inline image blocks with alt text and optional captions. Add post image files to `src/post-images/` and reference their filenames in image blocks. The build adds posts to the Posts index, site search, and sitemap.

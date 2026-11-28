@@ -1,5 +1,5 @@
 const player = document.querySelector('#player');
-const {kind,questions} = JSON.parse(document.querySelector('#page-data').textContent);
+const {kind,questions,timedMinutes,topicResults} = JSON.parse(document.querySelector('#page-data').textContent);
 const startMarkup = player.innerHTML;
 let mode = 'review';
 let indexes = [];
@@ -28,9 +28,9 @@ function begin(selectedMode='review', subset=questions.map((_,i)=>i)) {
   position=0;
   responses=new Map();
   checked=false;
-  deadline=Date.now()+20*60*1000;
+  deadline=Date.now()+timedMinutes*60*1000;
   render();
-  if(mode==='timed') timer=setInterval(updateTimer,500);
+  if(mode==='timed' && document.querySelector('#practice-timer')) timer=setInterval(updateTimer,500);
 }
 function focusHeading(heading) {
   heading.tabIndex=-1;
@@ -109,6 +109,31 @@ function render() {
   else focusHeading(heading);
   if(mode==='timed') updateTimer();
 }
+function showTopicResults() {
+  const scores = new Map();
+  for (const index of indexes) {
+    const q = questions[index];
+    if (!scores.has(q.topic)) scores.set(q.topic, {correct:0,total:0,guide:q.guide});
+    const score = scores.get(q.topic);
+    score.total++;
+    if (responses.get(index) === q.correct) score.correct++;
+  }
+  const section = el('section',null,'topic-results');
+  section.append(el('h3','Results by subject'));
+  const list = el('ul');
+  for (const [topic,score] of scores) {
+    const row = el('li');
+    row.append(el('strong',topic),el('span',score.correct+' of '+score.total+' correct'));
+    if (score.correct < score.total) {
+      const link = el('a','Study '+topic,'inline-link');
+      link.href = score.guide;
+      row.append(link);
+    }
+    list.append(row);
+  }
+  section.append(list);
+  return section;
+}
 function finish(expired=false) {
   clearInterval(timer);
   const missed=indexes.filter(i=>responses.get(i)!==questions[i].correct);
@@ -131,6 +156,7 @@ function finish(expired=false) {
   footer.append(button('Start over','button secondary',reset));
   player.replaceChildren(heading,summary);
   if(expired) player.append(el('p','Unanswered questions are included in the review.'));
+  if(topicResults) player.append(showTopicResults());
   player.append(details,footer);
   focusHeading(heading);
 }
