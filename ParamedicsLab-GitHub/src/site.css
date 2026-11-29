@@ -33,15 +33,9 @@
 
 .level-tag{color:var(--muted);font-size:.85rem;font-weight:600}
 .resource-card .level-tag{margin-top:-.45rem}
-.level-nav{display:flex;gap:.55rem;flex-wrap:wrap;margin:0 0 1.25rem}
-.level-nav a[aria-current="page"]{background:var(--green);color:white;border-color:var(--green)}
+.activity-links{display:flex;gap:.55rem;flex-wrap:wrap;margin:0 0 1.25rem}
 .track-objectives{margin:1.1rem 0;background:var(--mint);border:1px solid var(--line);border-radius:12px;padding:1.15rem}
 .track-objectives h2{font-size:1.35rem}.track-objectives .button{margin-top:.95rem}
-.shared-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.shared-grid>div{background:white;border:1px solid var(--line);padding:1.05rem;border-radius:12px}
-.shared-grid h3{font-size:1.1rem}
-@media(max-width:650px){.shared-grid{grid-template-columns:1fr}}
-.destination .track-level{margin-top:.45rem;font-size:.85rem;font-weight:700;color:var(--green)}
 
 .guide-contents{margin:1.5rem 0;padding:1.15rem 1.4rem;border:1px solid var(--line);border-radius:14px;background:#f3f6ee}
 .guide-contents h2{margin:0}

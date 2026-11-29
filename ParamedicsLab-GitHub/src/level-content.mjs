@@ -10,42 +10,9 @@ const adultALS = ['https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-gu
 const acuteCoronary = ['https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309','2025 ACC/AHA multisociety guideline on acute coronary syndromes'];
 
 export const studyLevels = [
-  {
-    id:'emt',
-    title:'EMT',
-    description:'Build a reliable primary assessment, recognize immediate threats, and practice BLS decisions.',
-    objectives:[
-      'Use scene findings, primary assessment, and reassessment to decide what needs attention first.',
-      'Recognize inadequate breathing or poor perfusion and explain what to do within EMT scope.',
-      'Communicate changes, request appropriate resources, and make a plan for transport.'
-    ],
-    comparison:'Recognize inadequate breathing, start indicated BLS support, request additional help, and reassess the response.',
-    featured:{type:'case',slug:'shortness-of-breath'}
-  },
-  {
-    id:'aemt',
-    title:'Advanced EMT',
-    description:'Build on BLS with airway escalation, vascular access decisions, and reassessment.',
-    objectives:[
-      'Explain when a basic airway approach is effective and when to consider an authorized supraglottic airway.',
-      'Decide when vascular access can support the plan without delaying care or transport.',
-      'Reassess the effect of an intervention and communicate when the patient needs a higher level of care.'
-    ],
-    comparison:'Check whether assisted ventilation is effective. When appropriate and authorized, choose a supraglottic airway and monitor its effect.',
-    featured:{type:'case',slug:'aemt-breathing-support'}
-  },
-  {
-    id:'paramedic',
-    title:'Paramedic',
-    description:'Use pathophysiology, diagnostic findings, and trends to make and revise ALS decisions.',
-    objectives:[
-      'Interpret a change in rhythm, ECG findings, or waveform capnography in the context of the patient.',
-      'Explain how ventilation and perfusion can produce similar monitor changes and how to distinguish them.',
-      'Connect evolving findings to a differential, treatment priorities, and destination decisions.'
-    ],
-    comparison:'Integrate waveform capnography with ventilation, perfusion, and patient findings to refine the differential and change the plan.',
-    featured:{type:'case',slug:'paramedic-changing-capnography'}
-  }
+  {id:'emt', title:'EMT'},
+  {id:'aemt', title:'Advanced EMT'},
+  {id:'paramedic', title:'Paramedic'}
 ];
 
 const guide = (levelId, slug, title, subtitle, category, icon, time, practice, scenario, refs, sections) => ({
