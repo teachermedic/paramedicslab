@@ -1,3 +1,4 @@
+import {aemtAirwayReferences, aemtAirwaySections} from './aemt-airway-guide.mjs';
 import {serialECGReferences, serialECGSections} from './serial-ecg-guide.mjs';
 
 export const scopeModel = [
@@ -6,7 +7,6 @@ export const scopeModel = [
 ];
 
 const manualVentilation = ['https://pubmed.ncbi.nlm.nih.gov/35001826/','NAEMSP position statement on prehospital manual ventilation'];
-const supraglotticAirways = ['https://pubmed.ncbi.nlm.nih.gov/35001830/','NAEMSP position statement on prehospital supraglottic airways'];
 const fieldGuidelines = ['https://nasemso.org/wp-content/uploads/National-Model-EMS-Clinical-Guidelines_2022.pdf','NASEMSO National Model EMS Clinical Guidelines, Version 3'];
 const adultALS = ['https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support','AHA 2025 Adult Advanced Life Support'];
 
@@ -21,14 +21,8 @@ const guide = (levelId, slug, title, subtitle, category, icon, time, practice, s
 });
 export const levelGuides = [
   guide('aemt','aemt-airway-and-ventilation','Advanced EMT Airway and Ventilation',
-    'Decide whether basic ventilation is working and how to reassess after an airway change.',
-    'Airway & Breathing','lungs','7 min read','aemt-airway-review','aemt-breathing-support',[manualVentilation,supraglotticAirways],[
-      ['Start with the problem you need to solve','A patient can have a pulse and still move too little air. Observe chest movement and effort, assess responsiveness, and compare your findings across breaths. Oxygen saturation helps assess oxygenation. It does not tell you the volume of each breath. If ventilation is inadequate, address it promptly and reassess.'],
-      ['Optimize basic ventilation before escalating','When bag-mask ventilation fails to produce satisfactory chest rise, work through problems you can fix quickly: positioning appropriate to the patient, mask seal, obstruction or secretions, use of appropriate adjuncts, and equipment connection. If staffing allows, one clinician can maintain the seal while the other delivers breaths. Use visible chest rise and the overall response to guide your assessment.'],
-      ['Make a reasoned supraglottic airway decision','The national model includes supraglottic airway placement for AEMTs, subject to local authorization. A supraglottic device can provide a route for ventilation in an appropriate patient when the basic strategy is inadequate. Consider device indications, available training, and backup options. Never treat successful insertion as proof that the patient is ventilating.'],
-      ['Check the patient and the device after each move','Look for chest rise and clinical response, and use continuous waveform capnography when available and authorized. A waveform can help monitor ventilation and device function. If it suddenly changes, reassess chest movement, patient perfusion, the airway, and the circuit rather than attributing the change to a single cause.'],
-      ['Apply it to a call','A drowsy adult with a pulse has ineffective respirations. The first bag-mask attempt produces little chest rise. Say what you will troubleshoot, what finding would show that ventilation improved, and what would make you change the airway plan. Explain each decision to your partner before moving the patient.']
-    ]),
+    'Troubleshoot BVM ventilation, use a supraglottic airway, and interpret waveform ETCO₂ through an unfolding field case.',
+    'Airway & Breathing','lungs','13 min read','aemt-airway-review','aemt-breathing-support',aemtAirwayReferences,aemtAirwaySections),
   guide('aemt','aemt-perfusion-and-vascular-access','Advanced EMT Perfusion and Vascular Access',
     'Recognize a deteriorating circulation and explain when IV access serves the treatment plan.',
     'Circulation','pulse','7 min read','aemt-perfusion-review','aemt-worsening-perfusion',[fieldGuidelines],[
