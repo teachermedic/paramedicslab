@@ -190,12 +190,19 @@ function guideContents(chapters, details, hasTrails, hasRecall){
   if(hasTrails) links.push(['related-trails','Related Connection Trails']);
   return '<nav class="guide-contents" aria-label="On this page"><h2>On this page</h2><ul class="study-list">'+links.map(([id,title])=>'<li><a href="#'+id+'">'+escape(title)+'</a></li>').join('')+'</ul></nav>';
 }
+const guideImages = new Set();
 const renderGuideBlock = {
   p: (text,prose)=>'<p>'+prose(text)+'</p>',
   h3: (text,prose)=>'<h3>'+prose(text)+'</h3>',
   callout: (text,prose)=>'<p class="guide-callout">'+prose(text)+'</p>',
   ul: (items,prose)=>renderGuideList('ul',items,prose),
-  ol: (items,prose)=>renderGuideList('ol',items,prose)
+  ol: (items,prose)=>renderGuideList('ol',items,prose),
+  figure: ({file,alt,caption,width,height})=>{
+    guideImages.add(file);
+    const url = '/assets/'+encodeURIComponent(file);
+    return '<figure class="guide-figure"><img src="'+url+'" width="'+width+'" height="'+height+'" loading="lazy" alt="'+escape(alt)+'"><figcaption>'+escape(caption)+' <a href="'+url+'">Open full size</a></figcaption></figure>';
+  },
+  reveal: ([prompt,answer],prose)=>'<details class="guide-reveal"><summary>'+escape(prompt)+'</summary><p>'+prose(answer)+'</p></details>'
 };
 function renderGuideList(tag,items,prose){
   return '<'+tag+' class="study-list">'+items.map(([label,text])=>'<li><strong>'+prose(label)+'</strong> '+prose(text)+'</li>').join('')+'</'+tag+'>';
@@ -276,6 +283,7 @@ if(postImages.size){
 }
 const postMedia = new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='audio'||block.type==='download').map(block=>block.file)));
 for (const file of postMedia) await copyFile(join('src/post-media',file),join('dist/assets',file));
+for (const file of guideImages) await copyFile(join('src/guide-images',file),join('dist/assets',file));
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+written.map(url=>'  <url><loc>'+escape(origin+url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 await copyFile('src/_redirects','dist/_redirects');

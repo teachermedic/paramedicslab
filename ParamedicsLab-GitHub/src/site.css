@@ -173,6 +173,12 @@
 .article-byline a { font-weight: 700; text-underline-offset: .18em; }
 .post-content img { max-width: 100%; height: auto; }
 .post-audio audio { display: block; width: 100%; }
+.guide-figure { margin: 1rem 0 1.35rem; }
+.guide-figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: .6rem; }
+.guide-figure figcaption { margin-top: .55rem; color: var(--muted); font-size: .925rem; }
+.guide-reveal { margin: .7rem 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .6rem; }
+.guide-reveal summary { cursor: pointer; font-weight: 700; }
+.guide-reveal p { margin-top: .65rem; }
 .guide-lesson > p + p { margin-top: .85rem; }
 .guide-lesson .guide-callout {
   margin-block: 1rem;
