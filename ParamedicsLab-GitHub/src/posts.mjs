@@ -1,7 +1,9 @@
 import {anaphylaxisPost} from './anaphylaxis-post.mjs';
 import {acuteAbdomenPost} from './acute-abdomen-post.mjs';
+import {testingIsAJokePost} from './testing-is-a-joke-post.mjs';
 
 export const posts = [
+  testingIsAJokePost,
   acuteAbdomenPost,
   anaphylaxisPost,
   {
