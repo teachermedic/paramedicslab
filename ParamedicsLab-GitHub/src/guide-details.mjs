@@ -1,28 +1,4 @@
 export const guideDetails = {
-  'primary-assessment': {
-    takeaways: [
-      'Use the scene size-up and general impression to decide what you need to assess first.',
-      'Describe and act on an immediate threat before collecting lower-priority history.',
-      'Repeat the primary assessment when the patient changes or after a significant intervention.'
-    ],
-    comparison: {
-      title:'What the first assessment should tell you',
-      columns:['Assessment','What to look for','Why it changes the next step'],
-      rows:[
-        ['General impression','Position, apparent distress, interaction, obvious bleeding','Helps you prioritize and decide whether to request help early.'],
-        ['Airway','Can air pass? Can you hear obstruction or see material interfering with airflow?','A threatened airway can make a detailed history premature.'],
-        ['Breathing','Rate, chest movement, effort, speech, and effectiveness','A respiratory rate or saturation reading alone does not show effective ventilation.'],
-        ['Circulation','Major bleeding, pulse quality, skin findings, and changes in mental status','The trend can raise concern for poor perfusion even before a single measurement looks abnormal.']
-      ]
-    },
-    practice: {
-      title:'Worked example: the first impression changes',
-      observe:'A patient sitting upright can answer in phrases, but pauses to breathe. A family member offers a full medication list as your partner brings the monitor. Moments later, the patient speaks less and is harder to engage.',
-      prompt:'What should change in your plan, and what should you tell your partner?',
-      answer:'Repeat the primary assessment promptly and compare breathing and responsiveness with the earlier findings. Tell your partner what changed in observable terms, such as “Now taking smaller breaths and only responding after I repeat their name.” Split tasks if you can. A focused history becomes useful once immediate threats are being addressed.'
-    },
-    pitfalls:['Treating a saturation reading as a substitute for observing ventilation.','Completing every question in SAMPLE before reassessing a deteriorating patient.','Reporting that the patient “got worse” without describing what changed.']
-  },
   'sample-opqrst': {
     takeaways:['Use OPQRST to describe one symptom and SAMPLE to gather the relevant background.','Record the patient’s account in their words when it clarifies the timeline or quality.','Separate a witness report, a patient symptom, and your own observation.'],
     comparison:{title:'Turn each question into a useful handoff detail',columns:['Question','Example answer','What it adds'],rows:[

@@ -1,13 +1,5 @@
 // Each entry advances a learner from recognizing findings to explaining a decision.
 export const guideDepth = {
-  'primary-assessment': {
-    chapters: [
-      ['Build an impression from observable findings', 'An anxious patient and a patient with respiratory compromise may both say, “I can’t breathe.” Look at the length of their sentences, the size of each breath, the position they choose, visible effort, and whether they answer appropriately. Describe each observation before naming a cause. That lets your partner validate what you see and keeps the dispatch complaint from defining the assessment.'],
-      ['Separate immediate threats from findings you can investigate later', 'If the patient is speaking, the airway is open enough to produce speech at that moment. Breathing may still be inadequate. A weak response or a change in tone can make airway protection a concern even while some air moves. When there is life-threatening external bleeding, assign someone to control it immediately while the remaining crew addresses other threats. A secondary exam becomes useful as soon as those priorities are being managed.'],
-      ['Close the loop after you intervene', 'Pick a sign that would show an actual response. After ventilation support, check chest movement and overall response. After bleeding control, verify that bleeding stopped and then assess the circulation separately. Give your partner a concise update: “The bleeding stopped, but the pulse is weaker and they’re harder to rouse.” That observation creates a reason to look for other threats.']
-    ],
-    check:['Your patient could initially give their age. Now they open their eyes when you call their name but give no answer. You have three history questions left. What takes priority?', 'Stop the history and reassess responsiveness, airway, breathing, and circulation. Communicate the concrete change and delegate lower-priority tasks. That loss of interaction could reflect deteriorating oxygenation, ventilation, perfusion, or another immediate problem.']
-  },
   'sample-opqrst': {
     chapters: [
       ['Turn the history into a timeline', 'Place the last known baseline, first symptom, changes in severity, and any interventions in order. “Found at 9:20” records a discovery time. Ask separately when the patient was last known to be normal and who observed that. A clear timeline is especially useful when a symptom came and went before arrival, or when the patient cannot answer for themselves.'],

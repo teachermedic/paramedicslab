@@ -1,16 +1,10 @@
+import {emtAssessment} from './emt-assessment.mjs';
+
 export const standards = 'https://www.ems.gov/assets/EMS_Education_Standards_2021_Updated2_24_25forEO.pdf';
 export const guidelines = 'https://www.ems.gov/assets/EMT_Instructional_Guidelines.pdf';
 export const registry = 'https://www.nremt.org/Handbooks/Certification-Examinations/Examinations-Content';
 export const guides = [
-  {
-    slug:'primary-assessment', title:'EMT Primary Assessment', subtitle:'Find and address immediate life threats, then reassess as the patient and scene change.', category:'Assessment', icon:'pulse', time:'5 min read', practice:'primary-assessment', scenario:'shortness-of-breath',
-    sections:[
-      ['What the primary assessment answers','The primary assessment asks what threatens life right now and how urgently the patient needs care. Your scene size-up begins before patient contact. Once you can approach safely, form a general impression and assess responsiveness, airway, breathing, and circulation. Address immediate threats as you find them and request resources early when needed.'],
-      ['What you can learn before the first vital sign','Notice how the patient is positioned, whether they can interact, how much effort breathing takes, and whether there is obvious major bleeding. These are observations you can communicate to a partner. A single measurement adds information to that picture.'],
-      ['Make the priority explicit','A useful way to talk through an assessment is to say what you found, what concerns you most, and what you will check next. If a patient becomes less responsive, revisit the primary assessment. Changes in responsiveness, breathing, or perfusion may shift your priorities even when the chief complaint is unchanged.'],
-      ['Worked example','A simulated patient says they have been short of breath since this morning. They pause every few words and lean forward to breathe. The initial observations give you a reason to focus on breathing and the patient’s overall condition before taking a detailed history. In the debrief, ask what the student actually observed and what they still need to assess.']
-    ]
-  },
+  emtAssessment,
   {
     slug:'sample-opqrst', title:'SAMPLE and OPQRST', subtitle:'Use two history-taking frameworks to understand a complaint and the context around it.', category:'Assessment', icon:'clipboard', time:'6 min read', practice:'primary-assessment', scenario:'shortness-of-breath',
     sections:[
