@@ -1,5 +1,7 @@
-// Each post can place image blocks between paragraphs or headings.
+import {anaphylaxisPost} from './anaphylaxis-post.mjs';
+
 export const posts = [
+  anaphylaxisPost,
   {
     slug:'10-things-to-know-about-emt-school',
     title:'10 Things to Know About EMT School',
