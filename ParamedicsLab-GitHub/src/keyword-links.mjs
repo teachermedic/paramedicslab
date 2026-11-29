@@ -4,7 +4,7 @@ export const keywordLinks = [
   ['guide', 'sample-opqrst', ['SAMPLE and OPQRST', 'SAMPLE history', 'SAMPLE', 'OPQRST']],
   ['guide', 'scene-size-up', ['scene size-up', 'scene size up', 'scene safety', 'body substance isolation', 'BSI']],
   ['guide', 'emt-patient-reassessment', ['patient reassessment', 'reassessment', 'reassess']],
-  ['guide', 'oxygenation-vs-ventilation', ['oxygenation and ventilation', 'pulse oximetry', 'pulse oximeters', 'pulse oximeter', 'oxygen saturation', 'SpO₂', 'SpO2']],
+  ['guide', 'oxygenation-vs-ventilation', ['oxygenation and ventilation', 'oxygenation vs. ventilation', 'V/Q mismatch', 'oropharyngeal airway', 'nasopharyngeal airway', 'pulse oximetry', 'pulse oximeters', 'pulse oximeter', 'oxygen saturation', 'SpO₂', 'SpO2']],
   ['guide', 'trauma-primary-survey', ['trauma primary survey', 'trauma triage', 'field triage', 'spinal motion restriction']],
   ['guide', 'bleeding-and-shock', ['life-threatening external bleeding', 'life-threatening bleeding', 'external bleeding', 'hemorrhage control', 'tourniquets', 'tourniquet', 'wound packing', 'hypovolemic shock']],
   ['guide', 'pregnancy-gynecologic-emergencies', ['ectopic pregnancy', 'eclampsia', 'gynecologic emergencies']],

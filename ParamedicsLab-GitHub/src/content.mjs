@@ -1,3 +1,4 @@
+import {oxygenationVentilationGuide} from './oxygenation-ventilation-guide.mjs';
 import {emtAssessment} from './emt-assessment.mjs';
 
 export const standards = 'https://www.ems.gov/assets/EMS_Education_Standards_2021_Updated2_24_25forEO.pdf';
@@ -47,15 +48,7 @@ export const guides = [
       ['Worked example','Dispatch describes one fall at a busy storefront. On arrival you see a person lying near the curb and another seated against a wall who says they were struck. The initial report has changed. Reassess hazards and patient count, and communicate the new information before committing both crew members to one patient.']
     ]
   },
-  {
-    slug:'oxygenation-vs-ventilation', title:'Oxygenation vs. Ventilation', subtitle:'Understand the difference between oxygen entering the blood and air moving in and out.', category:'Airway & Breathing', icon:'lungs', time:'6 min read', practice:'airway-breathing', scenario:'shortness-of-breath',
-    sections:[
-      ['Start with two separate questions','Ventilation is the movement of air into and out of the lungs. Oxygenation is the process of supplying oxygen to the blood and tissues. They are related processes. A problem with one can exist even when a measurement related to the other appears reassuring.'],
-      ['What a pulse oximeter estimates','Pulse oximetry estimates peripheral hemoglobin oxygen saturation. It does not directly measure how much air moves with each breath or how effectively carbon dioxide is being eliminated. Interpret it alongside the patient’s clinical presentation, especially if their condition changes.'],
-      ['Describe what you see','In a learning exercise, describe breathing rate, visible effort, chest movement, and ability to speak. Compare those observations with earlier findings. A person who is quieter because they are becoming less responsive represents a different situation from someone who can speak more comfortably.'],
-      ['Check your understanding','Ask a partner to describe a patient with a normal displayed saturation and small, shallow chest movements. What does the displayed number tell you? What important information about breathing still has to come from your assessment?']
-    ]
-  },
+  oxygenationVentilationGuide,
   {
     slug:'emt-patient-reassessment', title:'EMT Patient Reassessment: What to Recheck and Report', subtitle:'Use the initial assessment as a baseline, recognize changes, and explain the patient’s response to care during handoff.', category:'Assessment', icon:'repeat', time:'5 min read', practice:'primary-assessment', scenario:'dizziness-after-fall',
     sections:[
