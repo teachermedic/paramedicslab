@@ -1,14 +1,4 @@
 export const guideDetails = {
-  'sample-opqrst': {
-    takeaways:['Use OPQRST to describe one symptom and SAMPLE to gather the relevant background.','Record the patient’s account in their words when it clarifies the timeline or quality.','Separate a witness report, a patient symptom, and your own observation.'],
-    comparison:{title:'Turn each question into a useful handoff detail',columns:['Question','Example answer','What it adds'],rows:[
-      ['When did it begin?','“When I was carrying groceries at 2 p.m.”','An onset time and an activity at onset.'],
-      ['What makes it better or worse?','“I feel worse when I stand.”','A relationship between position and the symptom.'],
-      ['Has it changed since it started?','“It used to come and go. Now it’s constant.”','A trend that may change how you prioritize the call.']
-    ]},
-    practice:{title:'Worked example: two accounts of a fall',observe:'A witness says the patient tripped. The patient says they felt lightheaded before falling. Your partner notices that the patient needs the question repeated.',prompt:'Which statements belong in the handoff, and what takes priority now?',answer:'Report each account with its source. Describe your own observation separately. The change in responsiveness calls for a primary reassessment before finishing the history.'},
-    pitfalls:['Documenting a symptom as a crew finding.','Assuming a symptom started at the moment dispatch received the call.','Treating the mnemonic as a script when a patient already answered a question.']
-  },
   'trauma-primary-survey': {
     takeaways:['Give mechanism, injury pattern, and current physiology different jobs in your assessment.','Use parallel roles for immediate threats when the crew has enough people.','Explain your destination decision using the findings and applicable local criteria.'],
     comparison:{title:'Use the right evidence for each decision',columns:['Evidence','Example','Decision it informs'],rows:[

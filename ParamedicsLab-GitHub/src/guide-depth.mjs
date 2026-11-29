@@ -1,13 +1,5 @@
 // Each entry advances a learner from recognizing findings to explaining a decision.
 export const guideDepth = {
-  'sample-opqrst': {
-    chapters: [
-      ['Turn the history into a timeline', 'Place the last known baseline, first symptom, changes in severity, and any interventions in order. “Found at 9:20” records a discovery time. Ask separately when the patient was last known to be normal and who observed that. A clear timeline is especially useful when a symptom came and went before arrival, or when the patient cannot answer for themselves.'],
-      ['Use the answer to choose the next question', 'If the patient describes chest discomfort with walking, ask when it stops, whether it recurs at rest, and what they were doing on each occasion. Follow a vague description like “dizzy” with a request to explain what that meant to them. Did they feel as though they might faint, sense that the room was moving, or lose balance? Keep the exact wording if the distinction remains uncertain.'],
-      ['Document uncertain or conflicting information', 'Ask the patient, a witness, and any available caregiver what each person actually observed. If one says there was a trip and another reports lightheadedness first, keep both accounts attributed. Avoid assuming that a medication on a list was taken that day. Record a pertinent negative only when you obtained it. This makes your handoff useful even when a definite explanation is unavailable.']
-    ],
-    check:['A caregiver says the patient is “always confused.” What follow-up question would help you decide whether today’s behavior is new?', 'Ask what the patient typically does in a concrete situation: “Do they usually recognize you and answer their own questions?” Then ask when someone last saw them at that baseline. The comparison is more useful than either person’s use of the word confused.']
-  },
   'scene-size-up': {
     chapters: [
       ['Think through the approach and departure', 'An ambulance parked at the closest door may be boxed in by responding units or moving equipment. Consider how the crew will leave with the stretcher before carrying gear to the patient. At a worksite, identify someone who can communicate the status of machinery and control access. If the hazard is beyond your training or equipment, stage where you can receive an update without entering it.'],
