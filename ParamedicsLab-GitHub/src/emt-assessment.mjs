@@ -81,7 +81,8 @@ export const emtAssessment = {
     ]],
     ['Reassessment', [
       ['p', 'Repeat the primary assessment and revisit vital signs, the chief complaint, and the effects of your interventions. Reassess after a change in condition, after a significant intervention, and after movement when it could affect the patient or the care you’re providing. Repeat checks during transport according to the patient’s condition and your protocol.'],
-      ['p', 'Use the original assessment as your baseline. If you assisted ventilation, describe whether chest rise and responsiveness changed. If you controlled bleeding, verify that it stayed controlled and assess perfusion separately. Give the next clinician the initial findings, what changed and when, what you did, and how the patient responded.']
+      ['p', 'Use the original assessment as your baseline. If you assisted ventilation, describe whether chest rise and responsiveness changed. If you controlled bleeding, verify that it stayed controlled and assess perfusion separately. Give the next clinician the initial findings, what changed and when, what you did, and how the patient responded.'],
+      ['p', 'For more habits to practice in lab and on calls, read 10 Things to Know About EMT School.']
     ]]
   ],
   refs: [

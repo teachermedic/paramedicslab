@@ -8,6 +8,7 @@ import {guideDepth} from './src/guide-depth.mjs';
 import {banksURL,bankSearch,buildPracticeBanks} from './src/practice-banks.mjs';
 import {buildStudyLibrary, studyLibrarySearch, studyTools, trailHub, trailURL, trailsForGuide, findingHub, orderHub} from './src/study-library.mjs';
 import {posts} from './src/posts.mjs';
+import {createKeywordLinker} from './src/keyword-links.mjs';
 import {studyLevels,levelsFor,levelGuides,levelCases,scopeModel} from './src/level-content.mjs';
 
 import {assessments as tests,assessmentAliases} from './src/assessments.mjs';
@@ -27,6 +28,10 @@ const testURL = slug => {
 };
 const caseURL = slug => paths.scenarios + slug + '/';
 const postURL = slug => paths.posts + slug + '/';
+const keywordLinker = createKeywordLinker({
+  guide: new Map(guides.map(({slug})=>[slug,guideURL(slug)])),
+  post: new Map(posts.map(({slug})=>[slug,postURL(slug)]))
+}, escape);
 const levelURL = id => paths.levels + id + '/';
 const levelLabel = id => studyLevels.find(level=>level.id===id).title;
 const learnerLabel = (item,type) => {
@@ -171,28 +176,30 @@ const relatedTracks = {
   'aha-pals-review':['bls','Review pediatric basic life support'],
   'neonatal-resuscitation-review':['ob-gyn','Review out-of-hospital birth']
 };
-function guideEnrichment(details){
+function guideEnrichment(details, prose){
   if(!details) return '';
   const table=details.comparison;
   const practice=details.practice;
   return '<section class="article-section"><div class="comparison"><table><caption>'+escape(table.title)+'</caption><thead><tr>'
     +table.columns.map(column=>'<th scope="col">'+escape(column)+'</th>').join('')
-    +'</tr></thead><tbody>'+table.rows.map(([first,...rest])=>'<tr><th scope="row">'+escape(first)+'</th>'+rest.map(cell=>'<td>'+escape(cell)+'</td>').join('')+'</tr>').join('')
-    +'</tbody></table></div></section><section class="article-section example" id="worked-example"><h2>'+escape(practice.title)+'</h2><p>'+escape(practice.observe)+'</p><p class="exercise-prompt">'+escape(practice.prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+escape(practice.answer)+'</p></details></section>'
-    +'<section class="article-section" id="common-mistakes"><h2>Common mistakes</h2><ul class="study-list">'+details.pitfalls.map(item=>'<li>'+escape(item)+'</li>').join('')+'</ul></section>';
+    +'</tr></thead><tbody>'+table.rows.map(([first,...rest])=>'<tr><th scope="row">'+prose(first)+'</th>'+rest.map(cell=>'<td>'+prose(cell)+'</td>').join('')+'</tr>').join('')
+    +'</tbody></table></div></section><section class="article-section example" id="worked-example"><h2>'+escape(practice.title)+'</h2><p>'+prose(practice.observe)+'</p><p class="exercise-prompt">'+prose(practice.prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+prose(practice.answer)+'</p></details></section>'
+    +'<section class="article-section" id="common-mistakes"><h2>Common mistakes</h2><ul class="study-list">'+details.pitfalls.map(item=>'<li>'+prose(item)+'</li>').join('')+'</ul></section>';
 }
 await page(paths.posts,'EMS Teaching Posts','Classroom drills and practical study ideas for EMS learners and instructors.',
   '<div class="wrap inner">'+breadcrumb('Posts')+heading('Posts','Classroom drills and practical study ideas for EMS learners and instructors.')+'<div class="resource-grid">'+posts.map(postCard).join('')+'</div></div>');
 const renderPostBlock = {
-  paragraph:block=>'<p>'+escape(block.text)+'</p>',
+  paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
   heading:block=>'<h2>'+escape(block.text)+'</h2>',
-  image:block=>'<figure><img src="/assets/'+encodeURIComponent(block.file)+'" alt="'+escape(block.alt)+'" loading="lazy">'+(block.caption?'<figcaption>'+escape(block.caption)+'</figcaption>':'')+'</figure>'
+  image:(block,prose)=>'<figure><img src="/assets/'+encodeURIComponent(block.file)+'" alt="'+escape(block.alt)+'" loading="lazy">'+(block.caption?'<figcaption>'+prose(block.caption)+'</figcaption>':'')+'</figure>'
 };
 for(const post of posts){
+  const url = postURL(post.slug);
+  const prose = keywordLinker(url);
   const related=(post.related??[]).map(slug=>guides.find(guide=>guide.slug===slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary)+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
-  await page(postURL(post.slug),post.title,post.summary,body);
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary)+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  await page(url,post.title,post.summary,body);
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
   const links = chapters.map(([title],index) => ['section-'+(index+1),title]);
@@ -202,20 +209,22 @@ function guideContents(chapters, details, hasTrails, hasRecall){
   return '<nav class="guide-contents" aria-label="On this page"><h2>On this page</h2><ul class="study-list">'+links.map(([id,title])=>'<li><a href="#'+id+'">'+escape(title)+'</a></li>').join('')+'</ul></nav>';
 }
 const renderGuideBlock = {
-  p: text=>'<p>'+escape(text)+'</p>',
-  h3: text=>'<h3>'+escape(text)+'</h3>',
-  callout: text=>'<p class="guide-callout">'+escape(text)+'</p>',
-  ul: items=>renderGuideList('ul',items),
-  ol: items=>renderGuideList('ol',items)
+  p: (text,prose)=>'<p>'+prose(text)+'</p>',
+  h3: (text,prose)=>'<h3>'+prose(text)+'</h3>',
+  callout: (text,prose)=>'<p class="guide-callout">'+prose(text)+'</p>',
+  ul: (items,prose)=>renderGuideList('ul',items,prose),
+  ol: (items,prose)=>renderGuideList('ol',items,prose)
 };
-function renderGuideList(tag,items){
-  return '<'+tag+' class="study-list">'+items.map(([label,text])=>'<li><strong>'+escape(label)+'</strong> '+escape(text)+'</li>').join('')+'</'+tag+'>';
+function renderGuideList(tag,items,prose){
+  return '<'+tag+' class="study-list">'+items.map(([label,text])=>'<li><strong>'+prose(label)+'</strong> '+prose(text)+'</li>').join('')+'</'+tag+'>';
 }
-function guideLesson([title,body],index){
-  const content = Array.isArray(body) ? body.map(([type,value])=>renderGuideBlock[type](value)).join('') : '<p>'+escape(body)+'</p>';
+function guideLesson([title,body],index,prose){
+  const content = Array.isArray(body) ? body.map(([type,value])=>renderGuideBlock[type](value,prose)).join('') : '<p>'+prose(body)+'</p>';
   return '<section class="article-section guide-lesson" id="section-'+(index+1)+'"><h2>'+escape(title)+'</h2>'+content+'</section>';
 }
 for(const guide of guides){
+  const url = guideURL(guide.slug);
+  const prose = keywordLinker(url);
   const related = relatedTracks[guide.slug];
   const details = guideDetails[guide.slug];
   const depth = guideDepth[guide.slug];
@@ -223,13 +232,13 @@ for(const guide of guides){
   const chapters = [...guide.sections,...(depth?.chapters ?? [])];
   const relatedTrails = trails.length
     ? '<section class="article-section" id="related-trails"><h2>Related Connection Trails</h2><ul class="study-list">'+trails.map(trail=>'<li><a href="'+trailURL(trail.slug)+'">'+escape(trail.title)+'</a><br>'+escape(trail.subtitle)+'</li>').join('')+'</ul></section>' : '';
-  const takeaways = details ? '<section class="article-section takeaways"><h2>What you should be able to do</h2><ul class="study-list">'+details.takeaways.map(item=>'<li>'+escape(item)+'</li>').join('')+'</ul></section>' : '';
+  const takeaways = details ? '<section class="article-section takeaways"><h2>What you should be able to do</h2><ul class="study-list">'+details.takeaways.map(item=>'<li>'+prose(item)+'</li>').join('')+'</ul></section>' : '';
   const contents = guideContents(chapters,details,trails.length,Boolean(depth?.check));
-  const lessons = chapters.map(guideLesson).join('');
+  const lessons = chapters.map((chapter,index)=>guideLesson(chapter,index,prose)).join('');
   const [prompt,answer] = depth?.check ?? [];
-  const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+escape(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+escape(answer)+'</p></details></section>' : '';
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1><p>'+escape(guide.subtitle)+'</p><div class="hero-meta">'+metaIcon('layers',learnerLabel(guide,'guide'))+'</div></div>'+takeaways+contents+lessons+recall+guideEnrichment(details)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
-  await page(guideURL(guide.slug),guide.title,guide.subtitle,body);
+  const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+prose(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+prose(answer)+'</p></details></section>' : '';
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1><p>'+escape(guide.subtitle)+'</p><div class="hero-meta">'+metaIcon('layers',learnerLabel(guide,'guide'))+'</div></div>'+takeaways+contents+lessons+recall+guideEnrichment(details,prose)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  await page(url,guide.title,guide.subtitle,body);
 }
 for(const test of tests){
   const {timedMinutes} = test;
