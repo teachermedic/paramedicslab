@@ -1,12 +1,14 @@
 export const emtAssessment = {
   slug: 'primary-assessment',
   title: 'The EMT Assessment',
+  searchTitle: 'EMT Patient Assessment: Scene Size-Up, Primary and Secondary Assessment',
   subtitle: 'From the dispatch information and doorway survey through the primary assessment, secondary assessment, and reassessment.',
   category: 'Assessment',
   icon: 'pulse',
   time: '8 min read',
   practice: 'primary-assessment',
   scenario: 'shortness-of-breath',
+  nextGuide: 'sample-opqrst',
   sections: [
     ['The Call Starts Here', [
       ['p', 'Before you even see the patient or arrive on scene, patient care has already started. The scene size-up is the preparatory phase of the call. Think through these five parts and update your plan when you arrive.'],

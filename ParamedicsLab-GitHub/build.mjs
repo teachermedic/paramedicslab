@@ -15,11 +15,15 @@ import {assessments as tests,assessmentAliases} from './src/assessments.mjs';
 import {expandFeaturedCases} from './src/featured-cases.mjs';
 
 const guides = [...foundations, ...expandedGuides, ...levelGuides];
+const guidesBySlug = new Map(guides.map(guide=>[guide.slug,guide]));
 const scenarios = expandFeaturedCases([...foundationalCases, ...expandedScenarios, ...levelCases]);
 
 const defaultOrigin = process.env.WORKERS_CI === '1' ? 'https://paramedicslab.com' : 'http://localhost:4173';
 const origin = (process.env.PARAMEDICSLAB_ORIGIN || defaultOrigin).replace(/\/$/,'');
 const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const author = {name:'Eric McCullough', credentials:'Paramedic, M.Ed.', url:'/about/#eric-mccullough'};
+const authorName = author.name+', '+author.credentials;
+const authorByline = '<p class="article-byline">By <a rel="author" href="'+author.url+'">'+escape(authorName)+'</a></p>';
 const paths = {guides:'/study-guides/',tests:'/practice-tests/',scenarios:'/case-lab/',topics:'/topics/',resuscitation:'/resuscitation/',posts:'/posts/',levels:'/levels/'};
 const guideURL = slug => paths.guides + slug + '/';
 const testURL = slug => {
@@ -103,8 +107,8 @@ const postCard=post=>'<a class="resource-card" href="'+postURL(post.slug)+'"><h3
 const latestArticles = posts.length ? '<section class="browse" aria-labelledby="latest-articles-title"><div class="section-bar"><h2 id="latest-articles-title">Latest articles</h2><a class="inline-link" href="/posts/">All articles</a></div><div class="resource-grid latest-articles">'+posts.slice(0,3).map(postCard).join('')+'</div></section>' : '';
 const home = '<section class="hero"><div class="wrap hero-grid"><div class="hero-content"><h1>Study for the exam.<br><em>Think through the call.</em></h1><p>Practice tests, study guides, and interactive cases for EMT, Advanced EMT, and Paramedic learners.</p>'+search('home-query')+'<div class="hero-actions"><a class="button primary" href="/levels/">Choose your study level</a><a class="button secondary" href="/emt-practice-test/">Take the EMT practice test</a></div></div><figure class="hero-photo"><img src="/assets/ambulance-training.webp" alt="Two EMS trainees reviewing a checklist beside a stretcher in an ambulance" width="1100" height="734" fetchpriority="high"></figure></div></section><div class="wrap home-body">'+latestArticles+'<section class="browse" aria-labelledby="level-title"><div class="section-bar"><h2 id="level-title">Choose your study level</h2></div>'+levelCards+'</section><section class="browse" aria-labelledby="browse-title"><div class="section-bar"><h2 id="browse-title">Explore the library</h2></div><div class="destination-grid">'+destinations.map(d=>'<a class="destination" href="'+d.href+'"><span class="resource-icon">'+icon(d.icon)+'</span><div><h3>'+d.title+'</h3><p>'+d.desc+'</p></div></a>').join('')+'</div></section><section class="home-resources"><div class="section-bar"><h2>Browse by clinical topic</h2></div>'+groupCards(topics)+'</section><section class="home-resources"><div class="section-bar"><h2>Resuscitation Review</h2><a class="inline-link" href="/resuscitation/">All review tracks</a></div>'+groupCards(tracks)+'</section><section class="home-resources" aria-labelledby="start-title"><div class="section-bar"><h2 id="start-title">Start with the fundamentals</h2><a class="inline-link" href="/study-guides/">All study guides</a></div><div class="resource-grid">'+[guides[0],guides[2],guides[3]].map(g=>card(g,'guide')).join('')+'</div></section><section class="case-strip"><div><h2>Work a breathing call</h2><p>Follow a deteriorating patient through seven decisions, from dispatch through handoff, then review the call in the debrief.</p></div><a class="button primary" href="'+caseURL(scenarios[0].slug)+'">Open the case</a></section></div>';
 await page('/','Home',siteDescription,home);
-function heading(title,description){
-  return '<div class="page-heading"><h1>'+escape(title)+'</h1><p>'+escape(description)+'</p></div>';
+function heading(title,description,{byline=false}={}){
+  return '<div class="page-heading"><h1>'+escape(title)+'</h1>'+(byline?authorByline:'')+'<p>'+escape(description)+'</p></div>';
 }
 function cards(list,type){
   return '<div class="resource-grid">'+list.map(item=>card(item,type)).join('')+'</div>';
@@ -196,9 +200,9 @@ const renderPostBlock = {
 for(const post of posts){
   const url = postURL(post.slug);
   const prose = keywordLinker(url);
-  const related=(post.related??[]).map(slug=>guides.find(guide=>guide.slug===slug));
+  const related=(post.related??[]).map(slug=>guidesBySlug.get(slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary)+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true})+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   await page(url,post.title,post.summary,body);
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
@@ -226,6 +230,10 @@ for(const guide of guides){
   const url = guideURL(guide.slug);
   const prose = keywordLinker(url);
   const related = relatedTracks[guide.slug];
+  const nextGuide = guide.nextGuide && guidesBySlug.get(guide.nextGuide);
+  if (guide.nextGuide && !nextGuide) throw new Error('Unknown next guide: '+guide.nextGuide);
+  const continueReading = nextGuide
+    ? '<nav class="article-section" aria-label="Continue the EMT assessment sequence"><h2>Read next</h2><a class="inline-link" href="'+guideURL(nextGuide.slug)+'">'+escape(nextGuide.title)+'</a></nav>' : '';
   const details = guideDetails[guide.slug];
   const depth = guideDepth[guide.slug];
   const trails = trailsForGuide(guide.slug);
@@ -237,8 +245,8 @@ for(const guide of guides){
   const lessons = chapters.map((chapter,index)=>guideLesson(chapter,index,prose)).join('');
   const [prompt,answer] = depth?.check ?? [];
   const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+prose(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+prose(answer)+'</p></details></section>' : '';
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1><p>'+escape(guide.subtitle)+'</p><div class="hero-meta">'+metaIcon('layers',learnerLabel(guide,'guide'))+'</div></div>'+takeaways+contents+lessons+recall+guideEnrichment(details,prose)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
-  await page(url,guide.title,guide.subtitle,body);
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+'<p>'+escape(guide.subtitle)+'</p><div class="hero-meta">'+metaIcon('layers',learnerLabel(guide,'guide'))+'</div></div>'+takeaways+contents+lessons+recall+guideEnrichment(details,prose)+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  await page(url,guide.searchTitle??guide.title,guide.subtitle,body);
 }
 for(const test of tests){
   const {timedMinutes} = test;
@@ -277,7 +285,7 @@ const catalog=[
   ...scenarios.map(x=>({url:caseURL(x.slug),title:x.title,category:x.category,description:x.summary,type:x.briefing?'Unfolding case':'Case drill',keywords:[x.group,learnerKeywords(x,'case')].join(' ')}))
 ];
 await page('/search/','Search','Search ParamedicsLab’s EMT study guides, practice tests, and cases.','<div class="wrap inner"><div class="page-heading"><h1>Search ParamedicsLab</h1><p>Find a guide, quiz, case, or post by topic.</p></div><div class="search-page">'+search()+'<p id="search-status" aria-live="polite"></p><div id="search-results" class="search-results"></div><noscript><p>Browse <a href="/study-guides/">study guides</a>, <a href="/practice-tests/">practice tests</a>, or <a href="/case-lab/">cases</a>.</p></noscript></div></div>',{index:false,data:catalog,script:'search.js'});
-await page('/about/','About','About ParamedicsLab and its original EMS education resources.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
+await page('/about/','About ParamedicsLab and Eric McCullough','Meet Eric McCullough, Paramedic, M.Ed., and learn about the EMS education resources on ParamedicsLab.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section" id="eric-mccullough"><h2>'+escape(authorName)+'</h2><p>I’ve spent 23 years in EMS and have taught at all levels for 15 years. I currently work as an EMS instructor, preceptor, and field paramedic.</p></section><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
 await mkdir('dist/assets',{recursive:true});
 for(const file of ['site.css','player.js','order-practice.js','bank-player.js','search.js','header-search.js','mark.svg','ambulance-training.webp']) await copyFile('src/'+file,'dist/assets/'+file);
 const postImages=new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='image').map(block=>block.file)));

@@ -175,6 +175,8 @@
 }
 
 .guide-lesson > h3 { margin-top: 1.35rem; }
+.page-heading .article-byline { margin-top: .7rem; font-size: 1rem; }
+.article-byline a { font-weight: 700; text-underline-offset: .18em; }
 .guide-lesson > p + p { margin-top: .85rem; }
 .guide-lesson .guide-callout {
   margin-block: 1rem;
