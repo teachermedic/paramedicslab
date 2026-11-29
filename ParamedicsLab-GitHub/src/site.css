@@ -173,3 +173,14 @@
 @media (max-width:700px) {
   .latest-articles { grid-template-columns: 1fr; }
 }
+
+.guide-lesson > h3 { margin-top: 1.35rem; }
+.guide-lesson > p + p { margin-top: .85rem; }
+.guide-lesson .guide-callout {
+  margin-block: 1rem;
+  padding: .85rem 1rem;
+  background: var(--mint);
+  border-inline-start: 3px solid var(--green);
+  border-radius: 8px;
+  font-weight: 700;
+}

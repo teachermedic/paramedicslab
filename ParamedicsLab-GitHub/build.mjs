@@ -194,26 +194,40 @@ for(const post of posts){
   const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary)+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   await page(postURL(post.slug),post.title,post.summary,body);
 }
-function guideContents(chapters, details, hasTrails){
+function guideContents(chapters, details, hasTrails, hasRecall){
   const links = chapters.map(([title],index) => ['section-'+(index+1),title]);
-  links.push(['test-your-reasoning','Test your reasoning']);
+  if(hasRecall) links.push(['test-your-reasoning','Test your reasoning']);
   if(details) links.push(['worked-example','Worked example'],['common-mistakes','Common mistakes']);
   if(hasTrails) links.push(['related-trails','Related Connection Trails']);
   return '<nav class="guide-contents" aria-label="On this page"><h2>On this page</h2><ul class="study-list">'+links.map(([id,title])=>'<li><a href="#'+id+'">'+escape(title)+'</a></li>').join('')+'</ul></nav>';
+}
+const renderGuideBlock = {
+  p: text=>'<p>'+escape(text)+'</p>',
+  h3: text=>'<h3>'+escape(text)+'</h3>',
+  callout: text=>'<p class="guide-callout">'+escape(text)+'</p>',
+  ul: items=>renderGuideList('ul',items),
+  ol: items=>renderGuideList('ol',items)
+};
+function renderGuideList(tag,items){
+  return '<'+tag+' class="study-list">'+items.map(([label,text])=>'<li><strong>'+escape(label)+'</strong> '+escape(text)+'</li>').join('')+'</'+tag+'>';
+}
+function guideLesson([title,body],index){
+  const content = Array.isArray(body) ? body.map(([type,value])=>renderGuideBlock[type](value)).join('') : '<p>'+escape(body)+'</p>';
+  return '<section class="article-section guide-lesson" id="section-'+(index+1)+'"><h2>'+escape(title)+'</h2>'+content+'</section>';
 }
 for(const guide of guides){
   const related = relatedTracks[guide.slug];
   const details = guideDetails[guide.slug];
   const depth = guideDepth[guide.slug];
   const trails = trailsForGuide(guide.slug);
-  const chapters = [...guide.sections,...depth.chapters];
+  const chapters = [...guide.sections,...(depth?.chapters ?? [])];
   const relatedTrails = trails.length
     ? '<section class="article-section" id="related-trails"><h2>Related Connection Trails</h2><ul class="study-list">'+trails.map(trail=>'<li><a href="'+trailURL(trail.slug)+'">'+escape(trail.title)+'</a><br>'+escape(trail.subtitle)+'</li>').join('')+'</ul></section>' : '';
   const takeaways = details ? '<section class="article-section takeaways"><h2>What you should be able to do</h2><ul class="study-list">'+details.takeaways.map(item=>'<li>'+escape(item)+'</li>').join('')+'</ul></section>' : '';
-  const contents = guideContents(chapters,details,trails.length);
-  const lessons = chapters.map(([title,body],index)=>'<section class="article-section" id="section-'+(index+1)+'"><h2>'+escape(title)+'</h2><p>'+escape(body)+'</p></section>').join('');
-  const [prompt,answer] = depth.check;
-  const recall = '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+escape(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+escape(answer)+'</p></details></section>';
+  const contents = guideContents(chapters,details,trails.length,Boolean(depth?.check));
+  const lessons = chapters.map(guideLesson).join('');
+  const [prompt,answer] = depth?.check ?? [];
+  const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+escape(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+escape(answer)+'</p></details></section>' : '';
   const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1><p>'+escape(guide.subtitle)+'</p><div class="hero-meta">'+metaIcon('layers',learnerLabel(guide,'guide'))+'</div></div>'+takeaways+contents+lessons+recall+guideEnrichment(details)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
   await page(guideURL(guide.slug),guide.title,guide.subtitle,body);
 }
