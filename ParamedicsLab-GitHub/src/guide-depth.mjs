@@ -105,12 +105,7 @@ export const guideDepth = {
     check:['At birth a newborn has apnea. The first ventilation attempt produces no visible chest movement and the heart rate remains low. Which milestone starts the 30-second interval for the compression decision?', 'The interval begins when ventilation is effectively inflating the lungs. Correct ventilation problems promptly and reassess heart rate after 30 seconds of effective ventilation before applying the neonatal compression threshold.']
   },
   'aemt-airway-and-ventilation': {
-    chapters: [
-      ['Work the seal and airway as separate problems', 'A mask leak can let most of a breath escape, while poor positioning, secretions, or an obstruction can keep air from reaching the lungs despite a good seal. Give tasks by name when you have two clinicians. One can maintain the seal and airway position while another delivers breaths and watches for chest rise. Check equipment function and improve the basics quickly.'],
-      ['Plan the next airway before attempting it', 'Decide what problem an authorized device should solve and how you will recognize failure. Consider the patient, the device, service training, and what happens if it cannot deliver ventilation. Keep a backup strategy available. Once the device is placed, assess ventilation immediately and monitor chest movement, clinical response, and waveform capnography where authorized.'],
-      ['Check after a carry, turn, or transfer', 'Moving the patient can change head position, device position, or tension on a circuit. Ask the clinician at the airway to call out a change in ventilation immediately. Treat a new loss of chest rise or an abrupt change in the waveform as a reason to reassess the patient and the system. Restart or revise support promptly when ventilation is ineffective.']
-    ],
-    check:['Bag-mask ventilation is working after repositioning, but you expect a difficult stair carry. Does the move alone establish a need for a supraglottic airway?', 'Assess whether effective ventilation can continue safely, plan crew roles and reassessment during the carry, and use the indications and limits of your local protocol. Anticipating a problem is a reason to plan and prepare a backup.']
+    check:['After transfer, the waveform disappears. Chest rise is still consistent, and the patient has a palpable pulse. Where would you look?', 'Check the patient and airway position again, then trace the sampling line from the adapter to the monitor. A blocked or disconnected sample path can erase the waveform while ventilation continues. Keep supporting ventilation and restore waveform monitoring as soon as possible.']
   },
   'aemt-perfusion-and-vascular-access': {
     chapters: [
