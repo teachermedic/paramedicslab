@@ -6,9 +6,9 @@ export const registry = 'https://www.nremt.org/Handbooks/Certification-Examinati
 export const guides = [
   emtAssessment,
   {
-    slug:'sample-opqrst', title:'SAMPLE and OPQRST', subtitle:'Use two history-taking frameworks to understand a complaint and the context around it.', category:'Assessment', icon:'clipboard', time:'6 min read', practice:'primary-assessment', scenario:'shortness-of-breath',
+    slug:'sample-opqrst', title:'SAMPLE and OPQRST: EMT History-Taking With Examples', subtitle:'Start with the patient’s story, use SAMPLE and OPQRST to fill in the gaps, and turn what you learn into a clear handoff.', category:'Assessment', icon:'clipboard', time:'6 min read', practice:'primary-assessment', scenario:'shortness-of-breath', nextGuide:'emt-patient-reassessment',
     sections:[
-      ['Keep the immediate priority in view', [
+      ['Start with the patient’s story', [
         ['p', 'These time-honored acronyms are critical in establishing the patient’s acute and chronic history. They answer important questions related to the current condition as well as their established medical history while keeping the immediate priority in view.'],
         ['p', 'Use these questions once immediate life threats have been assessed or while another crew member addresses them. Start with an open invitation, such as “Tell me what happened,” and use a mnemonic to fill in the gaps.']
       ]],
@@ -32,18 +32,18 @@ export const guides = [
           ['T — Time.', 'What time did the symptoms begin?']
         ]]
       ]],
-      ['Keep observations and reports distinct','A patient telling you “I felt dizzy” gives a symptom. Seeing the patient sway as they stand gives an observation. In a practice handoff, state which information came from the patient, a witness, or your assessment.'],
+      ['Separate what you hear from what you observe','A patient telling you “I felt dizzy” gives a symptom. Seeing the patient sway as they stand gives an observation. In a practice handoff, state which information came from the patient, a witness, or your assessment.'],
       ['Turn the history into a timeline','Place the last known baseline, first symptom, changes in severity, and any interventions in order. “Found at 9:20” records a discovery time. Ask separately when the patient was last known to be normal and who observed that. A clear timeline is especially useful when a symptom came and went before arrival, or when the patient cannot answer for themselves.'],
       ['Use the answer to choose the next question','If the patient describes chest discomfort with walking, ask when it stops, whether it recurs at rest, and what they were doing on each occasion. Follow a vague description like “dizzy” with a request to explain what that meant to them. Did they feel as though they might faint, sense that the room was moving, or lose balance? Keep the exact wording if the distinction remains uncertain.'],
       ['Document uncertain or conflicting information','Ask the patient, a witness, and any available caregiver what each person actually observed. If one says there was a trip and another reports lightheadedness first, keep both accounts attributed. Avoid assuming that a medication on a list was taken that day. Record a pertinent negative only when you obtained it. This makes your handoff useful even when a definite explanation is unavailable.']
     ]
   },
   {
-    slug:'scene-size-up', title:'EMT Scene Size-Up', subtitle:'Recognize hazards, count patients, and identify the resources the call will need.', category:'EMS Operations', icon:'map', time:'5 min read', practice:'scene-size-up', scenario:'dizziness-after-fall',
+    slug:'scene-size-up', title:'EMT Scene Size-Up: From Dispatch to Patient Contact', subtitle:'Build a plan from the dispatch information, then update it when you see the hazards, patients, and access route for yourself.', category:'EMS Operations', icon:'map', time:'5 min read', practice:'scene-size-up', scenario:'dizziness-after-fall', nextGuide:'primary-assessment',
     sections:[
       ['Start at dispatch and update on arrival','Dispatch provides a working description. As you approach, compare it with what you see, hear, and learn from witnesses. A scene can change during care. Continue watching for traffic, moving machinery, violence, environmental hazards, and other risks.'],
-      ['Answer four questions','Can the crew approach safely? How many people may need care? What mechanism of injury or nature of illness is suggested? What additional resources could help? Communicate new information early, including a safe approach when relevant.'],
-      ['Consider access and egress','Think about how the team will enter, how the patient can be reached, and how the crew will move out. A blocked stairwell, crowded room, or difficult terrain can change the resources you request.'],
+      ['Confirm hazards, patient count, and resources','Can the crew approach safely? How many people may need care? What mechanism of injury or nature of illness is suggested? What additional resources could help? Communicate new information early, including a safe approach when relevant.'],
+      ['Plan how you’ll get in and out','Think about how the team will enter, how the patient can be reached, and how the crew will move out. A blocked stairwell, crowded room, or difficult terrain can change the resources you request.'],
       ['Worked example','Dispatch describes one fall at a busy storefront. On arrival you see a person lying near the curb and another seated against a wall who says they were struck. The initial report has changed. Reassess hazards and patient count, and communicate the new information before committing both crew members to one patient.']
     ]
   },
@@ -57,11 +57,11 @@ export const guides = [
     ]
   },
   {
-    slug:'emt-patient-reassessment', title:'EMT Patient Reassessment', subtitle:'Compare the new assessment with the old one and explain what changed.', category:'Assessment', icon:'repeat', time:'5 min read', practice:'primary-assessment', scenario:'dizziness-after-fall',
+    slug:'emt-patient-reassessment', title:'EMT Patient Reassessment: What to Recheck and Report', subtitle:'Use the initial assessment as a baseline, recognize changes, and explain the patient’s response to care during handoff.', category:'Assessment', icon:'repeat', time:'5 min read', practice:'primary-assessment', scenario:'dizziness-after-fall',
     sections:[
-      ['Reassessment is a comparison','Use the initial assessment as a baseline. Recheck the patient’s current condition, revisit concerns you identified earlier, and assess the response to anything the crew has done. The pattern over time can help another clinician understand why your priorities changed.'],
+      ['Start with a baseline','Use the initial assessment as a baseline. Recheck the patient’s current condition, revisit concerns you identified earlier, and assess the response to anything the crew has done. The pattern over time can help another clinician understand why your priorities changed.'],
       ['Revisit the primary assessment when the patient changes','New confusion, less effective breathing, or other concerning changes call for a fresh look at immediate threats. Communicate the change to your partner using specific findings and a time when available.'],
-      ['Use a clear comparison in handoff','An example from a simulated call: “Initially answered in full sentences. Five minutes later, needed questions repeated and gave one-word answers.” The listener can understand the direction of change and decide what they need to confirm.'],
+      ['Report what changed and when','An example from a simulated call: “Initially answered in full sentences. Five minutes later, needed questions repeated and gave one-word answers.” The listener can understand the direction of change and decide what they need to confirm.'],
       ['Practice from both perspectives','Have one partner describe an initial finding. The other provides a new finding. Each explains what changed, what to check next, and how to communicate it without guessing the cause.']
     ]
   }
