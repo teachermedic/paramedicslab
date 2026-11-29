@@ -1,3 +1,5 @@
+import {serialECGReferences, serialECGSections} from './serial-ecg-guide.mjs';
+
 export const scopeModel = [
   'https://rosap.ntl.bts.gov/view/dot/56917',
   'NHTSA National EMS Scope of Practice Model, including 2021 change notices'
@@ -7,7 +9,6 @@ const manualVentilation = ['https://pubmed.ncbi.nlm.nih.gov/35001826/','NAEMSP p
 const supraglotticAirways = ['https://pubmed.ncbi.nlm.nih.gov/35001830/','NAEMSP position statement on prehospital supraglottic airways'];
 const fieldGuidelines = ['https://nasemso.org/wp-content/uploads/National-Model-EMS-Clinical-Guidelines_2022.pdf','NASEMSO National Model EMS Clinical Guidelines, Version 3'];
 const adultALS = ['https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support','AHA 2025 Adult Advanced Life Support'];
-const acuteCoronary = ['https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309','2025 ACC/AHA multisociety guideline on acute coronary syndromes'];
 
 export const studyLevels = [
   {id:'emt', title:'EMT'},
@@ -47,14 +48,8 @@ export const levelGuides = [
       ['Think aloud before you fix the monitor','Say what changed in the tracing, what changed in the patient, and what you will check first. If ventilation looks unchanged but pulse quality and blood pressure have worsened, consider whether reduced pulmonary blood flow contributes. If the waveform disappeared during transfer, quickly inspect the patient and airway circuit.']
     ]),
   guide('paramedic','paramedic-serial-12-lead-ecg','Paramedic Serial 12-Lead ECG Assessment',
-    'Use ECGs, symptom trends, and reassessment to update a prehospital ACS impression.',
-    'Cardiology','pulse','8 min read','paramedic-ecg-review','paramedic-evolving-chest-discomfort',[acuteCoronary],[
-      ['Acquisition and interpretation are distinct','The national skill model distinguishes acquiring and transmitting a 12-lead tracing from diagnostic interpretation. Here the focus is on the paramedic’s interpretation and clinical integration. Obtain a clean tracing early in suspected acute coronary syndrome, and combine it with the history, exam, and perfusion findings.'],
-      ['A nondiagnostic first ECG leaves the question open','A first tracing that does not show diagnostic ST elevation does not exclude acute coronary syndrome. Persistent or changing symptoms, a high suspicion of ischemia, or worsening condition are reasons to reassess and obtain serial ECGs when feasible during transport. Avoid delaying transport to obtain repeat tracings.'],
-      ['Compare studies deliberately','Check signal quality, lead placement, time, and symptom status for each tracing. Compare related leads across the studies. A technical change can mimic a physiologic change. Treat automated interpretation as one cue, and review the tracing yourself in the clinical context.'],
-      ['Communicate the evidence and the trend','Give the receiving team the relevant symptoms, vital signs, ECG findings, times, and clinical changes. Transmit tracings when possible and use local triage or activation criteria. Escalate your assessment if signs of shock, heart failure, or a significant rhythm change appear.'],
-      ['Apply it to a call','An adult reports ongoing pressure with diaphoresis. The first tracing is nondiagnostic. During transport the discomfort intensifies. Explain why a repeat tracing can be useful, what you will reassess at the same time, and how you will report the change.']
-    ])
+    'Read a recorded 12-lead ECG, measure ST changes, and work through a simulated inferior STEMI as it evolves.',
+    'Cardiology','pulse','14 min read','paramedic-ecg-review','paramedic-evolving-chest-discomfort',serialECGReferences,serialECGSections)
 ];
 
 const question = (prompt,choices,correct,rationale) => ({prompt,choices,correct,rationale});
