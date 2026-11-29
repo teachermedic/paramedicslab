@@ -9,12 +9,7 @@ export const guideDepth = {
     check:['You arrive for one person feeling faint. Two additional people near them say they have headaches. What should the scene update include?', 'Update the patient count and consider a shared environmental exposure. Reassess whether the crew can remain in the area safely, request appropriate resources, and give incoming crews a safe staging location.']
   },
   'oxygenation-vs-ventilation': {
-    chapters: [
-      ['Follow a breath from the room to the blood', 'Air reaches the alveoli through ventilation. Oxygen then moves across the alveolar-capillary barrier into blood. Circulation delivers that oxygen to tissues. A patient can move air effectively and still have difficulty oxygenating because part of the lung is poorly exchanging gas. Another patient may move too little air to clear carbon dioxide even with a reassuring saturation reading, especially if they are receiving supplemental oxygen.'],
-      ['Explain why respiratory rate can fool you', 'Part of each breath fills conducting airways where gas exchange doesn’t occur. When breath size falls, more of each breath can be spent moving air through that space. Rapid, shallow breathing can therefore provide poor effective ventilation. Observe chest movement, speech, air entry, and alertness instead of equating a high rate with adequate breathing.'],
-      ['Use each monitor for what it measures', 'Pulse oximetry estimates peripheral hemoglobin saturation. Poor perfusion, motion, and differences related to skin pigmentation can affect interpretation. Waveform capnography adds information about exhaled carbon dioxide, which also depends on blood flow and sampling. Compare both with the patient. Ask whether a number changed because the patient improved, the signal improved, or you changed what the device was measuring.']
-    ],
-    check:['An adult receiving oxygen displays SpO₂ 98%. Over a few minutes their breaths become smaller and they are difficult to wake. What problem could the saturation miss?', 'They may be ventilating inadequately. Repeat the primary assessment, evaluate breathing effectiveness directly, and support breathing as indicated. Compare chest movement and responsiveness with baseline rather than waiting for the saturation to fall.']
+    check:['ETCO₂ falls after an airway intervention. Chest rise and ventilation rate look unchanged, and the patient’s pulses are weaker. What should you check?', 'Verify the waveform, sampling, airway, and actual breath delivery. Then reassess perfusion with the pulse, blood pressure, skin, and mental status. Less blood flow through the lungs can lower ETCO₂ even when assisted breathing appears unchanged.']
   },
   'emt-patient-reassessment': {
     chapters: [

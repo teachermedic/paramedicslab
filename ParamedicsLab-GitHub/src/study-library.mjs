@@ -26,7 +26,7 @@ const drillRefs = item => [...new Map([item.source, ...(item.sources ?? []), ite
 const relatedTrails = {
   'primary-assessment':['opioid-receptors-respiratory-depression','mast-cells-anaphylaxis'],
   'sample-opqrst':['pulmonary-circulation-embolism','cellular-energy-ischemic-stroke'],
-  'oxygenation-vs-ventilation':['airway-resistance-asthma','hemoglobin-carbon-monoxide','alveolar-cells-surfactant-ards'],
+  'oxygenation-vs-ventilation':['airway-resistance-asthma','hemoglobin-carbon-monoxide','alveolar-cells-surfactant-ards','pulmonary-circulation-embolism'],
   'emt-patient-reassessment':['airway-resistance-asthma','glucose-hypoglycemia-brain'],
   'bleeding-and-shock':['cytoplasm-sepsis','cell-membrane-rhabdomyolysis'],
   'pediatric-respiratory-and-shock':['airway-resistance-asthma','golgi-cystic-fibrosis'],
