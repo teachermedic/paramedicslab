@@ -10,6 +10,7 @@ export const posts = [
   anaphylaxisPost,
   {
     slug:'10-things-to-know-about-emt-school',
+    categories:['study-skills'],
     title:'10 Things to Know About EMT School',
     summary:'Ten field habits to practice in EMT school, from scene safety and assessment to the patient handoff.',
     blocks:[

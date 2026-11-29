@@ -20,7 +20,7 @@ const banks = [
   ['obstetric-emergencies','Obstetric and Gynecologic Emergencies','emt','Recognize time-sensitive presentations, prepare for delivery, and reassess after birth.','pregnancy-gynecologic-emergencies',[ems,obstetric,hemorrhage]],
   ['pediatric-emergencies','Pediatric Emergencies','emt','Practice the pediatric assessment triangle, BLS, and recognition of deterioration.','pediatric-assessment-triangle',[ems,bls,['https://www.poison.org/battery/guideline','National Capital Poison Center · Button battery ingestion guideline']]],
   ['newborn-resuscitation','Neonatal Resuscitation','emt','Review care at birth, effective ventilation, and when the team adds compressions.','neonatal-resuscitation-review',[neonatal]],
-  ['advanced-emt-physiology','Advanced EMT Physiology','aemt','Connect ventilation, shock, and acid–base physiology to assessment findings.','aemt-perfusion-and-vascular-access',[scope,ems]],
+  ['advanced-emt-physiology','Advanced EMT Physiology','aemt','Connect ventilation, shock, and acid–base physiology to assessment findings.','oxygenation-vs-ventilation',[scope,ems]],
   ['paramedic-medical-reasoning','Paramedic Medical Reasoning','paramedic','Interpret complex respiratory, cardiovascular, neurologic, and metabolic findings.','paramedic-waveform-capnography',[ems,pals]],
   ['paramedic-obstetrics','Paramedic Obstetric Emergencies','paramedic','Explain decisions in severe hypertension, eclampsia, hemorrhage, and complicated delivery.','pregnancy-gynecologic-emergencies',[ems,obstetric,hemorrhage]]
 ].map(([slug,title,level,description,guide,refs])=>({slug,title,level,description,guide,refs,questions:data[slug] ?? []}));

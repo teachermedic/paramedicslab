@@ -102,14 +102,6 @@ export const guideDepth = {
   'aemt-airway-and-ventilation': {
     check:['After transfer, the waveform disappears. Chest rise is still consistent, and the patient has a palpable pulse. Where would you look?', 'Check the patient and airway position again, then trace the sampling line from the adapter to the monitor. A blocked or disconnected sample path can erase the waveform while ventilation continues. Keep supporting ventilation and restore waveform monitoring as soon as possible.']
   },
-  'aemt-perfusion-and-vascular-access': {
-    chapters: [
-      ['Explain which part of circulation might be failing', 'Poor perfusion can follow loss of volume, impaired cardiac function, loss of vascular tone, or a mechanical obstruction to flow. Compare the history and exam with a trend in mentation, pulses, and other relevant vital signs. A patient after major blood loss and a patient with signs of pulmonary edema may both be poorly perfused. The cases create different questions about intervention and response.'],
-      ['Make the access decision before selecting equipment', 'Name what access would support under local protocol. Consider whether to attempt it before movement, during transport when safe, or after another provider arrives. Most important is whether it improves the plan while preserving critical care and transport. Set a stopping point in advance if attempts are unsuccessful. Report when you deferred or discontinued an attempt and why.'],
-      ['Reassess the line and the circulation separately', 'Examine the access site for signs of a problem if the patient reports new discomfort or you see swelling. Then check the patient’s mentation, pulse quality, pressure trend, and work of breathing as applicable. Report both findings. Information about line function tells the receiving team whether it can be used. The patient response tells the team whether the clinical problem is changing.']
-    ],
-    check:['Your first IV attempt failed. Bleeding has been addressed, but the patient is less responsive and transport is ready. What question should drive the next decision?', 'Ask what a repeat attempt will accomplish now and whether it would delay care needed for worsening perfusion. Reassess and communicate the immediate threats, and use the transport and vascular access priorities in your protocol.']
-  },
   'paramedic-waveform-capnography': {
     chapters: [
       ['Inspect the baseline, rise, and plateau', 'Check whether each waveform tracks a breath and whether the capnogram has a recognizable baseline and expiratory plateau. A prolonged sloping expiratory pattern can be consistent with airflow obstruction. A baseline that fails to return toward zero may suggest rebreathing or a circuit issue. Confirm the pattern against the patient and sampling setup before you draw a conclusion.'],
