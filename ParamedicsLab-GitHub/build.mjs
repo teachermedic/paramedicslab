@@ -164,7 +164,9 @@ function guideEnrichment(details, prose){
 }
 await page(paths.posts,'EMS Teaching Posts','Classroom drills and practical study ideas for EMS learners and instructors.',
   '<div class="wrap inner">'+breadcrumb('Posts')+heading('Posts','Classroom drills and practical study ideas for EMS learners and instructors.')+'<div class="resource-grid">'+posts.map(postCard).join('')+'</div></div>');
+const renderStudyAnswer = (prompt,answer,prose)=>'<details class="guide-reveal"><summary>'+escape(prompt)+'</summary><p>'+prose(answer)+'</p></details>';
 const renderPostBlock = {
+  reveal:(block,prose)=>renderStudyAnswer(block.prompt,block.answer,prose),
   paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
   heading:block=>'<h2>'+escape(block.text)+'</h2>',
   subheading:block=>'<h3>'+escape(block.text)+'</h3>',
@@ -204,7 +206,7 @@ const renderGuideBlock = {
     const url = '/assets/'+encodeURIComponent(file);
     return '<figure class="guide-figure"><img src="'+url+'" width="'+width+'" height="'+height+'" loading="lazy" alt="'+escape(alt)+'"><figcaption>'+escape(caption)+' <a href="'+url+'">Open full size</a></figcaption></figure>';
   },
-  reveal: ([prompt,answer],prose)=>'<details class="guide-reveal"><summary>'+escape(prompt)+'</summary><p>'+prose(answer)+'</p></details>'
+  reveal: ([prompt,answer],prose)=>renderStudyAnswer(prompt,answer,prose)
 };
 function renderGuideList(tag,items,prose){
   return '<'+tag+' class="study-list">'+items.map(([label,text])=>'<li><strong>'+prose(label)+'</strong> '+prose(text)+'</li>').join('')+'</'+tag+'>';
