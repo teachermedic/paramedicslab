@@ -8,10 +8,34 @@ export const guides = [
   {
     slug:'sample-opqrst', title:'SAMPLE and OPQRST', subtitle:'Use two history-taking frameworks to understand a complaint and the context around it.', category:'Assessment', icon:'clipboard', time:'6 min read', practice:'primary-assessment', scenario:'shortness-of-breath',
     sections:[
-      ['Keep the immediate priority in view','Use these questions once immediate life threats have been assessed or while another crew member addresses them. Start with an open invitation, such as “Tell me what happened,” and use a mnemonic to fill in the gaps.'],
-      ['SAMPLE gathers background','S is signs and symptoms. A is allergies. M is medications. P is pertinent past history. L is last oral intake. E is events leading up to the illness or injury. Ask which medication was actually taken and when if that detail matters for the call.'],
-      ['OPQRST describes a symptom','O is onset. P is provocation or palliation, what makes it better or worse. Q is quality. R is region and radiation. S is severity. T is timing and how the symptom has changed. The order can follow the conversation. Record the patient’s description and ask follow-up questions when it is unclear.'],
-      ['Keep observations and reports distinct','A patient telling you “I felt dizzy” gives a symptom. Seeing the patient sway as they stand gives an observation. In a practice handoff, state which information came from the patient, a witness, or your assessment.']
+      ['Keep the immediate priority in view', [
+        ['p', 'These time-honored acronyms are critical in establishing the patient’s acute and chronic history. They answer important questions related to the current condition as well as their established medical history while keeping the immediate priority in view.'],
+        ['p', 'Use these questions once immediate life threats have been assessed or while another crew member addresses them. Start with an open invitation, such as “Tell me what happened,” and use a mnemonic to fill in the gaps.']
+      ]],
+      ['SAMPLE gathers background', [
+        ['ul', [
+          ['S — Signs and symptoms.', 'Signs are findings you can observe or measure. Symptoms are what the patient reports experiencing.'],
+          ['A — Allergies.', 'Ask about allergies to food or drugs.'],
+          ['M — Medications.', 'Ask what prescription medications, over-the-counter medications, supplements, or illicit drugs the patient regularly takes.'],
+          ['P — Past pertinent medical history.', ''],
+          ['L — Last oral intake.', ''],
+          ['E — Events leading up to the illness or injury.', '']
+        ]]
+      ]],
+      ['OPQRST describes a symptom', [
+        ['ul', [
+          ['O — Onset.', 'What was happening when the pain or discomfort began?'],
+          ['P — Provocation.', 'What makes the pain or discomfort better or worse?'],
+          ['Q — Quality.', 'Have the patient describe what the pain or discomfort feels like.'],
+          ['R — Region and radiation.', 'Where is the pain or discomfort? Does it spread anywhere or stay in one place?'],
+          ['S — Severity.', 'On a scale of 0 to 10, how would the patient rate the pain?'],
+          ['T — Time.', 'What time did the symptoms begin?']
+        ]]
+      ]],
+      ['Keep observations and reports distinct','A patient telling you “I felt dizzy” gives a symptom. Seeing the patient sway as they stand gives an observation. In a practice handoff, state which information came from the patient, a witness, or your assessment.'],
+      ['Turn the history into a timeline','Place the last known baseline, first symptom, changes in severity, and any interventions in order. “Found at 9:20” records a discovery time. Ask separately when the patient was last known to be normal and who observed that. A clear timeline is especially useful when a symptom came and went before arrival, or when the patient cannot answer for themselves.'],
+      ['Use the answer to choose the next question','If the patient describes chest discomfort with walking, ask when it stops, whether it recurs at rest, and what they were doing on each occasion. Follow a vague description like “dizzy” with a request to explain what that meant to them. Did they feel as though they might faint, sense that the room was moving, or lose balance? Keep the exact wording if the distinction remains uncertain.'],
+      ['Document uncertain or conflicting information','Ask the patient, a witness, and any available caregiver what each person actually observed. If one says there was a trip and another reports lightheadedness first, keep both accounts attributed. Avoid assuming that a medication on a list was taken that day. Record a pertinent negative only when you obtained it. This makes your handoff useful even when a definite explanation is unavailable.']
     ]
   },
   {
