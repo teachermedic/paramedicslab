@@ -188,3 +188,23 @@
   border-radius: 8px;
   font-weight: 700;
 }
+
+.ecg-lab { max-width: 64rem; }
+.ecg-jumps, .ecg-actions, .ecg-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.ecg-jumps a { padding: .4rem .65rem; font-weight: 700; text-underline-offset: .2em; }
+.ecg-panel { margin-top: 1rem; padding: clamp(.8rem, 3vw, 1.75rem); background: #fff; border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 1rem; }
+.ecg-panel > p, .ecg-guide-link { margin-top: .6rem; }
+.ecg-toolbar { justify-content: space-between; margin: 1rem 0 .6rem; }
+.ecg-figure { margin: 0; }
+.ecg-figure figcaption { margin: .4rem 0 .8rem; color: var(--muted); font-size: .9rem; }
+.ecg-strip-scroll { overflow: auto; border: 1px solid #dba3ae; border-radius: 6px; }
+.ecg-strip-scroll canvas { display: block; width: 100%; height: auto; }
+.ecg-strip-scroll.is-zoomed canvas { width: max(100%, 1350px); max-width: none; }
+.ecg-step { margin: .75rem 0; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 8px; }
+.ecg-step summary { cursor: pointer; font-weight: 700; }
+.ecg-step p { margin: .5rem 0; }
+.ecg-panel label { display: block; margin: .55rem 0 .25rem; font-weight: 600; }
+.ecg-panel input, .ecg-panel select { min-width: 0; max-width: 100%; font: inherit; padding: .53rem; border: 1px solid #8da99e; border-radius: 6px; color: var(--ink); background: white; }
+.ecg-panel input { width: 100%; }
+.ecg-feedback { margin-top: .8rem; padding: .8rem; background: var(--paper, #eff6f3); border: 1px solid var(--line); border-radius: 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.ecg-actions[hidden], .ecg-feedback[hidden] { display: none; }

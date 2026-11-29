@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {studyLevels, scopeModel} from './level-content.mjs';
+import {ecgLabURL, ecgLabTitle, ecgLabDescription} from './ecg-lab-content.mjs';
 import {banksURL} from './practice-banks.mjs';
 
 const readData = async name => JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'));
@@ -37,6 +38,7 @@ const relatedTrails = {
 export const trailsForGuide = slug => (relatedTrails[slug] ?? []).map(id => trails.find(trail => trail.slug === id));
 
 const tools = [
+  record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'),
   record(trailHub, 'Connection Trails', 'Connect physiology to a chief complaint through original lessons at all three EMS levels.', 'Study guide collection', 'physiology pathophysiology'),
   record(findingHub, 'Change One Finding', 'Compare two versions of the same call and decide whether the new finding changes care.', 'Case collection'),
   record(orderHub, 'What Comes First?', 'Arrange clinical priorities and identify actions your crew can perform in parallel.', 'Case collection'),
