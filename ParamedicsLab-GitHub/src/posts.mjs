@@ -1,6 +1,8 @@
 import {anaphylaxisPost} from './anaphylaxis-post.mjs';
+import {acuteAbdomenPost} from './acute-abdomen-post.mjs';
 
 export const posts = [
+  acuteAbdomenPost,
   anaphylaxisPost,
   {
     slug:'10-things-to-know-about-emt-school',
