@@ -167,6 +167,7 @@ await page(paths.posts,'EMS Teaching Posts','Classroom drills and practical stud
 const renderPostBlock = {
   paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
   heading:block=>'<h2>'+escape(block.text)+'</h2>',
+  link:block=>'<p><a class="inline-link" href="'+escape(block.href)+'">'+escape(block.label)+'</a></p>',
   image:(block,prose)=>'<figure><img src="/assets/'+encodeURIComponent(block.file)+'" alt="'+escape(block.alt)+'"'+(block.width&&block.height?' width="'+block.width+'" height="'+block.height+'"':'')+' loading="lazy">'+(block.caption?'<figcaption>'+prose(block.caption)+'</figcaption>':'')+'</figure>',
   audio:block=>'<figure class="post-audio"><audio controls preload="metadata" aria-label="'+escape(block.label)+'" src="/assets/'+encodeURIComponent(block.file)+'"></audio><figcaption><a href="/assets/'+encodeURIComponent(block.file)+'" download>Download the lecture audio (MP3)</a></figcaption></figure>',
   download:block=>'<p><a class="inline-link" href="/assets/'+encodeURIComponent(block.file)+'" download>'+escape(block.label)+'</a></p>',
