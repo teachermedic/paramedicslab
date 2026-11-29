@@ -54,7 +54,7 @@ export const guides = [
     sections:[
       ['Start with a baseline','Use the initial assessment as a baseline. Recheck the patient’s current condition, revisit concerns you identified earlier, and assess the response to anything the crew has done. The pattern over time can help another clinician understand why your priorities changed.'],
       ['Revisit the primary assessment when the patient changes','New confusion, less effective breathing, or other concerning changes call for a fresh look at immediate threats. Communicate the change to your partner using specific findings and a time when available.'],
-      ['Report what changed and when','An example from a simulated call: “Initially answered in full sentences. Five minutes later, needed questions repeated and gave one-word answers.” The listener can understand the direction of change and decide what they need to confirm.'],
+      ['Report what changed and when','An example from a simulated call: “Initially answered in full sentences. Five minutes later, needed questions repeated and gave one-word answers.” The listener can understand the direction of change and decide what they need to confirm. If the complaint changes, use SAMPLE and OPQRST to update the history and put the new findings on the same timeline.'],
       ['Practice from both perspectives','Have one partner describe an initial finding. The other provides a new finding. Each explains what changed, what to check next, and how to communicate it without guessing the cause.']
     ]
   }
