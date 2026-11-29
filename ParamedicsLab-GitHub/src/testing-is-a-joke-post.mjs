@@ -1,5 +1,6 @@
 export const testingIsAJokePost = {
   slug:'testing-is-a-joke-until-it-isnt',
+  categories:['study-skills'],
   title:"Testing is a Joke Until it Isn't",
   summary:'What an easy EMS class can hide, what to change after a failed Registry attempt, and why the work matters on the ambulance.',
   blocks:[

@@ -109,7 +109,10 @@
 .search-dialog-heading h2 { font-size: clamp(1.15rem, 4vw, 1.5rem); }
 .search-dialog .search-box { width: 100%; }
 
-@media (max-width: 1180px) {
+@media (min-width: 1281px) {
+  .main-nav { gap: 1.2rem; }
+}
+@media (max-width: 1280px) {
   .nav-row { flex-wrap: wrap; column-gap: .8rem; row-gap: .25rem; padding: .6rem 0; }
   .main-nav { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 0 .9rem; }
 }

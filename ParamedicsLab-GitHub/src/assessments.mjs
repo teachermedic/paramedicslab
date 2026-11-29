@@ -59,7 +59,7 @@ export const assessments = [
     timedMinutes:45,
     intro:'Make 30 Advanced EMT decisions about assisted ventilation, airway escalation, circulation, vascular access, and the response to treatment.',
     refs:refsFor(advancedEmt),
-    questions:[...questionsFor(advancedEmt),...advancedEmtDecisions.map((question,index)=>({...question,guide:index<8?'aemt-airway-and-ventilation':'aemt-perfusion-and-vascular-access'}))]
+    questions:[...questionsFor(advancedEmt),...advancedEmtDecisions.map((question,index)=>({...question,guide:index<8?'aemt-airway-and-ventilation':'bleeding-and-shock'}))]
   },
   {
     slug:'paramedic-practice-test',

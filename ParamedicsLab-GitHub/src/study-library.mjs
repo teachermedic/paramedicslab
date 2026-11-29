@@ -31,7 +31,6 @@ const relatedTrails = {
   'bleeding-and-shock':['cytoplasm-sepsis','cell-membrane-rhabdomyolysis'],
   'pediatric-respiratory-and-shock':['airway-resistance-asthma','golgi-cystic-fibrosis'],
   'aemt-airway-and-ventilation':['opioid-receptors-respiratory-depression','airway-resistance-asthma'],
-  'aemt-perfusion-and-vascular-access':['cytoplasm-sepsis','insulin-ketoacidosis'],
   'paramedic-waveform-capnography':['pulmonary-circulation-embolism','alveolar-cells-surfactant-ards'],
   'paramedic-serial-12-lead-ecg':['endoplasmic-reticulum-heart-injury','mitochondria-heart-failure']
 };

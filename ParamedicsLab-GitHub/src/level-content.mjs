@@ -23,15 +23,6 @@ export const levelGuides = [
   guide('aemt','aemt-airway-and-ventilation','Advanced EMT Airway and Ventilation',
     'Troubleshoot BVM ventilation, use a supraglottic airway, and interpret waveform ETCO₂ through an unfolding field case.',
     'Airway & Breathing','lungs','13 min read','aemt-airway-review','aemt-breathing-support',aemtAirwayReferences,aemtAirwaySections),
-  guide('aemt','aemt-perfusion-and-vascular-access','Advanced EMT Perfusion and Vascular Access',
-    'Recognize a deteriorating circulation and explain when IV access serves the treatment plan.',
-    'Circulation','pulse','7 min read','aemt-perfusion-review','aemt-worsening-perfusion',[fieldGuidelines],[
-      ['Recognize a trend before naming a cause','Assess mentation, skin findings, pulse quality, and vital signs together. A patient with early shock may have a preserved blood pressure. Compare values and observations with the prior assessment, and consider whether bleeding, fluid loss, abnormal pump function, or another process could explain the trend.'],
-      ['Give access a purpose','Under the national model, AEMTs can initiate peripheral IV access. Authorization and specific patient care vary by system. Before starting, say what you expect access to accomplish under your protocol and how you will reassess. Prioritize immediate threats, including external hemorrhage, and avoid delaying time-sensitive transport for repeated attempts.'],
-      ['Treatment depends on the patient and protocol','Recognition of poor perfusion does not establish a single fluid strategy. Signs of bleeding, signs of congestion, the mechanism, and the response to care affect the plan. Use the applicable protocol for whether fluid is indicated, the type and amount, and when to stop or escalate.'],
-      ['Assess access and assess the patient separately','Swelling, pain, or leakage at the IV site calls for examination for infiltration or another complication before continued use. Even a patent IV does not show that perfusion has improved. Reassess pulse, mentation, and other relevant findings, and communicate trends and any changes in treatment.'],
-      ['Practice your handoff','Include the most concerning trend, suspected contributors, what immediate care was done, whether vascular access was obtained, and the patient’s response. If access was deferred or unsuccessful, explain what priority took precedence.']
-    ]),
   guide('paramedic','paramedic-waveform-capnography','Paramedic Waveform Capnography',
     'Interpret an unexpected ETCO₂ change using ventilation, perfusion, and airway findings.',
     'Airway & Breathing','lungs','8 min read','paramedic-capnography-review','paramedic-changing-capnography',[manualVentilation,adultALS],[
@@ -46,9 +37,11 @@ export const levelGuides = [
     'Cardiology','pulse','14 min read','paramedic-ecg-review','paramedic-evolving-chest-discomfort',serialECGReferences,serialECGSections)
 ];
 
+const aemtPerfusionMetadata = {
+  levelIds:['aemt'], category:'Circulation', icon:'pulse', refs:[scopeModel,fieldGuidelines]
+};
 const question = (prompt,choices,correct,rationale) => ({prompt,choices,correct,rationale});
-function quiz(slug,title,guideSlug,questions){
-  const item=levelGuides.find(guide=>guide.slug===guideSlug);
+function quiz(slug,title,guideSlug,questions,item=levelGuides.find(guide=>guide.slug===guideSlug)){
   return {slug,title,questions,guide:guideSlug,levelIds:item.levelIds,category:item.category,icon:item.icon,refs:item.refs};
 }
 export const levelTests = [
@@ -59,13 +52,13 @@ export const levelTests = [
     question('With two people available for bag-mask ventilation, how can you improve the seal?', ['One clinician maintains airway position and a two-handed seal while the other delivers breaths.', 'Both clinicians squeeze the bag at the same time.', 'One clinician holds the mask off the face while the other delivers breaths.'],0,'A two-person technique can help one clinician maintain the seal while the other controls breath delivery.'),
     question('After moving a patient, chest rise and the capnography waveform decrease. What is the priority?', ['Document the earlier waveform and wait.', 'Reassess the patient, device, and equipment, and restore effective ventilation as needed.', 'Assume the change is due to the pulse oximeter sensor.'],1,'Movement can affect an airway device or circuit. Check actual ventilation and the patient alongside the monitor.')
   ]),
-  quiz('aemt-perfusion-review','Advanced EMT Perfusion Practice','aemt-perfusion-and-vascular-access',[
+  quiz('aemt-perfusion-review','Advanced EMT Perfusion Practice','bleeding-and-shock',[
     question('A patient grows pale and less responsive. The first blood pressure was normal. How should you interpret this?', ['The first pressure excludes shock.', 'Pallor alone identifies the cause.', 'The trend can indicate worsening perfusion and warrants reassessment.'],2,'Use serial findings and the whole patient rather than an isolated reassuring value.'),
     question('What should you decide before attempting peripheral IV access?', ['What treatment it will support and whether the attempt will delay a higher priority.', 'Whether placing an IV will confirm the cause of shock.', 'Whether access alone is enough to establish the patient is stable.'],0,'Vascular access supports a treatment plan. It is not a measure of perfusion or a substitute for immediate care.'),
     question('A patient’s IV site becomes swollen and painful during an infusion. What should you consider?', ['The swelling confirms good IV flow.', 'A possible access complication such as infiltration.', 'The site change proves the patient is in cardiogenic shock.'],1,'Evaluate the site and patency under your protocol before continued use.'),
     question('Which information helps guide a fluid decision in a patient with poor perfusion?', ['The speed with which an IV was placed.', 'The extent of history obtained before arrival.', 'Likely cause, signs of congestion or bleeding, protocol, and response.'],2,'Poor perfusion can reflect different mechanisms. Reassess and use the relevant protocol rather than treating all shock the same way.'),
     question('A trauma patient has obvious major external bleeding and rapidly worsening perfusion. What should remain the first priority?', ['Control the bleeding and address other immediate threats.', 'Complete multiple IV attempts before controlling bleeding.', 'Wait for a final diagnosis before intervening.'],0,'Treat immediately reversible threats as you identify them. Access can follow or occur in parallel when it does not delay more urgent care.')
-  ]),
+  ],aemtPerfusionMetadata),
   quiz('paramedic-capnography-review','Paramedic Capnography Practice','paramedic-waveform-capnography',[
     question('What can contribute to an ETCO₂ decrease when delivered ventilation appears unchanged?', ['A drop in pulmonary blood flow.', 'An automatic improvement in oxygenation.', 'An increase in blood pressure by definition.'],0,'A decrease in pulmonary perfusion can reduce CO₂ delivery to the lungs. Confirm what is happening with the patient and equipment.'),
     question('The waveform disappears while an intubated patient is moved. What comes next?', ['Wait for a repeat blood pressure before looking at the airway.', 'Reassess the patient, airway and circuit, and verify effective ventilation.', 'Treat the previous waveform as proof the tube is still functioning.'],1,'An abrupt signal loss can reflect airway, equipment, or physiologic changes. Reassess and correct immediately.'),
@@ -82,8 +75,7 @@ export const levelTests = [
   ])
 ];
 
-function levelCase(slug,title,summary,guideSlug,stages){
-  const item=levelGuides.find(guide=>guide.slug===guideSlug);
+function levelCase(slug,title,summary,guideSlug,stages,item=levelGuides.find(guide=>guide.slug===guideSlug)){
   return {slug,title,summary,stages,guide:guideSlug,levelIds:item.levelIds,category:item.category,icon:item.icon,refs:item.refs};
 }
 export const levelCases = [
@@ -96,11 +88,11 @@ export const levelCases = [
     ]),
   levelCase('aemt-worsening-perfusion','Advanced EMT: Worsening Perfusion',
     'Balance immediate care, a time-sensitive transport decision, and the role of IV access.',
-    'aemt-perfusion-and-vascular-access',[
+    'bleeding-and-shock',[
       ['Initial findings','An adult has visible bleeding after a fall. Your partner starts bleeding control. The patient is pale and slower to respond than on your initial assessment.','What is the most useful immediate reassessment?',['Ask the patient for a full medication history first.','Reassess immediate threats, confirm bleeding control, and compare current perfusion against baseline.','Use the first blood-pressure reading as the current assessment.'],1,'Reassess current findings and check the effect of interventions. Look beyond the visible wound if poor perfusion persists.'],
       ['Transport decision','Bleeding is controlled and you are preparing to move. IV access could support care under your protocol. A first attempt fails.','What should guide additional attempts?',['Purpose of access, current threats, and whether further attempts would delay time-sensitive transport.','A rule that all attempts must occur before the vehicle moves.','A rule that successful access proves perfusion has improved.'],0,'Pursue access when it serves the plan and can be done without jeopardizing immediate care or transport.'],
       ['Handoff','During transport your patient remains pale. Your partner asks what you will tell the destination.','Which report supports continuity?',['Only that access was unsuccessful.','The first blood pressure with no later comparison.','The trend in responsiveness and perfusion, bleeding control and response, and the access attempt.'],2,'Both the clinical course and the reason for each intervention help the receiving team understand what changed.']
-    ]),
+    ],aemtPerfusionMetadata),
   levelCase('paramedic-changing-capnography','Paramedic: A Changing Capnography Waveform',
     'Use the same breathing complaint to work through a waveform change and evolving perfusion.',
     'paramedic-waveform-capnography',[
