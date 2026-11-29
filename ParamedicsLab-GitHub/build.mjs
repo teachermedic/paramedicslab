@@ -195,7 +195,13 @@ await page(paths.posts,'EMS Teaching Posts','Classroom drills and practical stud
 const renderPostBlock = {
   paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
   heading:block=>'<h2>'+escape(block.text)+'</h2>',
-  image:(block,prose)=>'<figure><img src="/assets/'+encodeURIComponent(block.file)+'" alt="'+escape(block.alt)+'" loading="lazy">'+(block.caption?'<figcaption>'+prose(block.caption)+'</figcaption>':'')+'</figure>'
+  image:(block,prose)=>'<figure><img src="/assets/'+encodeURIComponent(block.file)+'" alt="'+escape(block.alt)+'"'+(block.width&&block.height?' width="'+block.width+'" height="'+block.height+'"':'')+' loading="lazy">'+(block.caption?'<figcaption>'+prose(block.caption)+'</figcaption>':'')+'</figure>',
+  audio:block=>'<figure class="post-audio"><audio controls preload="metadata" aria-label="'+escape(block.label)+'" src="/assets/'+encodeURIComponent(block.file)+'"></audio><figcaption><a href="/assets/'+encodeURIComponent(block.file)+'" download>Download the lecture audio (MP3)</a></figcaption></figure>',
+  download:block=>'<p><a class="inline-link" href="/assets/'+encodeURIComponent(block.file)+'" download>'+escape(block.label)+'</a></p>',
+  list:(block,prose)=>{
+    const tag = block.ordered ? 'ol' : 'ul';
+    return '<'+tag+' class="study-list">'+block.items.map(item=>'<li>'+prose(item)+'</li>').join('')+'</'+tag+'>';
+  }
 };
 for(const post of posts){
   const url = postURL(post.slug);
@@ -297,5 +303,7 @@ if(postImages.size){
     await copyFile(join('src/post-images',file),join('dist/assets',file));
   }
 }
+const postMedia = new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='audio'||block.type==='download').map(block=>block.file)));
+for (const file of postMedia) await copyFile(join('src/post-media',file),join('dist/assets',file));
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+written.map(url=>'  <url><loc>'+escape(origin+url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');

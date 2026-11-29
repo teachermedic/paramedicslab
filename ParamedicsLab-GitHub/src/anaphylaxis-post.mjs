@@ -1,0 +1,53 @@
+export const anaphylaxisPost = {
+  slug: 'anaphylaxis-emt-mini-lecture',
+  title: 'Anaphylaxis for EMTs: Recognition, Shock, and Epinephrine',
+  summary: 'Listen to a 28-minute EMT mini-lecture and use the illustrated worksheet to connect anaphylaxis findings to your first decisions on scene.',
+  blocks: [
+    {type:'paragraph', text:'Anaphylaxis is a scary, life-threatening emergency that calls for a quick assessment and early decisions. The lecture walks through what happens to the airways and circulation, which findings to look for, and how to distinguish epinephrine dose from concentration.'},
+    {type:'heading', text:'Listen to the mini-lecture'},
+    {type:'audio', file:'anaphylaxis-emt-lecture.mp3', label:'Anaphylaxis EMT mini-lecture'},
+    {type:'heading', text:'Start with the four types of shock'},
+    {type:'list', items:[
+      'Hypovolemic shock: Circulating volume falls because of hemorrhage or nonhemorrhagic fluid loss.',
+      'Cardiogenic shock: The heart cannot pump effectively enough to maintain perfusion.',
+      'Obstructive shock: A physical obstruction limits blood flow through the circulation.',
+      'Distributive shock: Blood vessels dilate and blood flow is poorly distributed. In anaphylaxis, fluid can also leak out of the bloodstream.'
+    ]},
+    {type:'paragraph', text:'In compensated shock, the body can temporarily preserve blood pressure even as perfusion worsens. In decompensated shock, those responses can no longer sustain adequate perfusion and blood pressure may fall. Follow changes in mental status, pulse, and respiratory effort alongside blood pressure.'},
+    {type:'heading', text:'Follow the allergic response'},
+    {type:'paragraph', text:'Mast cells and basophils can release mediators such as histamine and leukotrienes during an allergic response. Those mediators help explain several findings at once. Leaky capillaries contribute to swelling and loss of circulating volume. Vasodilation can lower blood pressure. Bronchoconstriction can produce wheezing, while swelling higher in the airway can change the voice or cause stridor.'},
+    {type:'paragraph', text:'Ask about recent foods such as peanuts or shellfish, medications such as antibiotics or NSAIDs, insect stings, latex, and exposures such as radiographic contrast. The lecture also discusses plants and seasonal allergies in Tennessee. Focus your history on what the patient encountered and how quickly their symptoms followed.'},
+    {type:'heading', text:'Recognize anaphylaxis during the assessment'},
+    {type:'list', items:[
+      'Airway and breathing: Look for swelling of the lips or tongue, hoarseness, stridor, wheezing, tachypnea, and accessory muscle use. In a young child, head bobbing can signal increased work of breathing.',
+      'Circulation: Look for tachycardia, weak pulses, hypotension, or a change in responsiveness.',
+      'Skin: Look for flushing, rash, and raised wheals (urticaria or hives). Anaphylaxis can occur without skin findings.',
+      'GI: Ask about nausea, vomiting, abdominal cramps, or diarrhea and interpret them alongside the exposure and other findings.'
+    ]},
+    {type:'paragraph', text:'Compare two patients after a likely allergen exposure. One has localized itching and is speaking comfortably. The other develops a hoarse voice, labored breathing, and lightheadedness. The second patient’s airway and circulation findings make this time-critical even if the skin looks normal. Use your primary assessment to recognize the threat and reassess as you provide care.'},
+    {type:'heading', text:'Epinephrine: separate the dose from the concentration'},
+    {type:'paragraph', text:'Intramuscular epinephrine is the first-line treatment for anaphylaxis. In EMS, check the indication, device or concentration, dose, and route against your local protocol and scope of practice.'},
+    {type:'list', items:[
+      'EpiPen delivers 0.3 mg and is labeled for patients weighing 30 kg or more.',
+      'EpiPen Jr delivers 0.15 mg and is labeled for patients weighing 15 kg to less than 30 kg. For patients below 15 kg, follow your protocol and the labeling of the device available to you.',
+      'The older labels 1:1,000 and 1:10,000 mean 1 mg/mL and 0.1 mg/mL, respectively. The first is ten times as concentrated. Read the concentration in mg/mL and confirm the intended route before preparing or administering a dose.'
+    ]},
+    {type:'heading', text:'Review the graphic and test your reasoning'},
+    {type:'paragraph', text:'When reading the graphic, treat the handwritten 0.3 mg and 0.15 mg amounts as examples of fixed auto-injector doses. Use the weight ranges and protocol notes above to interpret them.'},
+    {type:'image', file:'anaphylaxis-study-graphic.webp', alt:'Hand-drawn anaphylaxis study graphic showing capillary leak and falling blood pressure, upper-airway swelling and stridor, lower-airway wheezing, and hives. Epinephrine labels are explained in the text above.', width:889, height:1150},
+    {type:'download', file:'anaphylaxis-emt-handout.pdf', label:'Download the illustrated handout and worksheet (PDF)'},
+    {type:'list', ordered:true, items:[
+      'How can you distinguish a mild allergic reaction from anaphylaxis during your initial assessment?',
+      'Why is epinephrine the first-line treatment for anaphylaxis?',
+      'What changes in airway, breathing, or circulation would make you most concerned?',
+      'How would you explain to the patient or family why transport matters even after symptoms improve?',
+      'What would you reassess if symptoms return after the first auto-injector dose, and what does your local protocol say to do next?'
+    ]}
+  ],
+  related: ['primary-assessment','oxygenation-vs-ventilation','emt-patient-reassessment'],
+  refs: [
+    ['https://nasemso.org/wp-content/uploads/National-Model-EMS-Clinical-Guidelines_2022.pdf','NASEMSO National Model EMS Clinical Guidelines'],
+    ['https://www.worldallergyorganizationjournal.org/article/S1939-4551%2820%2930375-6/fulltext','World Allergy Organization Anaphylaxis Guidance'],
+    ['https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019430s120lbl.pdf','FDA prescribing information for EpiPen and EpiPen Jr']
+  ]
+};
