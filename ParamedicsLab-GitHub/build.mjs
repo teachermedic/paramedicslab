@@ -8,6 +8,7 @@ import {guideDepth} from './src/guide-depth.mjs';
 import {banksURL,bankSearch,buildPracticeBanks} from './src/practice-banks.mjs';
 import {buildStudyLibrary, studyLibrarySearch, studyTools, trailHub, trailURL, trailsForGuide, findingHub, orderHub} from './src/study-library.mjs';
 import {posts} from './src/posts.mjs';
+import {buildECGLab, ecgLabURL} from './src/ecg-lab-content.mjs';
 import {createKeywordLinker} from './src/keyword-links.mjs';
 import {studyLevels,levelsFor,levelGuides,levelCases} from './src/level-content.mjs';
 
@@ -219,6 +220,7 @@ for(const guide of guides){
   const url = guideURL(guide.slug);
   const prose = keywordLinker(url);
   const related = relatedTracks[guide.slug];
+  const labLink = guide.slug==='paramedic-serial-12-lead-ecg' ? '<a class="inline-link" href="'+ecgLabURL+'">Practice in the ECG Lab</a>' : '';
   const nextGuide = guide.nextGuide && guidesBySlug.get(guide.nextGuide);
   if (guide.nextGuide && !nextGuide) throw new Error('Unknown next guide: '+guide.nextGuide);
   const continueReading = nextGuide
@@ -234,7 +236,7 @@ for(const guide of guides){
   const lessons = chapters.map((chapter,index)=>guideLesson(chapter,index,prose)).join('');
   const [prompt,answer] = depth?.check ?? [];
   const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+prose(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+prose(answer)+'</p></details></section>' : '';
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+'<p>'+escape(guide.subtitle)+'</p></div>'+takeaways+contents+lessons+recall+guideEnrichment(details,prose)+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+'<p>'+escape(guide.subtitle)+'</p></div>'+takeaways+contents+lessons+recall+guideEnrichment(details,prose)+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+testURL(guide.practice)+'">Take a practice test</a><a class="inline-link" href="'+caseURL(guide.scenario)+'">Work a related case</a>'+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
   await page(url,guide.searchTitle??guide.title,guide.subtitle,body);
 }
 for(const test of tests){
@@ -261,6 +263,7 @@ for(const item of scenarios){
   await page(caseURL(item.slug),item.title,item.summary,main,{script:'player.js',data:{kind:'case',questions,debrief:item.debrief}});
 }
 await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
+await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
 const catalog=[
   ...studyLibrarySearch,
@@ -275,7 +278,7 @@ const catalog=[
 await page('/search/','Search','Search ParamedicsLab’s EMT study guides, practice tests, and cases.','<div class="wrap inner"><div class="page-heading"><h1>Search ParamedicsLab</h1><p>Find a guide, quiz, case, or post by topic.</p></div><div class="search-page">'+search()+'<p id="search-status" aria-live="polite"></p><div id="search-results" class="search-results"></div><noscript><p>Browse <a href="/study-guides/">study guides</a>, <a href="/practice-tests/">practice tests</a>, or <a href="/case-lab/">cases</a>.</p></noscript></div></div>',{index:false,data:catalog,script:'search.js'});
 await page('/about/','About ParamedicsLab and Eric McCullough','Meet Eric McCullough, Paramedic, M.Ed., and learn about the EMS education resources on ParamedicsLab.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section" id="eric-mccullough"><h2>'+escape(authorName)+'</h2><p>I’ve spent 23 years in EMS and have taught at all levels for 15 years. I currently work as an EMS instructor, preceptor, and field paramedic.</p></section><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
 await mkdir('dist/assets',{recursive:true});
-for(const file of ['site.css','player.js','order-practice.js','bank-player.js','search.js','header-search.js','mark.svg','ambulance-training.webp']) await copyFile('src/'+file,'dist/assets/'+file);
+for(const file of ['site.css','player.js','order-practice.js','bank-player.js','ecg-lab.js','search.js','header-search.js','mark.svg','ambulance-training.webp']) await copyFile('src/'+file,'dist/assets/'+file);
 const postImages=new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='image').map(block=>block.file)));
 postImages.delete('ambulance-training.webp');
 if(postImages.size){
