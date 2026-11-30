@@ -16,7 +16,7 @@ export const cardiovascularEmergenciesGuide = {
     ['https://www.ahajournals.org/doi/10.1161/CIR.0000000000001106', '2022 ACC/AHA Aortic Disease Guideline'],
     ['https://www.jacc.org/doi/10.1016/j.jacc.2025.05.007', '2025 AHA/ACC High Blood Pressure Guideline'],
     ['https://www.merckmanuals.com/professional/cardiovascular-disorders/heart-failure/pulmonary-edema', 'Merck Manual Professional: Pulmonary Edema'],
-    ['https://www.cdc.gov/blood-clots/signs-symptoms/index.html', 'CDC: Signs and Symptoms of Blood Clots']
+    ['https://www.cdc.gov/blood-clots/about/', 'CDC: About Venous Thromboembolism']
   ],
   sections: [
     ['Start with breathing and perfusion', [
