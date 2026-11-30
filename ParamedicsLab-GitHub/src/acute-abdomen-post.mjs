@@ -1,5 +1,6 @@
 export const acuteAbdomenPost = {
   slug:'the-acute-abdomen',
+  categories: ['medical-emergencies'],
   title:'The Acute Abdomen',
   summary:'From the kidney stone dance to gallbladder pain felt in the shoulder blade, learn which clues matter when EMS responds to acute abdominal pain.',
   blocks:[
