@@ -1,5 +1,6 @@
 export const anaphylaxisPost = {
   slug: 'anaphylaxis-emt-mini-lecture',
+  categories: ['medical-emergencies'],
   title: 'Anaphylaxis for EMTs: Recognition, Shock, and Epinephrine',
   summary: 'Listen to a 28-minute EMT mini-lecture and use the illustrated worksheet to connect anaphylaxis findings to your first decisions on scene.',
   blocks: [

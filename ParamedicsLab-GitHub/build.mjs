@@ -52,6 +52,8 @@ const learnerLabel = (item,type) => {
 };
 const learnerKeywords = (item,type) => levelsFor(item,type).map(id=>id+' '+levelLabel(id)).join(' ');
 const groupURL = group => (topics.some(topic=>topic.slug===group) ? paths.topics : paths.resuscitation) + group + '/';
+const postCategories = [studySkills,...topics.map(topic=>({...topic,url:groupURL(topic.slug)}))];
+const categoriesForPost = post => postCategories.filter(category=>post.categories?.includes(category.slug));
 const groupName = group => [...topics,...tracks].find(item=>item.slug===group).title;
 const resourceBreadcrumb = (item, fallback, href) => item.group
   ? breadcrumb(groupName(item.group),groupURL(item.group))
@@ -173,6 +175,7 @@ function cards(list,type){
   return '<div class="resource-grid">'+list.map(item=>card(item,type)).join('')+'</div>';
 }
 function resourceSection(title,list,type){
+  if(!list.length) return '';
   return '<section class="home-resources"><div class="section-bar"><h2>'+escape(title)+'</h2></div>'+cards(list,type)+'</section>';
 }
 function hub(title,description,list,type){
@@ -197,8 +200,11 @@ await page(paths.resuscitation,'AHA Guideline Review for EMS',guidelinesNote,
   '<div class="wrap inner">'+breadcrumb('Resuscitation')+heading('Resuscitation Review',guidelinesNote)+groupCards(tracks)+comparison+'<p class="fine-print">'+educationNote+'</p></div>');
 for(const group of [...topics,...tracks]){
   const isTrack=tracks.includes(group);
+  const topicPosts=posts.filter(post=>post.categories?.includes(group.slug));
   const body='<div class="wrap inner">'+breadcrumb(isTrack?'Resuscitation':'Study Guides',isTrack?paths.resuscitation:paths.guides)+heading(isTrack?group.title+' Review':group.title,group.description)
     +resourceSection('Study guides',guides.filter(item=>item.group===group.slug),'guide')
+    +(topicPosts.length?'<section class="home-resources"><div class="section-bar"><h2>Articles</h2></div><div class="resource-grid">'+topicPosts.map(postCard).join('')+'</div></section>':'')
+    +(group.practiceBank?'<p><a class="button secondary" href="'+banksURL+group.practiceBank+'/">Practice '+escape(group.title)+' questions</a></p>':'')
     +resourceSection('Practice tests',tests.filter(item=>item.group===group.slug || item.coverage?.includes(group.slug)),'test')
     +resourceSection('Focused case drills',scenarios.filter(item=>item.group===group.slug),'case')
     +(isTrack?'<p class="fine-print group-note">'+educationNote+'</p>':'')+'</div>';
@@ -224,7 +230,7 @@ function guideEnrichment(details, prose){
 }
 await page(paths.posts,'EMS Teaching Posts','Classroom drills and practical study ideas for EMS learners and instructors.',
   '<div class="wrap inner">'+breadcrumb('Posts')+heading('Posts','Classroom drills and practical study ideas for EMS learners and instructors.')
-  +'<nav class="activity-links" aria-label="Post categories"><a class="button secondary" href="'+studySkills.url+'">Browse Study Skills</a></nav>'
+  +'<nav class="activity-links" aria-label="Post categories">'+postCategories.filter(category=>posts.some(post=>post.categories?.includes(category.slug))).map(category=>'<a class="button secondary" href="'+category.url+'">Browse '+escape(category.title)+'</a>').join('')+'</nav>'
   +'<div class="resource-grid">'+posts.map(postCard).join('')+'</div></div>');
 await page(studySkills.url,'EMS Study Skills and Exam Prep Strategies',studySkills.description,
   '<div class="wrap inner">'+breadcrumb(studySkills.title)+heading(studySkills.title,studySkills.description)
@@ -248,11 +254,11 @@ const renderPostBlock = {
 for(const post of posts){
   const url = postURL(post.slug);
   const prose = keywordLinker(url);
-  const category = studySkillsPosts.includes(post)
-    ? '<p class="article-byline"><a href="'+studySkills.url+'">More Study Skills articles</a></p>' : '';
+  const categories = categoriesForPost(post).map(category=>'<a href="'+category.url+'">'+escape(category.title)+'</a>');
+  const categoryLinks = categories.length?'<p class="article-byline">Browse '+categories.join(' · ')+'</p>':'';
   const related=(post.related??[]).map(slug=>guidesBySlug.get(slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true})+category+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true})+categoryLinks+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   await page(url,post.title,post.summary,body);
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
@@ -345,7 +351,7 @@ const catalog=[
   ...studyLibrarySearch,
   ...bankSearch,
   {url:studySkills.url,title:studySkills.title,category:'EMS education',description:studySkills.description,type:'Article collection',keywords:'academic skills study habits learning NREMT registry'},
-  ...posts.map(post=>({url:postURL(post.slug),title:post.title,category:studySkillsPosts.includes(post)?studySkills.title:'EMS teaching',description:post.summary,type:'Post'})),
+  ...posts.map(post=>({url:postURL(post.slug),title:post.title,category:categoriesForPost(post).map(category=>category.title).join(' · ')||'EMS teaching',description:post.summary,type:'Post'})),
   {url:paths.resuscitation,title:'Resuscitation Review',category:'AHA guideline review',description:guidelinesNote,type:'Review hub',keywords:'BLS ACLS PALS NRP neonatal'},
   ...[...topics,...tracks].map(item=>({url:groupURL(item.slug),title:item.title,category:tracks.includes(item)?'Resuscitation':'Clinical topics',description:item.description,type:'Topic',keywords:item.slug==='nrp'?'NRP newborn AHA AAP':item.slug==='ob-gyn'?'OB/GYN obstetrics postpartum':' '})),
   ...guides.map(x=>({url:guideURL(x.slug),title:x.title,category:x.category,description:x.subtitle,type:'Study guide',keywords:x.group??''})),
