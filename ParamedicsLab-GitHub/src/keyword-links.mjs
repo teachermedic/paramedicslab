@@ -15,6 +15,7 @@ export const keywordLinks = [
   ['guide', 'aha-acls-review', ['adult cardiac arrest', 'post-arrest care', 'ACLS']],
   ['guide', 'aha-pals-review', ['pediatric cardiac arrest', 'pediatric advanced life support', 'PALS']],
   ['guide', 'neonatal-resuscitation-review', ['neonatal resuscitation', 'newborn resuscitation', 'NRP']],
+  ['guide', 'emt-cardiovascular-emergencies', ['cardiovascular emergencies', 'acute coronary syndrome', 'cardiogenic shock']],
   ['guide', 'aemt-airway-and-ventilation', ['bag-valve-mask ventilation', 'bag-valve-mask', 'BVM', 'supraglottic airway', 'supraglottic airways']],
   ['guide', 'paramedic-waveform-capnography', ['waveform capnography', 'capnography', 'ETCO₂', 'ETCO2']],
   ['guide', 'paramedic-serial-12-lead-ecg', ['serial 12-lead ECGs', 'serial 12-lead ECG', '12-lead ECGs', '12-lead ECG']],

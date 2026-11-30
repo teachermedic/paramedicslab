@@ -280,13 +280,17 @@ const renderGuideBlock = {
     const url = '/assets/'+encodeURIComponent(file);
     return '<figure class="guide-figure"><img src="'+url+'" width="'+width+'" height="'+height+'" loading="lazy" alt="'+escape(alt)+'"><figcaption>'+escape(caption)+' <a href="'+url+'">Open full size</a></figcaption></figure>';
   },
-  reveal: ([prompt,answer],prose)=>renderStudyAnswer(prompt,answer,prose)
+  reveal: ([prompt,answer],prose)=>renderStudyAnswer(prompt,answer,prose),
+  unfold: ([label,blocks],prose)=>'<details class="guide-reveal"><summary>'+escape(label)+'</summary>'+renderGuideBlocks(blocks,prose)+'</details>'
 };
 function renderGuideList(tag,items,prose){
   return '<'+tag+' class="study-list">'+items.map(([label,text])=>'<li><strong>'+prose(label)+'</strong> '+prose(text)+'</li>').join('')+'</'+tag+'>';
 }
+function renderGuideBlocks(blocks,prose){
+  return blocks.map(([type,value])=>renderGuideBlock[type](value,prose)).join('');
+}
 function guideLesson([title,body],index,prose){
-  const content = Array.isArray(body) ? body.map(([type,value])=>renderGuideBlock[type](value,prose)).join('') : '<p>'+prose(body)+'</p>';
+  const content = Array.isArray(body) ? renderGuideBlocks(body,prose) : '<p>'+prose(body)+'</p>';
   return '<section class="article-section guide-lesson" id="section-'+(index+1)+'"><h2>'+escape(title)+'</h2>'+content+'</section>';
 }
 for(const guide of guides){
