@@ -1,7 +1,7 @@
 export const cardiovascularEmergenciesGuide = {
   slug: 'emt-cardiovascular-emergencies',
-  title: 'Cardiovascular Emergencies: An Interactive EMT Study Guide',
-  searchTitle: 'EMT Cardiovascular Emergencies: Chest Pain, Heart Failure & Cardiac Arrest',
+  title: 'Cardiovascular Emergencies: An Interactive Study Guide',
+  searchTitle: 'Cardiovascular Emergencies: Chest Pain, Heart Failure & Cardiac Arrest',
   subtitle: 'Work through chest discomfort, dyspnea, and sudden collapse. Practice using patient findings to decide what comes first and what to report.',
   category: 'Medical Emergencies',
   group: 'medical-emergencies',
