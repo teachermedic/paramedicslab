@@ -7,7 +7,7 @@ export const registry = 'https://www.nremt.org/Handbooks/Certification-Examinati
 export const guides = [
   emtAssessment,
   {
-    slug:'sample-opqrst', title:'SAMPLE and OPQRST: EMT History-Taking With Examples', subtitle:'Start with the patient’s story, use SAMPLE and OPQRST to fill in the gaps, and turn what you learn into a clear handoff.', category:'Assessment', icon:'clipboard', time:'6 min read', practice:'primary-assessment', scenario:'shortness-of-breath', nextGuide:'emt-patient-reassessment',
+    slug:'sample-opqrst', title:'SAMPLE and OPQRST: EMT History-Taking With Examples', subtitle:'Start with the patient’s story, use SAMPLE and OPQRST to fill in the gaps, and turn what you learn into a clear handoff.', category:'Assessment', icon:'clipboard', time:'11 min read', practice:'primary-assessment', scenario:'shortness-of-breath', nextGuide:'emt-patient-reassessment',
     sections:[
       ['Start with the patient’s story', [
         ['p', 'These time-honored acronyms are critical in establishing the patient’s acute and chronic history. They answer important questions related to the current condition as well as their established medical history while keeping the immediate priority in view.'],
@@ -18,9 +18,19 @@ export const guides = [
           ['S — Signs and symptoms.', 'Signs are findings you can observe or measure. Symptoms are what the patient reports experiencing.'],
           ['A — Allergies.', 'Ask about allergies to food or drugs.'],
           ['M — Medications.', 'Ask what prescription medications, over-the-counter medications, supplements, or illicit drugs the patient regularly takes.'],
-          ['P — Past pertinent medical history.', ''],
-          ['L — Last oral intake.', ''],
-          ['E — Events leading up to the illness or injury.', '']
+          ['P — Past pertinent medical history.', 'Ask about diagnoses, similar episodes, and hospital stays that matter to this call.'],
+          ['L — Last oral intake.', 'Ask what they last ate or drank and when.'],
+          ['E — Events leading up to the illness or injury.', 'Ask what happened before the symptoms started and what the patient tried afterward.']
+        ]],
+        ['h3', 'Worked SAMPLE example: shortness of breath at home'],
+        ['p', '“I got tight in the chest while cleaning the bathroom. My inhaler helped for a few minutes.” You hear wheezing and notice the patient pauses between phrases. Your partner is already assessing breathing while you take a focused history.'],
+        ['ul', [
+          ['S','The patient reports chest tightness and shortness of breath. You observe pauses in speech and hear wheezing.'],
+          ['A','The patient reports hives after penicillin. The reaction is worth documenting along with the drug name.'],
+          ['M','The patient uses an albuterol inhaler and reports taking two puffs about 15 minutes before arrival. Ask whether it helped and for how long.'],
+          ['P','The patient reports asthma and an emergency department visit for similar symptoms last winter. Ask how this episode compares.'],
+          ['L','The patient drank coffee about an hour ago.'],
+          ['E','Symptoms began while cleaning the bathroom and briefly improved after using the inhaler. Ask what products were used and whether anyone else was exposed.']
         ]]
       ]],
       ['OPQRST describes a symptom', [
@@ -30,13 +40,42 @@ export const guides = [
           ['Q — Quality.', 'Have the patient describe what the pain or discomfort feels like.'],
           ['R — Region and radiation.', 'Where is the pain or discomfort? Does it spread anywhere or stay in one place?'],
           ['S — Severity.', 'On a scale of 0 to 10, how would the patient rate the pain?'],
-          ['T — Time.', 'What time did the symptoms begin?']
-        ]]
+          ['T — Time.', 'When did it start? Has it been constant or intermittent? Has it changed?']
+        ]],
+        ['h3', 'Worked OPQRST example: chest pressure that comes back'],
+        ['p', 'A patient tells you, “I thought it was indigestion. It went away, but then it came back.” Give them a moment to tell the story before filling in what’s missing.'],
+        ['ul', [
+          ['O','It started while carrying groceries upstairs.'],
+          ['P','It eased with rest the first time. It returned while the patient was sitting.'],
+          ['Q','“It feels like a heavy weight on my chest.”'],
+          ['R','It began behind the sternum and spread into the left arm.'],
+          ['S','The first episode was 4/10. The patient rates the current pressure 7/10.'],
+          ['T','The first episode started at 14:10 and lasted five minutes. It returned at 14:30 and has continued since.']
+        ]],
+        ['p', 'A focused handoff could sound like this: “Substernal pressure started at 14:10 carrying groceries, resolved after five minutes of rest, then returned at 14:30 while seated. It radiates to the left arm and is now 7 out of 10.” Add your assessment findings and what changed as you reassess.']
       ]],
       ['Separate what you hear from what you observe','A patient telling you “I felt dizzy” gives a symptom. Seeing the patient sway as they stand gives an observation. In a practice handoff, state which information came from the patient, a witness, or your assessment.'],
       ['Turn the history into a timeline','Place the last known baseline, first symptom, changes in severity, and any interventions in order. “Found at 9:20” records a discovery time. Ask separately when the patient was last known to be normal and who observed that. A clear timeline is especially useful when a symptom came and went before arrival, or when the patient cannot answer for themselves.'],
       ['Use the answer to choose the next question','If the patient describes chest discomfort with walking, ask when it stops, whether it recurs at rest, and what they were doing on each occasion. Follow a vague description like “dizzy” with a request to explain what that meant to them. Did they feel as though they might faint, sense that the room was moving, or lose balance? Keep the exact wording if the distinction remains uncertain.'],
-      ['Document uncertain or conflicting information','Ask the patient, a witness, and any available caregiver what each person actually observed. If one says there was a trip and another reports lightheadedness first, keep both accounts attributed. Avoid assuming that a medication on a list was taken that day. Record a pertinent negative only when you obtained it. This makes your handoff useful even when a definite explanation is unavailable.']
+      ['Document uncertain or conflicting information','Ask the patient, a witness, and any available caregiver what each person actually observed. If one says there was a trip and another reports lightheadedness first, keep both accounts attributed. Avoid assuming that a medication on a list was taken that day. Record a pertinent negative only when you obtained it. This makes your handoff useful even when a definite explanation is unavailable.'],
+      ['Practice with four calls', [
+        ['p','Read each call and say your answer out loud before you open the dropdown. The answers give examples of what you could ask or report.'],
+        ['h3','Dizziness after a fall'],
+        ['p','A neighbor says, “She tripped on the rug.” The patient says, “I felt like I was going to pass out before I hit the floor.” You see a fresh scrape on her elbow.'],
+        ['reveal',['Show answer: what would you ask and report?','Ask the neighbor what they actually saw. Ask the patient what she felt just before she fell and whether she remembers hitting the floor. Report the accounts separately: “Neighbor reports a trip over the rug. Patient reports feeling faint before the fall. Crew observed a fresh elbow abrasion.” Record any loss of consciousness as unknown until you establish it.']],
+        ['h3','Slurred speech discovered after waking'],
+        ['p','At 07:10, a spouse notices the patient’s speech is slurred at breakfast. The spouse last heard the patient speaking normally at 22:30 the previous evening. The patient cannot tell you when the speech changed.'],
+        ['reveal',['Show answer: which times belong in the handoff?','Say, “Last known at usual baseline at 22:30 yesterday per spouse. Speech change was first noticed at 07:10 today. Exact onset is unknown.” Ask whether anyone saw or spoke with the patient between those times. Report the source of each time.']],
+        ['h3','Abdominal pain that changes location'],
+        ['p','A patient says, “I felt sick around lunchtime. It started around my belly button, but now it hurts lower down on the right.” They call it a 6 out of 10.'],
+        ['reveal',['Show answer: what would you ask next?','Clarify what came first and when: “When did you first feel nauseated, and when did the pain start?” Ask when the pain shifted, what it feels like in the patient’s own words, and what makes it worse or better. Record the location at onset and the current location separately. The 6 out of 10 describes the pain now.']],
+        ['h3','A medication list that doesn’t match today'],
+        ['p','A patient who feels shaky has insulin on their medication list. They say, “I took my usual morning medicine.” Their daughter says the patient skipped breakfast.'],
+        ['reveal',['Show answer: what is known and what still needs checking?','Ask which medicine they actually took, the dose, and the time. Ask when they last ate or drank, what their daughter saw, and whether they have checked their glucose. “Insulin is on the medication list” and “the patient took insulin this morning” are separate statements. Record the glucose as a measured finding if your crew obtains one.']]
+      ]]
+    ],
+    refs:[
+      ['https://nasemso.org/wp-content/uploads/National-Model-EMS-Clinical-Guidelines_2022.pdf','NASEMSO: National Model EMS Clinical Guidelines']
     ]
   },
   {
