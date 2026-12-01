@@ -1,3 +1,4 @@
+import {neurologicEmergenciesGuide} from './neurologic-emergencies-guide.mjs';
 import {cardiovascularEmergenciesGuide} from './cardiovascular-emergencies-guide.mjs';
 const aha = 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/';
 const reference = {
@@ -16,7 +17,7 @@ const reference = {
   hemorrhage:['https://www.who.int/publications/i/item/9789240115637/','WHO guidance on postpartum hemorrhage']
 };
 export const topics = [
-  {slug:'medical-emergencies',title:'Medical Emergencies',icon:'clipboard',description:'Study cardiovascular emergencies, acute abdominal pain, and anaphylaxis, then practice assessing medical complaints in the field.',practiceBank:'medical-emergencies'},
+  {slug:'medical-emergencies',title:'Medical Emergencies',icon:'clipboard',description:'Study cardiovascular and neurologic emergencies, acute abdominal pain, and anaphylaxis, then practice assessing medical complaints in the field.',practiceBank:'medical-emergencies'},
   {slug:'trauma',title:'Trauma',icon:'pulse',description:'Assess the injured patient, recognize serious bleeding, and make transport decisions.'},
   {slug:'ob-gyn',title:'OB/GYN',icon:'clipboard',description:'Review pregnancy and gynecologic emergencies, out-of-hospital birth, and maternal reassessment.'},
   {slug:'pediatrics',title:'Pediatrics',icon:'lungs',description:'Recognize respiratory failure, shock, and changes in the pediatric patient.'}
@@ -33,6 +34,7 @@ const unit = (group, slug, title, subtitle, level, refs, sections, scenario) => 
 };
 export const expandedGuides = [
   cardiovascularEmergenciesGuide,
+  neurologicEmergenciesGuide,
   unit('trauma','trauma-primary-survey','Trauma Primary Survey','Recognize immediate threats and explain when the crew needs to move.', 'EMT · AEMT · Paramedic',[reference.fieldTriage],[
     ['Start before patient contact','Identify scene hazards, mechanism, number of patients, and required resources. Think about access and extrication early. A long fall, vehicle ejection, or another concerning mechanism helps direct your exam and field triage. Observed injuries and physiologic findings can change that decision.'],
     ['Assess immediate threats as you find them','Look for obvious life-threatening external bleeding and have a crew member address it promptly. Assess responsiveness, airway, breathing, circulation, and neurologic status. Find what needs action now and assign tasks in parallel when the crew can do so safely.'],
