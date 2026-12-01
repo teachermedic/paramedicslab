@@ -15,6 +15,7 @@ import {studyLevels,levelsFor,levelGuides,levelCases} from './src/level-content.
 import {assessments as tests,assessmentAliases} from './src/assessments.mjs';
 import {expandFeaturedCases} from './src/featured-cases.mjs';
 import {buildSiteInformation} from './src/site-information.mjs';
+import {articleMetadata} from './src/article-metadata.mjs';
 
 const guides = [...foundations, ...expandedGuides, ...levelGuides];
 const guidesBySlug = new Map(guides.map(guide=>[guide.slug,guide]));
@@ -177,8 +178,8 @@ const home = `<section class="hero"><div class="wrap hero-grid">
   <section class="home-resources" aria-labelledby="start-title"><div class="section-bar"><h2 id="start-title">Start with the fundamentals</h2><a class="inline-link" href="/study-guides/">All study guides</a></div><div class="resource-grid">${['scene-size-up','primary-assessment','sample-opqrst'].map(slug=>card(guidesBySlug.get(slug),'guide')).join('')}</div></section>
 </div>`;
 await page('/',homeTitle,homeDescription,home);
-function heading(title,description,{byline=false}={}){
-  return '<div class="page-heading"><h1>'+escape(title)+'</h1>'+(byline?authorByline:'')+'<p>'+escape(description)+'</p></div>';
+function heading(title,description,{byline=false,metadata=''}={}){
+  return '<div class="page-heading"><h1>'+escape(title)+'</h1>'+(byline?authorByline:'')+metadata+'<p>'+escape(description)+'</p></div>';
 }
 function cards(list,type){
   return '<div class="resource-grid">'+list.map(item=>card(item,type)).join('')+'</div>';
@@ -270,7 +271,8 @@ for(const post of posts){
   const categoryLinks = categories.length?'<p class="article-byline">Browse '+categories.join(' · ')+'</p>':'';
   const related=(post.related??[]).map(slug=>guidesBySlug.get(slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true})+categoryLinks+'<div class="post-content">'+post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('')+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   await page(url,post.title,post.summary,body);
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
@@ -334,7 +336,9 @@ for(const guide of guides){
   const lessons = chapters.map((chapter,index)=>guideLesson(chapter,index,prose)).join('');
   const [prompt,answer] = depth?.check ?? [];
   const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+prose(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+prose(answer)+'</p></details></section>' : '';
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+'<p>'+escape(guide.subtitle)+'</p></div>'+takeaways+contents+lessons+recall+guideEnrichment(details,prose)+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  const enrichment = guideEnrichment(details,prose);
+  const metadata = articleMetadata(url,takeaways+lessons+recall+enrichment);
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+takeaways+contents+lessons+recall+enrichment+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
   await page(url,guide.searchTitle??guide.title,guide.metaDescription??guide.subtitle,body,guide.interactive);
 }
 for(const test of tests){
