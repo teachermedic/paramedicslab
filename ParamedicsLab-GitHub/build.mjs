@@ -1,4 +1,4 @@
-import {mkdir,writeFile,copyFile,readdir} from 'node:fs/promises';
+import {mkdir,writeFile,copyFile,readdir,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {guides as foundations, scenarios as foundationalCases, standards, guidelines, registry} from './src/content.mjs';
 import {topics, tracks, expandedGuides, expandedScenarios} from './src/expanded-content.mjs';
@@ -73,7 +73,10 @@ const icons = {
 };
 const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
 const logo = '<a class="brand" href="/" aria-label="ParamedicsLab home"><span class="brand-mark">'+icon('pulse')+'</span><span>Paramedics<span class="brand-lab">Lab</span></span></a>';
-const navItems = [[paths.tests,'Practice Tests'],[paths.guides,'Study Guides'],[paths.scenarios,'Cases & Simulations'],['/for-educators/','For Educators']];
+const educatorsEnabled = false;
+const educatorsURL = '/for-educators/';
+const navItems = [[paths.tests,'Practice Tests'],[paths.guides,'Study Guides'],[paths.scenarios,'Cases & Simulations']];
+if (educatorsEnabled) navItems.push([educatorsURL,'For Educators']);
 const footerItems = [...navItems,[paths.resuscitation,'Resuscitation'],[studyTools,'Study Tools'],[studySkills.url,studySkills.title],[paths.posts,'Posts'],['/about/','About'],['/contact/','Contact & Corrections'],['/privacy/','Privacy']];
 const active = (href,url) => href==='/' ? url===href : url.startsWith(href) || (href===paths.tests && url==='/emt-practice-test/');
 const nav = url => navItems.map(([href,label])=>'<a href="'+href+'"'+(active(href,url)?' class="active" aria-current="page"':'')+'>'+escape(label)+'</a>').join('');
@@ -376,7 +379,6 @@ const guideAliases = {
 const catalog=[
   ...studyLibrarySearch,
   ...bankSearch,
-  {url:'/for-educators/',title:'EMS Instructor Resources',category:'Classroom activities',description:'Assign a BE FAST stroke case or run an ECG rhythm discussion with your class.',type:'Teaching resource',keywords:'lesson plan training educator worksheets'},
   {url:strokeGuideURL+'#practice-befast',title:'BE FAST Stroke Simulation',category:'Neurologic emergencies',description:'Practice stroke screening and last known well in two simulated calls.',type:'Simulation',keywords:'BEFAST BE-FAST'},
   {url:strokeGuideURL+'#practice-nihss',title:'NIH Stroke Scale Practice',category:'Neurologic emergencies',description:'Score all 15 NIHSS entries using simulated exam findings.',type:'Simulation',keywords:'NIHSS stroke'},
 
@@ -388,9 +390,12 @@ const catalog=[
   ...tests.map(x=>({url:testURL(x.slug),title:x.title,category:x.category,description:x.intro??x.questions.length+' practice questions with explanations',type:'Practice test',keywords:[x.group,learnerKeywords(x,'test'),x.topicResults?'NREMT national registry exam mixed review':''].join(' ')})),
   ...scenarios.map(x=>({url:caseURL(x.slug),title:x.title,category:x.category,description:x.summary,type:x.briefing?'Unfolding case':'Case drill',keywords:[x.group,learnerKeywords(x,'case')].join(' ')}))
 ];
+if (educatorsEnabled) {
+  catalog.unshift({url:educatorsURL,title:'EMS Instructor Resources',category:'Classroom activities',description:'Assign a BE FAST stroke case or run an ECG rhythm discussion with your class.',type:'Teaching resource',keywords:'lesson plan training educator worksheets'});
+}
 await page('/search/','Search','Search ParamedicsLab’s EMT study guides, practice tests, and cases.','<div class="wrap inner"><div class="page-heading"><h1>Search ParamedicsLab</h1><p>Find a guide, quiz, case, or post by topic.</p></div><div class="search-page">'+search()+'<p id="search-status" aria-live="polite"></p><div id="search-results" class="search-results"></div><noscript><p>Browse <a href="/study-guides/">study guides</a>, <a href="/practice-tests/">practice tests</a>, or <a href="/case-lab/">cases</a>.</p></noscript></div></div>',{index:false,data:catalog,script:'search.js'});
 await page('/about/','About ParamedicsLab and Eric McCullough','Meet Eric McCullough, Paramedic, M.Ed., and learn about the EMS education resources on ParamedicsLab.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section" id="eric-mccullough"><h2>'+escape(authorName)+'</h2><p>I’ve spent 23 years in EMS and have taught at all levels for 15 years. I currently work as an EMS instructor, preceptor, and field paramedic.</p></section><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
-await buildSiteInformation({page,heading});
+await buildSiteInformation({page,heading,educatorsURL:educatorsEnabled ? educatorsURL : null});
 await mkdir('dist/assets',{recursive:true});
 for(const file of ['site.css','player.js','order-practice.js','bank-player.js','ecg-lab.js','stroke-exam.js','search.js','header-search.js','mark.svg','ambulance-training.webp','ambulance-training-640.webp']) await copyFile('src/'+file,'dist/assets/'+file);
 const postImages=new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='image').map(block=>block.file)));
@@ -407,4 +412,9 @@ for (const file of postMedia) await copyFile(join('src/post-media',file),join('d
 for (const file of guideImages) await copyFile(join('src/guide-images',file),join('dist/assets',file));
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+written.map(url=>'  <url><loc>'+escape(origin+url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
-await copyFile('src/_redirects','dist/_redirects');
+const redirects = await readFile('src/_redirects','utf8');
+const educatorsRedirect = educatorsEnabled ? '' : `${educatorsURL.slice(0,-1)} ${paths.guides} 302
+${educatorsURL} ${paths.guides} 302
+`;
+if (!educatorsEnabled) await rm(join('dist',educatorsURL.slice(1)),{recursive:true,force:true});
+await writeFile('dist/_redirects',redirects+educatorsRedirect);
