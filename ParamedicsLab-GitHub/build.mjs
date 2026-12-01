@@ -283,6 +283,7 @@ function guideContents(chapters, details, hasTrails, hasRecall){
 const guideImages = new Set();
 const renderGuideBlock = {
   p: (text,prose)=>'<p>'+prose(text)+'</p>',
+  reference: ([href,label])=>'<p><small>Source · <a href="'+escape(href)+'">'+escape(label)+'</a></small></p>',
   h3: (text,prose)=>'<h3>'+prose(text)+'</h3>',
   callout: (text,prose)=>'<p class="guide-callout">'+prose(text)+'</p>',
   ul: (items,prose)=>renderGuideList('ul',items,prose),
@@ -370,6 +371,7 @@ await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
 await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
 const guideAliases = {
+  'endocrine-hematologic-emergencies':'diabetes diabetic emergencies glucose DKA HHS hyperglycemia hypoglycemia dextrose D10 D50 glucagon sickle cell hemophilia',
   'gastrointestinal-urologic-emergencies':'acute abdomen abdominal pain GI bleed hematemesis melena AAA kidney stone renal colic urinary catheter dialysis hyperkalemia',
   'neurologic-emergencies':'NIHSS NIH Stroke Scale BE FAST BEFAST last known well',
   'oxygenation-vs-ventilation':'CPAP BiPAP positive pressure',

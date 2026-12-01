@@ -2,6 +2,7 @@ export const medicationMathPost = {
   slug:'ems-medication-math',
   title:'EMS Medication Math: Pounds, Kilograms, Doses, and Concentrations',
   summary:'Convert pounds and kilograms, calculate a weight-based dose, read a real vial label, and turn an infusion order into a pump rate.',
+  related:['endocrine-hematologic-emergencies'],
   blocks:[
     {type:'paragraph',text:'The order says 0.3 mg of epinephrine. The vial holds 1 mL. How much do you draw up? The syringe tells you the volume. You need the concentration on the vial to know how much medication that volume contains.'},
     {type:'paragraph',text:'Work in this order: convert the weight if needed, calculate the dose, then use the concentration to find the volume. For an infusion, convert that volume to the time unit on the pump. In patient care, use the ordered dose, the concentration in your hand, and your local protocol for indication, route, dose limits, and preparation.'},
