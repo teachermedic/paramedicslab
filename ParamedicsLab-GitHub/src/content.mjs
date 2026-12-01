@@ -94,7 +94,12 @@ export const guides = [
       ['Start with a baseline','Use the initial assessment as a baseline. Recheck the patient’s current condition, revisit concerns you identified earlier, and assess the response to anything the crew has done. The pattern over time can help another clinician understand why your priorities changed.'],
       ['Revisit the primary assessment when the patient changes','New confusion, less effective breathing, or other concerning changes call for a fresh look at immediate threats. Communicate the change to your partner using specific findings and a time when available.'],
       ['Report what changed and when','An example from a simulated call: “Initially answered in full sentences. Five minutes later, needed questions repeated and gave one-word answers.” The listener can understand the direction of change and decide what they need to confirm. If the complaint changes, use SAMPLE and OPQRST to update the history and put the new findings on the same timeline.'],
-      ['Practice from both perspectives','Have one partner describe an initial finding. The other provides a new finding. Each explains what changed, what to check next, and how to communicate it without guessing the cause.']
+      ['Practice from both perspectives','Have one partner describe an initial finding. The other provides a new finding. Each explains what changed, what to check next, and how to communicate it without guessing the cause.'],
+      ['EMS patient care report example', [
+        ['p','In this fictional example, compare bedside observations with the bystander’s account. Chart when you saw each change. Attribute details you learned from someone else.'],
+        ['reveal',['Reveal the reassessment entry','At 14:10, the patient answered questions in full sentences. At 14:15, EMS repeated questions before the patient responded, and responses were limited to single words. The patient’s spouse reported that the patient had been speaking normally before the call.']],
+        ['p','The entry gives two observations and identifies the source of the baseline history. Add your actual vital signs, interventions, and timed reassessment findings in their respective fields.']
+      ]]
     ]
   }
 ];
