@@ -253,6 +253,7 @@ const renderPostBlock = {
   link:block=>'<p><a class="inline-link" href="'+escape(block.href)+'">'+escape(block.label)+'</a></p>',
   image:(block,prose)=>'<figure><img src="/assets/'+encodeURIComponent(block.file)+'" alt="'+escape(block.alt)+'"'+(block.width&&block.height?' width="'+block.width+'" height="'+block.height+'"':'')+' loading="lazy">'+(block.caption?'<figcaption>'+prose(block.caption)+'</figcaption>':'')+'</figure>',
   audio:block=>'<figure class="post-audio"><audio controls preload="none" aria-label="'+escape(block.label)+'" src="/assets/'+encodeURIComponent(block.file)+'"></audio><figcaption><a href="/assets/'+encodeURIComponent(block.file)+'" download>Download the lecture audio (MP3)</a></figcaption></figure>',
+  transcript:(block,prose)=>'<details class="guide-reveal" id="lecture-transcript"><summary>Read the edited lecture transcript</summary><p>Condensed for reading, with clinical terminology and protocol details clarified. Times mark the corresponding parts of the recording.</p>'+block.sections.map(([title,paragraphs])=>'<h3>'+escape(title)+'</h3>'+paragraphs.map(text=>'<p>'+prose(text)+'</p>').join('')).join('')+'</details>',
   download:block=>'<p><a class="inline-link" href="/assets/'+encodeURIComponent(block.file)+'" download>'+escape(block.label)+'</a></p>',
   list:(block,prose)=>{
     const tag = block.ordered ? 'ol' : 'ul';
@@ -363,7 +364,7 @@ await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
 await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
 const guideAliases = {
-  'neurologic-emergencies':'NIHSS NIH Stroke Scale BE FAST BEFAST Cincinnati stroke scale last known well',
+  'neurologic-emergencies':'NIHSS NIH Stroke Scale BE FAST BEFAST last known well',
   'oxygenation-vs-ventilation':'CPAP BiPAP positive pressure',
   'emt-patient-reassessment':'PCR ePCR narrative patient care report example',
   'paramedic-waveform-capnography':'EtCO2 ETCO₂ capnography waveform troubleshooting'

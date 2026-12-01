@@ -1,3 +1,5 @@
+import {anaphylaxisTranscript} from './anaphylaxis-transcript.mjs';
+
 export const anaphylaxisPost = {
   slug: 'anaphylaxis-emt-mini-lecture',
   categories: ['medical-emergencies'],
@@ -7,6 +9,7 @@ export const anaphylaxisPost = {
     {type:'paragraph', text:'Anaphylaxis is a scary, life-threatening emergency that calls for a quick assessment and early decisions. The lecture walks through what happens to the airways and circulation, which findings to look for, and how to distinguish epinephrine dose from concentration.'},
     {type:'heading', text:'Listen to the mini-lecture'},
     {type:'audio', file:'anaphylaxis-emt-lecture.mp3', label:'Anaphylaxis EMT mini-lecture'},
+    {type:'transcript', sections:anaphylaxisTranscript},
     {type:'heading', text:'Start with the four types of shock'},
     {type:'list', items:[
       'Hypovolemic shock: Circulating volume falls because of hemorrhage or nonhemorrhagic fluid loss.',
