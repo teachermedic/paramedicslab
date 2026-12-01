@@ -5,9 +5,9 @@ const stroke = '/study-guides/neurologic-emergencies/';
 const wrap = (heading, title, description, content) =>
   '<div class="wrap inner"><article class="quiz-column">'+heading(title,description)+content+'</article></div>';
 
-export async function buildSiteInformation({page,heading}){
+async function buildEducatorsPage({page,heading,educatorsURL}){
   const instructors = 'Assign an EMS case, run a classroom discussion, and debrief how learners changed their working impression.';
-  await page('/for-educators/','EMS Instructor Resources and Classroom Cases',instructors,
+  await page(educatorsURL,'EMS Instructor Resources and Classroom Cases',instructors,
     wrap(heading,'EMS Instructor Resources',instructors,`
       <section class="article-section">
         <h2>Stroke screening and handoff</h2>
@@ -35,6 +35,10 @@ export async function buildSiteInformation({page,heading}){
           <li><a href="/case-lab/shortness-of-breath/">Shortness-of-breath case</a> Ask groups to explain which reassessment finding changed their next action.</li>
         </ul>
       </section>`));
+}
+
+export async function buildSiteInformation({page,heading,educatorsURL}){
+  if (educatorsURL) await buildEducatorsPage({page,heading,educatorsURL});
 
   const contact = 'Report a broken link, share an idea, or flag a question or guide for editorial review.';
   await page('/contact/','Contact and Corrections',contact,
