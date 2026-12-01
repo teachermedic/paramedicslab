@@ -5,7 +5,8 @@ const nihssInstructions = 'https://www.ninds.nih.gov/sites/default/files/documen
 export const neurologicEmergenciesGuide = {
   slug: 'neurologic-emergencies',
   title: 'Neurologic Emergencies: An Interactive Study Guide',
-  searchTitle: 'Neurologic Emergencies: BE FAST and NIH Stroke Scale Practice',
+  searchTitle: 'Neurologic Emergencies: BE FAST and NIHSS Practice',
+  metaDescription: 'Run a BE FAST stroke screen, score all 15 NIHSS entries, and compare EMT, AEMT, and paramedic field decisions in realistic EMS cases.',
   subtitle: 'Work through two interactive stroke exams and practice field decisions for stroke, seizure, headache, syncope, and altered mental status.',
   group: 'medical-emergencies',
   category: 'Medical Emergencies',

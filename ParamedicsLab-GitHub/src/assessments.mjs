@@ -1,6 +1,6 @@
 import {tests as foundations, registry} from './content.mjs';
 import {expandedTests} from './expanded-content.mjs';
-import {levelTests} from './level-content.mjs';
+import {levelCases,levelTests} from './level-content.mjs';
 import {
   basicResuscitation,adultResuscitation,pediatricResuscitation,newbornResuscitation,
   emtDecisions,advancedEmtDecisions,paramedicMonitoring
@@ -35,10 +35,61 @@ const resuscitationTracks = [
 const advancedEmt = ['aemt-airway-review','aemt-perfusion-review'];
 const paramedic = ['paramedic-capnography-review','paramedic-ecg-review'];
 
+const domains = {
+  airway:'Airway, respiration and ventilation',
+  cardiac:'Cardiology and resuscitation',
+  trauma:'Trauma',
+  medical:'Medical, obstetrics and gynecology',
+  operations:'EMS operations',
+  judgment:'Clinical judgment'
+};
+const tagged = (topic,questions,guide) => questions.map(question=>({...question,topic,guide:guide??question.guide}));
+const caseItems = (topic,slugs) => slugs.flatMap(slug=>{
+  const item = levelCases.find(candidate=>candidate.slug===slug);
+  return item.stages.map(([stage,context,prompt,choices,correct,rationale])=>({
+    stage,context,prompt,choices,correct,rationale,guide:item.guide,topic
+  }));
+});
+const mixedReview = (levelId,title,airway,cardiac,cases,refs) => ({
+  slug:levelId+'-mixed-practice-test',
+  title,
+  category:'Mixed review',
+  icon:'clipboard',
+  levelIds:[levelId],
+  guide:airway[0].guide,
+  timedMinutes:55,
+  topicResults:true,
+  subjects:Object.values(domains),
+  intro:'Work through 36 questions that span six National Registry content areas, including two cases that unfold one finding at a time. Choose immediate explanations or a timed attempt.',
+  metaDescription:'Practice '+title.replace(' Mixed Practice Test','')+' decisions across six exam content areas with 36 questions, timed review, unfolding cases, and answer explanations.',
+  preview:airway[0],
+  refs:[[registry,'National Registry examination content'],...refs],
+  questions:[
+    ...tagged(domains.airway,airway.slice(1,7)),
+    ...tagged(domains.cardiac,cardiac.slice(0,6)),
+    ...tagged(domains.trauma,questionsFor(['trauma-review'])),
+    ...tagged(domains.medical,questionsFor(['ob-gyn-review','pediatrics-review']).filter((_,index)=>index<3 || (index>=6 && index<9))),
+    ...tagged(domains.operations,questionsFor(['scene-size-up']).slice(0,6)),
+    ...caseItems(domains.judgment,cases)
+  ]
+});
+const aemtAirwayItems = [
+  ...questionsFor(['aemt-airway-review']),
+  ...tagged(domains.airway,advancedEmtDecisions.slice(0,3),'aemt-airway-and-ventilation')
+];
+const paramedicAirwayItems = [
+  ...questionsFor(['paramedic-capnography-review']),
+  ...tagged(domains.airway,paramedicMonitoring.slice(0,3),'paramedic-waveform-capnography')
+];
+
 export const assessments = [
   {
     slug:'emt-practice-test',
     title:'EMT Practice Test',
+    searchTitle:'60-Question EMT Practice Test',
+    metaDescription:'Practice 60 EMT questions in timed or review mode. Get answer explanations, see your scores by topic, and find study guides for what you missed.',
+    subjects:emtTopics.map(([,label])=>label),
+    preview:bySlug('bls-review').questions[0],
     category:'Mixed review',
     icon:'clipboard',
     guide:'primary-assessment',
@@ -73,6 +124,14 @@ export const assessments = [
     refs:refsFor(paramedic),
     questions:[...questionsFor(paramedic),...paramedicMonitoring.map((question,index)=>({...question,guide:index<10?'paramedic-waveform-capnography':'paramedic-serial-12-lead-ecg'}))]
   },
+  mixedReview('aemt','Advanced EMT Mixed Practice Test',aemtAirwayItems,
+    tagged(domains.cardiac,basicResuscitation,'aha-bls-review'),
+    ['aemt-breathing-support','aemt-worsening-perfusion'],
+    refsFor([...advancedEmt,'bls-review','trauma-review','ob-gyn-review','pediatrics-review'])),
+  mixedReview('paramedic','Paramedic Mixed Practice Test',paramedicAirwayItems,
+    tagged(domains.cardiac,adultResuscitation,'aha-acls-review'),
+    ['paramedic-changing-capnography','paramedic-evolving-chest-discomfort'],
+    refsFor([...paramedic,'acls-review','trauma-review','ob-gyn-review','pediatrics-review'])),
   ...resuscitationTracks.map(([slug,questions])=>{
     const test=bySlug(slug);
     return {...test,title:test.title.replace('Practice Questions','Practice Test'),timedMinutes:45,

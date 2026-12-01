@@ -117,10 +117,21 @@ function showTopicResults() {
     const score = scores.get(q.topic);
     score.total++;
     if (responses.get(index) === q.correct) score.correct++;
+    else if (!score.missedGuide) score.missedGuide=q.guide;
   }
   const section = el('section',null,'topic-results');
   section.append(el('h3','Results by subject'));
   const list = el('ul');
+  const needsReview = [...scores].filter(([,score])=>score.correct<score.total)
+    .sort(([,a],[,b])=>a.correct/a.total-b.correct/b.total || (b.total-b.correct)-(a.total-a.correct));
+  if (needsReview.length) {
+    const [topic,score] = needsReview[0];
+    const next = el('p',null,'topic-next');
+    const link = el('a','Review '+topic,'button secondary');
+    link.href=score.missedGuide??score.guide;
+    next.append(el('strong','Suggested next step '),link);
+    section.append(next);
+  }
   for (const [topic,score] of scores) {
     const row = el('li');
     row.append(el('strong',topic),el('span',score.correct+' of '+score.total+' correct'));

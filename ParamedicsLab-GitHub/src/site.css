@@ -254,3 +254,10 @@
 [data-stroke-exam] .guide-callout {
   margin: .75rem 0;
 }
+
+.hero-content > .hero-summary { margin-top: .65rem; }
+.hero-content .hero-actions { margin-top: .85rem; }
+.hero-content .search-box button { background: var(--mint); color: var(--green-deep); }
+.hero-content .search-box button:hover { background: #dbeade; }
+[data-stroke-exam] { scroll-margin-top: 1rem; }
+.topic-next { padding: .7rem 0; }

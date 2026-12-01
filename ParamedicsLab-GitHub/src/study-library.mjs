@@ -63,7 +63,7 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   const intro = (parent, title, description) => breadcrumb(parent.title,parent.url)+heading(title,description);
   const column = contents => '<div class="wrap inner"><article class="quiz-column">'+contents+'</article></div>';
   const wide = contents => '<div class="wrap inner">'+contents+'</div>';
-  const cards = items => '<div class="resource-grid">'+items.map(item => '<a class="resource-card" href="'+item.url+'"><span class="tag">'+escape(item.tag ?? item.type)+'</span><h3>'+escape(item.title)+'</h3><p>'+escape(item.description)+'</p></a>').join('')+'</div>';
+  const cards = (items,level=3) => '<div class="resource-grid">'+items.map(item => '<a class="resource-card" href="'+item.url+'"><span class="tag">'+escape(item.tag ?? item.type)+'</span><h'+level+'>'+escape(item.title)+'</h'+level+'><p>'+escape(item.description)+'</p></a>').join('')+'</div>';
   const pack = (url, title) => ({url,title});
   const lab = pack('/case-lab/','Case Lab');
   const guideIndex = pack('/study-guides/','Study Guides');
@@ -80,7 +80,7 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   };
 
   await page(studyTools,'EMS Study Tools','Short practice sets, flashcards, and clinical reasoning exercises.',
-    wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools)));
+    wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
   const trailGroups = [...new Set(trails.map(trail => trail.group))];
   await page(trailHub,'EMS Connection Trails','Follow physiology from cell function to EMS assessment and care.',
     wide(intro(guideIndex,'Connection Trails','Start with a mechanism, follow it to the patient’s findings, then explain what you would assess or do.')
@@ -108,7 +108,7 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
     ...record(path+item.id+'/',item.title,item.scene,'Case'),tag:levelName(item.level)
   }));
   await page(findingHub,'Change One Finding','Review two versions of each EMS call and decide how a change in findings affects care.',
-    wide(intro(lab,'Change One Finding','Choose a response for each version of a call. The second version is a separate scenario with one changed finding.')+cards(caseRecords(changeFinding,findingHub))));
+    wide(intro(lab,'Change One Finding','Choose a response for each version of a call. The second version is a separate scenario with one changed finding.')+cards(caseRecords(changeFinding,findingHub),2)));
   for(const item of changeFinding){
     const questions = item.variants.map((variant,index) => ({
       stage:'Version '+(index+1),context:item.scene+' '+variant.finding,prompt:item.prompt,choices:item.choices,correct:variant.correct,rationale:variant.note
@@ -122,7 +122,7 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   }
 
   await page(orderHub,'What Comes First?','Practice sequencing actions and coordinating care on an EMS call.',
-    wide(intro(lab,'What Comes First?','Put the actions in order, then compare your sequence with the priorities and parallel tasks for that call.')+cards(caseRecords(whatFirst,orderHub))));
+    wide(intro(lab,'What Comes First?','Put the actions in order, then compare your sequence with the priorities and parallel tasks for that call.')+cards(caseRecords(whatFirst,orderHub),2)));
   for(const item of whatFirst){
     const options = [...item.steps].reverse().map(step => '<option value="'+escape(step.id)+'">'+escape(step.text)+'</option>').join('');
     const fields = item.steps.map((_,index) => '<label>Action '+(index+1)+'<select name="action" required><option value="">Choose an action</option>'+options+'</select></label>').join('');
@@ -136,12 +136,12 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
 
   await page(quickURL,'Quick Study','Short EMS practice sessions with answers and explanations.',
     wide(intro(toolsIndex,'Quick Study','Choose a level and check each answer as you go.')+cards(specialistLevels
-      .map(level => record(deckLevel(level.id),level.title,quickStudy.filter(item => sourceLevel[item.minLevel] === level.id).length+' questions','Quick Study')))));
+      .map(level => record(deckLevel(level.id),level.title,quickStudy.filter(item => sourceLevel[item.minLevel] === level.id).length+' questions','Quick Study')),2)));
   for(const level of specialistLevels){
     const items = quickStudy.filter(item => sourceLevel[item.minLevel] === level.id);
     const references = [...new Map(items.flatMap(item => item.sources).map(source => [source.url,refPair(source)])).values()];
     const note = level.id === 'ccp' ? 'Critical care is a specialty study track. Follow the scope and protocols of your system.' : 'Review state scope and local protocols before applying these concepts in the field.';
-    await page(deckLevel(level.id),level.title+' Quick Study',items.length+' short practice questions with explanations.',
+    await page(deckLevel(level.id),level.title+' Quick Study',items.length+' short '+level.title+' practice questions with explanations.',
       column(intro(pack(quickURL,'Quick Study'),level.title+' Quick Study',note)
       +items.map(item => section(item.topic,quizCard(item))).join('')+sources([scopeModel,...references])));
   }
