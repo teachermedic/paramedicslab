@@ -284,10 +284,13 @@ const renderGuideBlock = {
   callout: (text,prose)=>'<p class="guide-callout">'+prose(text)+'</p>',
   ul: (items,prose)=>renderGuideList('ul',items,prose),
   ol: (items,prose)=>renderGuideList('ol',items,prose),
-  figure: ({file,alt,caption,width,height})=>{
+  figure: ({file,alt,caption,width,height,credit})=>{
     guideImages.add(file);
     const url = '/assets/'+encodeURIComponent(file);
-    return '<figure class="guide-figure"><img src="'+url+'" width="'+width+'" height="'+height+'" loading="lazy" alt="'+escape(alt)+'"><figcaption>'+escape(caption)+' <a href="'+url+'">Open full size</a></figcaption></figure>';
+    const attribution = credit
+      ? ' <small>Source: <a href="'+escape(credit[1])+'">'+escape(credit[0])+'</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to WebP and resized where needed.</small>'
+      : '';
+    return '<figure class="guide-figure"><img src="'+url+'" width="'+width+'" height="'+height+'" loading="lazy" alt="'+escape(alt)+'"><figcaption>'+escape(caption)+attribution+' <a href="'+url+'">Open full size</a></figcaption></figure>';
   },
   reveal: ([prompt,answer],prose)=>renderStudyAnswer(prompt,answer,prose),
   strokeExam: ([id,label])=>'<div class="player" id="practice-'+escape(id)+'" data-stroke-exam="'+escape(id)+'" role="region" aria-label="'+escape(label)+'"></div><noscript><p>Enable JavaScript to practice this exam. The assessment notes and references are available below.</p></noscript>',
@@ -364,6 +367,7 @@ await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
 await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
 const guideAliases = {
+  'gastrointestinal-urologic-emergencies':'acute abdomen abdominal pain GI bleed hematemesis melena AAA kidney stone renal colic urinary catheter dialysis hyperkalemia',
   'neurologic-emergencies':'NIHSS NIH Stroke Scale BE FAST BEFAST last known well',
   'oxygenation-vs-ventilation':'CPAP BiPAP positive pressure',
   'emt-patient-reassessment':'PCR ePCR narrative patient care report example',

@@ -34,7 +34,7 @@ export const acuteAbdomenPost = {
     {type:'paragraph', text:'A patient who can’t sit still, one who braces for every road bump, and one who barely mentions pain but looks pale are giving you different pieces of information. Listen to the story, explain your exam as you go, and reassess after any change in symptoms or condition.'},
     {type:'paragraph', text:'At handoff, say when the pain started, where it began and where it went, what you saw on exam, and what changed in the patient’s vital signs or mental status. That gives the receiving team a better place to start than “it’s probably just a stomachache.”'}
   ],
-  related:['primary-assessment','sample-opqrst','emt-patient-reassessment','pregnancy-gynecologic-emergencies','paramedic-serial-12-lead-ecg'],
+  related:['gastrointestinal-urologic-emergencies','primary-assessment','sample-opqrst','emt-patient-reassessment','pregnancy-gynecologic-emergencies','paramedic-serial-12-lead-ecg'],
   refs:[
     ['https://www.aafp.org/afp/2023/0600/acute-abdominal-pain-adults','AAFP: Acute Abdominal Pain in Adults'],
     ['https://www.merckmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain','Merck Manual: Acute Abdominal Pain'],
