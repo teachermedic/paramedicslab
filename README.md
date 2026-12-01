@@ -1,42 +1,35 @@
 # ParamedicsLab
 
-ParamedicsLab provides EMS study guides, question banks, and case practice for EMT, Advanced EMT, and Paramedic learners. The public site is [paramedicslab.com](https://paramedicslab.com/). GitHub holds the source and Cloudflare Workers Builds publishes the site from `main`.
+**Study for the exam. Think through the call.**
 
-## Create questions locally
+[ParamedicsLab](https://paramedicslab.com/) is an EMS education site for EMT, Advanced EMT, and paramedic students and providers. It connects exam preparation with the decisions EMS clinicians make in the field, from the first assessment through reassessment and handoff.
 
-Run this from the repository root with Node.js 22 or newer.
+## Explore the site
 
-```sh
-node ParamedicsLab-GitHub/tools/question-workshop.mjs
-```
+- [Study guides](https://paramedicslab.com/study-guides/) explain clinical topics and include worked examples, references, and questions with answers you can reveal after making your own decision.
+- [Practice tests](https://paramedicslab.com/practice-tests/) offer level-specific questions with explanations of the answers.
+- [Cases and simulations](https://paramedicslab.com/case-lab/) let learners work through changing patient findings and decide what to do next. The [ECG Lab](https://paramedicslab.com/study-tools/ecg/) offers rhythm interpretation practice.
+- [Articles](https://paramedicslab.com/posts/) cover EMS topics, study skills, and lessons from the classroom and the field.
 
-Open [http://127.0.0.1:4174](http://127.0.0.1:4174) in your browser. The workshop runs on your own computer, needs no sign-in, and saves its draft in that browser. Stop it with **Ctrl+C** in the terminal.
+## About the creator
 
-1. Download the CSV template. Open it in Excel, Google Sheets, Numbers, or another spreadsheet editor.
-2. Use one row per question. Enter `single` for one correct answer, `multiple` for select-all, or `order` for actions that must be sequenced.
-3. For an unfolding call, give consecutive rows the same scenario name and add the new findings to each step. Students answer each step before advancing.
-4. Paste the sheet with its headers or import a CSV or TSV file. Add a bank title, description, and study level, then preview it.
-5. Download the validated bank as JSON once it has 30–80 questions. Each scenario step counts as one question. Keep the original spreadsheet for future editing.
+**Eric McCullough, Paramedic, M.Ed.** has 23 years of EMS experience and has taught EMT, Advanced EMT, and paramedic students for 15 years. He works as an EMS instructor, preceptor, and field paramedic. [Read more about Eric](https://paramedicslab.com/about/#eric-mccullough).
 
-To attach media, enter the exact filenames in the optional image and audio columns, add image descriptions, and select the original files in the workshop to preview them.
+## How it’s built
 
-See the [column reference](ParamedicsLab-GitHub/src/question-banks/README.md) for answer syntax and examples.
+The site uses **HTML** for page structure, **CSS** for layout and styling, and **JavaScript** for the build, search, practice tests, and simulations. **Node.js** generates the static site, and some content is stored in **JSON**. GitHub hosts the source, and Cloudflare Workers Builds publishes the site from the `main` branch.
 
-## Publish a bank
-
-1. Put the exported JSON in [`ParamedicsLab-GitHub/src/question-banks/`](ParamedicsLab-GitHub/src/question-banks/). Keep the filename and URL name when updating a bank you created with the workshop. Put any referenced media in a subfolder beside the JSON named for the bank’s URL name.
-2. Commit the JSON on a GitHub branch and open a pull request. You can upload the file through GitHub or commit it from a local checkout.
-3. After the pull request merges, Cloudflare builds the site. The bank appears in Practice Tests under its study level, as well as in site search and the sitemap.
-
-Only the finished banks are published. The workshop, spreadsheet template, and drafts stay local. Use fictional scenarios and review clinical content before publishing.
-
-## Preview the site locally
-
-From the repository root, run:
+To preview the site locally, run these commands from the repository root with Node.js and Python 3 installed.
 
 ```sh
 node build.mjs
 python3 -m http.server 4173 --bind 127.0.0.1 --directory ParamedicsLab-GitHub/dist
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173). See the [site source guide](ParamedicsLab-GitHub/README.md) for content and hosting details.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
+
+## Contact and corrections
+
+Use the [Contact and Corrections page](https://paramedicslab.com/contact/) to suggest a topic, report a broken link, or flag a clinical reference for review.
+
+ParamedicsLab is for education. For patient care, follow your local protocols, scope of practice, and medical direction.
