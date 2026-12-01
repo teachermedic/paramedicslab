@@ -173,6 +173,16 @@
 
 .guide-lesson > h3 { margin-top: 1.35rem; }
 .page-heading .article-byline { margin-top: .7rem; font-size: 1rem; }
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: .45rem 0 .85rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  list-style: none;
+}
 .article-byline a { font-weight: 700; text-underline-offset: .18em; }
 .post-content img { max-width: 100%; height: auto; }
 .post-audio audio { display: block; width: 100%; }
