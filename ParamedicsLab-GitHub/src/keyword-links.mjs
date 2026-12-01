@@ -17,6 +17,8 @@ export const keywordLinks = [
   ['guide', 'neonatal-resuscitation-review', ['neonatal resuscitation', 'newborn resuscitation', 'NRP']],
   ['guide', 'neurologic-emergencies', ['neurologic emergencies', 'NIH Stroke Scale', 'NIHSS', 'BE FAST', 'BE-FAST']],
   ['guide', 'emt-cardiovascular-emergencies', ['cardiovascular emergencies', 'acute coronary syndrome', 'cardiogenic shock']],
+  ['guide', 'endocrine-hematologic-emergencies', ['diabetic emergencies', 'hypoglycemia', 'diabetic ketoacidosis', 'sickle cell disease', 'hemophilia']],
+  ['post', 'ems-medication-math', ['medication math']],
   ['guide', 'gastrointestinal-urologic-emergencies', ['gastrointestinal and urologic emergencies', 'GI bleeding', 'GI hemorrhage', 'hematemesis', 'melena', 'kidney stones']],
   ['post', 'the-acute-abdomen', ['acute abdomen']],
   ['guide', 'aemt-airway-and-ventilation', ['bag-valve-mask ventilation', 'bag-valve-mask', 'BVM', 'supraglottic airway', 'supraglottic airways']],

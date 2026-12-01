@@ -1,3 +1,4 @@
+import {endocrineHematologicGuide} from './endocrine-hematologic-guide.mjs';
 import {gastrointestinalUrologicGuide} from './gastrointestinal-urologic-guide.mjs';
 import {neurologicEmergenciesGuide} from './neurologic-emergencies-guide.mjs';
 import {cardiovascularEmergenciesGuide} from './cardiovascular-emergencies-guide.mjs';
@@ -37,6 +38,7 @@ export const expandedGuides = [
   cardiovascularEmergenciesGuide,
   neurologicEmergenciesGuide,
   gastrointestinalUrologicGuide,
+  endocrineHematologicGuide,
   unit('trauma','trauma-primary-survey','Trauma Primary Survey','Recognize immediate threats and explain when the crew needs to move.', 'EMT · AEMT · Paramedic',[reference.fieldTriage],[
     ['Start before patient contact','Identify scene hazards, mechanism, number of patients, and required resources. Think about access and extrication early. A long fall, vehicle ejection, or another concerning mechanism helps direct your exam and field triage. Observed injuries and physiologic findings can change that decision.'],
     ['Assess immediate threats as you find them','Look for obvious life-threatening external bleeding and have a crew member address it promptly. Assess responsiveness, airway, breathing, circulation, and neurologic status. Find what needs action now and assign tasks in parallel when the crew can do so safely.'],
