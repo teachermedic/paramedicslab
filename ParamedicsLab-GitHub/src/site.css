@@ -284,9 +284,9 @@
 .syringe-options { min-width: 0; margin: 0 0 .7rem; padding: 0; border: 0; }
 .syringe-options legend { font-weight: 700; margin-bottom: .35rem; }
 .syringe-options label { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; padding: .3rem .45rem; }
-.syringe-practice svg { display: block; width: 100%; max-width: 37rem; margin: 0 auto; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.syringe-practice svg { display: block; width: 100%; max-width: 46rem; margin: 0 auto; cursor: ew-resize; touch-action: pan-y; user-select: none; }
 .syringe-practice svg[aria-disabled="true"] { cursor: default; }
-.syringe-practice svg text { fill: #163532; font: 9px system-ui, sans-serif; }
+.syringe-practice svg text { fill: #163532; font: 14px system-ui, sans-serif; }
 .syringe-practice [data-scale] text { text-anchor: middle; }
 .syringe-practice [data-scale] path { stroke: #375955; stroke-width: .7; }
 .syringe-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: .55rem 0; }
