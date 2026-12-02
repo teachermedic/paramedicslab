@@ -1,17 +1,46 @@
-export const syringePractice = `<section id="draw-up-the-dose" class="syringe-practice">
-  <h2>Draw Up the Dose</h2>
+// Calculations use the explicit order and product concentration in the surrounding lesson.
+const medicationExercises = {
+  epinephrine: { title:'Draw up epinephrine for the simulated IM order', dose:0.3, concentration:1, unit:'mg', route:'IM' },
+  diltiazem: { title:'Draw up the ordered diltiazem dose', dose:10, concentration:5, unit:'mg' },
+  ketamine: { title:'Calculate the volume to withdraw from the ketamine stock vial', dose:20, concentration:50, unit:'mg' },
+  fentanyl: { title:'Draw up the calculated fentanyl dose', dose:80, concentration:50, unit:'mcg' },
+  glucagon: { title:'Draw up glucagon after reconstitution', dose:1, concentration:1, unit:'mg', route:'IM' },
+  'adult-arrest': { title:'Measure the simulated adult arrest epinephrine dose', dose:1, concentration:0.1, unit:'mg', route:'IV/IO' },
+  'pediatric-arrest': { title:'Measure the simulated pediatric arrest epinephrine dose', dose:0.2, concentration:0.1, unit:'mg', route:'IV/IO' },
+  'neonatal-arrest': { title:'Measure the simulated neonatal intravascular epinephrine dose', dose:0.06, concentration:0.1, unit:'mg', route:'Intravascular' }
+};
+
+// Doses and concentrations use the units printed on the simulated label.
+const generalPractice = [
+  { dose: 4, concentration: 10, unit: 'mg' },
+  { dose: 85, concentration: 50, unit: 'mcg' },
+  { dose: 32, concentration: 5, unit: 'mg' },
+  { dose: 37, concentration: 100, unit: 'mg' },
+  { dose: 60, concentration: 25, unit: 'mcg' },
+  { dose: 100, concentration: 12.5, unit: 'mg' }
+];
+
+export function renderSyringePractice({ exercise, id = exercise ?? 'draw-up-the-dose' } = {}, escape) {
+  const problem = exercise ? medicationExercises[exercise] : null;
+  if (exercise && !problem) throw new Error('Unknown syringe exercise: '+exercise);
+  const problems = problem ? [problem] : generalPractice;
+  const attrs = 'id="'+escape(id)+'" class="syringe-practice" data-syringe-practice="'+escape(JSON.stringify(problems))+'"';
+  const heading = problem ? '<summary>'+escape(problem.title)+'</summary>' : '<h2>Draw Up the Dose</h2>';
+  const tag = problem ? 'details' : 'section';
+  return `<${tag} ${attrs}>
+  ${heading}
   <p>Calculate the volume from the simulated order and label. Choose the smallest syringe here that can measure it exactly, then line up the tip-side edge of the black stopper with your answer.</p>
   <noscript><p>Enable JavaScript to use the syringe practice.</p></noscript>
   <div data-controls hidden>
-    <p class="syringe-progress" data-progress></p>
+    <p class="syringe-progress" data-progress${problem ? ' hidden' : ''}></p>
     <dl class="syringe-label"><div><dt>Simulated order</dt><dd data-order></dd></div><div><dt>Vial concentration</dt><dd data-label></dd></div></dl>
     <fieldset class="syringe-options"><legend>Syringe size</legend>
-      <label><input type="radio" name="syringe-size" value="1"> 1 mL</label>
-      <label><input type="radio" name="syringe-size" value="3"> 3 mL</label>
-      <label><input type="radio" name="syringe-size" value="10"> 10 mL</label>
+      <label><input type="radio" name="${escape(id)}-size" value="1"> 1 mL</label>
+      <label><input type="radio" name="${escape(id)}-size" value="3"> 3 mL</label>
+      <label><input type="radio" name="${escape(id)}-size" value="10"> 10 mL</label>
     </fieldset>
-    <p id="syringe-plunger-help" class="syringe-hint">Pull the plunger left to draw up and push right to return. Use the left and right arrow keys or the − and + buttons to move one mark at a time.</p>
-    <svg viewBox="0 0 540 103" role="slider" tabindex="0" aria-label="Plunger volume in milliliters" aria-describedby="syringe-plunger-help" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+    <p id="${escape(id)}-help" class="syringe-hint">Pull the plunger left to draw up and push right to return. Use the left and right arrow keys or the − and + buttons to move one mark at a time.</p>
+    <svg viewBox="0 0 540 103" role="slider" tabindex="0" aria-label="Plunger volume in milliliters" aria-describedby="${escape(id)}-help" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
       <rect x="509" y="58" width="22" height="13" rx="3" fill="#e0eae8" stroke="#375955"/>
       <g data-plunger pointer-events="none">
         <rect x="266" y="61" width="239" height="14" rx="2" fill="#b9c8c4" stroke="#375955"/>
@@ -39,4 +68,5 @@ export const syringePractice = `<section id="draw-up-the-dose" class="syringe-pr
     <p class="syringe-feedback" role="status"></p>
   </div>
   <p class="syringe-hint">Simulated orders and scales for practice. Check the markings on the actual syringe in clinical use. <a href="https://www.ncbi.nlm.nih.gov/books/NBK593214/">Open RN syringe reference</a></p>
-</section>`;
+</${tag}>`;
+}
