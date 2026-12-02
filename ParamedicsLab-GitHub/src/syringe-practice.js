@@ -14,8 +14,8 @@ const problems = [
   { dose: 100, concentration: 12.5, unit: 'mg' }
 ];
 
-const start = 33;
-const length = 246;
+const tip = 510;
+const length = 226;
 const volume = hundredths => (hundredths / 100).toFixed(2).replace(/\.?0+$/, '');
 const fits = (syringe, amount) => amount <= syringe.capacity && amount % syringe.step === 0;
 
@@ -31,14 +31,14 @@ if (lab) {
   let index = 0;
   let selected = 0;
   let drawn = 0;
-  let dragging = false;
+  let dragStart = null;
   let locked = false;
 
   function drawScale() {
     const { capacity, step, labeledEvery } = syringes[selected];
     const marks = [];
     for (let amount = 0; amount <= capacity; amount += step) {
-      const x = start + amount / capacity * length;
+      const x = tip - amount / capacity * length;
       const labeled = amount % labeledEvery === 0;
       const middle = amount % (labeledEvery / 2) === 0;
       marks.push('<path d="M'+x+' 43v'+(labeled ? 15 : middle ? 11 : 7)+'"/>');
@@ -52,8 +52,11 @@ if (lab) {
     const { capacity, step } = syringes[selected];
     drawn = Math.max(0, Math.min(capacity, Math.round(amount / step) * step));
     const width = drawn / capacity * length;
+    find('[data-fluid]').setAttribute('x', tip - width);
     find('[data-fluid]').setAttribute('width', width);
-    find('[data-plunger]').setAttribute('transform', 'translate('+(start + width)+',0)');
+    for (const part of lab.querySelectorAll('[data-plunger]')) {
+      part.setAttribute('transform', 'translate('+(-width)+',0)');
+    }
     svg.setAttribute('aria-valuenow', volume(drawn));
     readout.value = volume(drawn)+' mL drawn';
     readout.hidden = !guided.checked && !locked;
@@ -80,9 +83,8 @@ if (lab) {
     move(0);
   }
 
-  function moveToPointer(event) {
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
-    move((point.x - start) / length * syringes[selected].capacity);
+  function pointerX(event) {
+    return new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
   }
 
   lab.querySelectorAll('input[name="syringe-size"]').forEach((radio, i) => {
@@ -97,19 +99,20 @@ if (lab) {
   find('[data-plus]').addEventListener('click', () => move(drawn + syringes[selected].step));
   svg.addEventListener('pointerdown', event => {
     if (locked || !event.isPrimary || event.button !== 0) return;
-    dragging = true;
+    dragStart = { x: pointerX(event), amount: drawn };
     svg.setPointerCapture(event.pointerId);
     svg.focus();
-    moveToPointer(event);
   });
   svg.addEventListener('pointermove', event => {
-    if (dragging && event.isPrimary && !locked) moveToPointer(event);
+    if (!dragStart || !event.isPrimary || locked) return;
+    const change = (dragStart.x - pointerX(event)) / length * syringes[selected].capacity;
+    move(dragStart.amount + change);
   });
-  svg.addEventListener('lostpointercapture', () => { dragging = false; });
+  svg.addEventListener('lostpointercapture', () => { dragStart = null; });
   svg.addEventListener('keydown', event => {
     const { capacity, step } = syringes[selected];
-    const amounts = { ArrowLeft: drawn - step, ArrowDown: drawn - step,
-      ArrowRight: drawn + step, ArrowUp: drawn + step, Home: 0, End: capacity };
+    const amounts = { ArrowLeft: drawn + step, ArrowDown: drawn - step,
+      ArrowRight: drawn - step, ArrowUp: drawn + step, Home: 0, End: capacity };
     if (locked || !Object.hasOwn(amounts, event.key)) return;
     event.preventDefault();
     move(amounts[event.key]);

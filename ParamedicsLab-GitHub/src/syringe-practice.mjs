@@ -10,20 +10,21 @@ export const syringePractice = `<section id="draw-up-the-dose" class="syringe-pr
       <label><input type="radio" name="syringe-size" value="3"> 3 mL</label>
       <label><input type="radio" name="syringe-size" value="10"> 10 mL</label>
     </fieldset>
-    <p id="syringe-plunger-help" class="syringe-hint">Drag the plunger, use the arrow keys, or move one mark at a time with − and +.</p>
-    <svg viewBox="0 0 340 109" role="slider" tabindex="0" aria-label="Plunger volume in milliliters" aria-describedby="syringe-plunger-help" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
-      <rect x="9" y="58" width="18" height="13" rx="3" fill="#e0eae8" stroke="#375955"/>
-      <path d="M15 58h11v13H15" fill="none" stroke="#375955"/>
-      <rect x="24" y="43" width="262" height="42" rx="5" fill="#fff" stroke="#375955"/>
-      <rect data-fluid x="33" y="59" width="0" height="22" fill="#85d6cd"/>
-      <path d="M286 35v58" stroke="#375955" stroke-width="4" stroke-linecap="round"/>
+    <p id="syringe-plunger-help" class="syringe-hint">Pull the plunger left to draw up and push right to return. Use the left and right arrow keys or the − and + buttons to move one mark at a time.</p>
+    <svg viewBox="0 0 540 103" role="slider" tabindex="0" aria-label="Plunger volume in milliliters" aria-describedby="syringe-plunger-help" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+      <rect x="509" y="58" width="22" height="13" rx="3" fill="#e0eae8" stroke="#375955"/>
+      <g data-plunger pointer-events="none">
+        <rect x="266" y="61" width="239" height="14" rx="2" fill="#b9c8c4" stroke="#375955"/>
+        <rect x="265" y="46" width="9" height="43" rx="2" fill="#375955"/>
+      </g>
+      <rect x="274" y="43" width="242" height="42" rx="5" fill="#fff" fill-opacity=".58" stroke="#375955"/>
+      <rect data-fluid x="510" y="45" width="0" height="38" fill="#85d6cd"/>
+      <path d="M275 39v55" stroke="#375955" stroke-width="3" stroke-linecap="round"/>
       <g data-scale></g>
       <g data-plunger pointer-events="none">
-        <rect x="2" y="61" width="41" height="16" rx="2" fill="#b9c8c4" stroke="#375955"/>
-        <rect x="42" y="54" width="7" height="30" rx="2" fill="#375955"/>
-        <rect y="45" width="7" height="38" rx="2" fill="#163532"/>
+        <rect x="503" y="45" width="7" height="38" rx="2" fill="#163532"/>
       </g>
-      <text x="309" y="34" text-anchor="middle">mL</text>
+      <text x="396" y="15" text-anchor="middle">mL</text>
     </svg>
     <div class="syringe-actions">
       <button type="button" class="button secondary" data-minus aria-label="Decrease by one mark">−</button>
