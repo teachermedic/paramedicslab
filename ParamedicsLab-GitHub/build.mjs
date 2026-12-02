@@ -15,6 +15,7 @@ import {studyLevels,levelsFor,levelGuides,levelCases} from './src/level-content.
 import {assessments as tests,assessmentAliases} from './src/assessments.mjs';
 import {expandFeaturedCases} from './src/featured-cases.mjs';
 import {buildSiteInformation} from './src/site-information.mjs';
+import {syringePractice} from './src/syringe-practice.mjs';
 import {articleMetadata} from './src/article-metadata.mjs';
 
 const guides = [...foundations, ...expandedGuides, ...levelGuides];
@@ -250,6 +251,7 @@ await page(studySkills.url,'EMS Study Skills and Exam Prep Strategies',studySkil
   +'<section class="article-section"><h2>Put your study plan to work</h2><p>Pick one topic you keep missing. Explain it from memory, work a case, and check the reasoning behind your answer.</p><ul class="study-list"><li><a href="'+paths.tests+'">Choose an EMS practice test</a></li><li><a href="'+paths.scenarios+'">Apply what you studied in Case Lab</a></li><li><a href="'+paths.posts+'">Browse all posts</a></li></ul></section></div>');
 const renderStudyAnswer = (prompt,answer,prose)=>'<details class="guide-reveal"><summary>'+escape(prompt)+'</summary><p>'+prose(answer)+'</p></details>';
 const renderPostBlock = {
+  syringePractice:()=>syringePractice,
   reveal:(block,prose)=>renderStudyAnswer(block.prompt,block.answer,prose),
   paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
   heading:block=>'<h2>'+escape(block.text)+'</h2>',
@@ -273,7 +275,8 @@ for(const post of posts){
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
   const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
   const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
-  await page(url,post.title,post.summary,body);
+  const script = post.blocks.some(block=>block.type==='syringePractice') ? 'syringe-practice.js' : '';
+  await page(url,post.title,post.summary,body,{script});
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
   const links = chapters.map(([title],index) => ['section-'+(index+1),title]);
@@ -403,7 +406,7 @@ await page('/search/','Search','Search ParamedicsLab’s EMT study guides, pract
 await page('/about/','About ParamedicsLab and Eric McCullough','Meet Eric McCullough, Paramedic, M.Ed., and learn about the EMS education resources on ParamedicsLab.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section" id="eric-mccullough"><h2>'+escape(authorName)+'</h2><p>I’ve spent 23 years in EMS and have taught at all levels for 15 years. I currently work as an EMS instructor, preceptor, and field paramedic.</p></section><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
 await buildSiteInformation({page,heading,educatorsURL:educatorsEnabled ? educatorsURL : null});
 await mkdir('dist/assets',{recursive:true});
-for(const file of ['site.css','player.js','order-practice.js','bank-player.js','ecg-lab.js','stroke-exam.js','search.js','header-search.js','mark.svg','ambulance-training.webp','ambulance-training-640.webp']) await copyFile('src/'+file,'dist/assets/'+file);
+for(const file of ['site.css','syringe-practice.js','player.js','order-practice.js','bank-player.js','ecg-lab.js','stroke-exam.js','search.js','header-search.js','mark.svg','ambulance-training.webp','ambulance-training-640.webp']) await copyFile('src/'+file,'dist/assets/'+file);
 const postImages=new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='image').map(block=>block.file)));
 postImages.delete('ambulance-training.webp');
 if(postImages.size){
