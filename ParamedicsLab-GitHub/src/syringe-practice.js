@@ -1,0 +1,143 @@
+const syringes = [
+  { size: 1, capacity: 100, step: 1, labeledEvery: 10 },
+  { size: 3, capacity: 300, step: 10, labeledEvery: 50 },
+  { size: 10, capacity: 1000, step: 20, labeledEvery: 100 }
+];
+
+// Doses and concentrations use the units printed on the simulated label.
+const problems = [
+  { dose: 4, concentration: 10, unit: 'mg' },
+  { dose: 85, concentration: 50, unit: 'mcg' },
+  { dose: 32, concentration: 5, unit: 'mg' },
+  { dose: 37, concentration: 100, unit: 'mg' },
+  { dose: 60, concentration: 25, unit: 'mcg' },
+  { dose: 100, concentration: 12.5, unit: 'mg' }
+];
+
+const start = 33;
+const length = 246;
+const volume = hundredths => (hundredths / 100).toFixed(2).replace(/\.?0+$/, '');
+const fits = (syringe, amount) => amount <= syringe.capacity && amount % syringe.step === 0;
+
+const lab = document.querySelector('#draw-up-the-dose');
+if (lab) {
+  const find = selector => lab.querySelector(selector);
+  const svg = find('svg');
+  const readout = find('output');
+  const feedback = find('[role="status"]');
+  const check = find('[data-check]');
+  const next = find('[data-next]');
+  const guided = find('[data-guided]');
+  let index = 0;
+  let selected = 0;
+  let drawn = 0;
+  let dragging = false;
+  let locked = false;
+
+  function drawScale() {
+    const { capacity, step, labeledEvery } = syringes[selected];
+    const marks = [];
+    for (let amount = 0; amount <= capacity; amount += step) {
+      const x = start + amount / capacity * length;
+      const labeled = amount % labeledEvery === 0;
+      const middle = amount % (labeledEvery / 2) === 0;
+      marks.push('<path d="M'+x+' 43v'+(labeled ? 15 : middle ? 11 : 7)+'"/>');
+      if (labeled) marks.push('<text x="'+x+'" y="34">'+volume(amount)+'</text>');
+    }
+    find('[data-scale]').innerHTML = marks.join('');
+    svg.setAttribute('aria-valuemax', capacity / 100);
+  }
+
+  function move(amount) {
+    const { capacity, step } = syringes[selected];
+    drawn = Math.max(0, Math.min(capacity, Math.round(amount / step) * step));
+    const width = drawn / capacity * length;
+    find('[data-fluid]').setAttribute('width', width);
+    find('[data-plunger]').setAttribute('transform', 'translate('+(start + width)+',0)');
+    svg.setAttribute('aria-valuenow', volume(drawn));
+    readout.value = volume(drawn)+' mL drawn';
+    readout.hidden = !guided.checked && !locked;
+    find('[data-minus]').disabled = locked || drawn === 0;
+    find('[data-plus]').disabled = locked || drawn === capacity;
+    check.disabled = locked || drawn === 0;
+  }
+
+  function loadProblem() {
+    const { dose, concentration, unit } = problems[index];
+    find('[data-progress]').textContent = 'Exercise '+(index + 1)+' of '+problems.length;
+    find('[data-order]').textContent = dose+' '+unit;
+    find('[data-label]').textContent = concentration+' '+unit+'/mL';
+    selected = 0;
+    locked = false;
+    lab.querySelectorAll('input[name="syringe-size"]').forEach((radio, i) => {
+      radio.checked = i === 0;
+      radio.disabled = false;
+    });
+    svg.removeAttribute('aria-disabled');
+    feedback.textContent = '';
+    next.hidden = true;
+    drawScale();
+    move(0);
+  }
+
+  function moveToPointer(event) {
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    move((point.x - start) / length * syringes[selected].capacity);
+  }
+
+  lab.querySelectorAll('input[name="syringe-size"]').forEach((radio, i) => {
+    radio.addEventListener('change', () => {
+      selected = i;
+      drawScale();
+      move(0);
+    });
+  });
+  guided.addEventListener('change', () => move(drawn));
+  find('[data-minus]').addEventListener('click', () => move(drawn - syringes[selected].step));
+  find('[data-plus]').addEventListener('click', () => move(drawn + syringes[selected].step));
+  svg.addEventListener('pointerdown', event => {
+    if (locked || !event.isPrimary || event.button !== 0) return;
+    dragging = true;
+    svg.setPointerCapture(event.pointerId);
+    svg.focus();
+    moveToPointer(event);
+  });
+  svg.addEventListener('pointermove', event => {
+    if (dragging && event.isPrimary && !locked) moveToPointer(event);
+  });
+  svg.addEventListener('lostpointercapture', () => { dragging = false; });
+  svg.addEventListener('keydown', event => {
+    const { capacity, step } = syringes[selected];
+    const amounts = { ArrowLeft: drawn - step, ArrowDown: drawn - step,
+      ArrowRight: drawn + step, ArrowUp: drawn + step, Home: 0, End: capacity };
+    if (locked || !Object.hasOwn(amounts, event.key)) return;
+    event.preventDefault();
+    move(amounts[event.key]);
+  });
+  check.addEventListener('click', () => {
+    const { dose, concentration, unit } = problems[index];
+    const target = Math.round(dose / concentration * 100);
+    const best = syringes.find(syringe => fits(syringe, target));
+    const current = syringes[selected];
+    const result = drawn === target && current === best ? 'Correct. '
+      : 'You drew '+volume(drawn)+' mL with the '+current.size+' mL syringe. ';
+    const explanation = !fits(current, target) ? ' The selected scale cannot measure that exact volume.'
+      : current !== best ? ' Your scale can measure the dose. The '+best.size+' mL syringe is the smallest option that can.' : '';
+    feedback.textContent = result+dose+' '+unit+' ÷ '+concentration+' '+unit+'/mL = '+volume(target)+' mL. Use the '+best.size+' mL syringe for this exercise.'+explanation;
+    locked = true;
+    svg.setAttribute('aria-disabled', 'true');
+    lab.querySelectorAll('input[name="syringe-size"]').forEach(radio => { radio.disabled = true; });
+    move(drawn);
+    next.textContent = index === problems.length - 1 ? 'Start over' : 'Next exercise';
+    next.hidden = false;
+    next.focus();
+  });
+  next.addEventListener('click', () => {
+    index = (index + 1) % problems.length;
+    loadProblem();
+    find('input[name="syringe-size"]:checked').focus();
+  });
+
+  loadProblem();
+  find('[data-controls]').hidden = false;
+}

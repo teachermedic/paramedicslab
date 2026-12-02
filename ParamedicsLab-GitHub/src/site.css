@@ -271,3 +271,25 @@
 .hero-content .search-box button:hover { background: #dbeade; }
 [data-stroke-exam] { scroll-margin-top: 1rem; }
 .topic-next { padding: .7rem 0; }
+
+.syringe-practice { margin: 1.5rem 0; padding: clamp(.85rem, 3vw, 1.4rem); border: 1px solid var(--line); border-radius: .95rem; background: #f3f8f5; scroll-margin-top: 6rem; }
+.syringe-practice h2 { margin: 0 0 .5rem; }
+.syringe-practice [hidden] { display: none !important; }
+.syringe-progress, .syringe-hint { font-size: .9rem; color: var(--muted); }
+.syringe-progress { margin-top: 1rem; }
+.syringe-label { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; margin: .6rem 0 1rem; }
+.syringe-label div { padding: .65rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; }
+.syringe-label dt { font-size: .85rem; color: var(--muted); }
+.syringe-label dd { margin: .2rem 0 0; font-size: 1.1rem; font-weight: 700; }
+.syringe-options { min-width: 0; margin: 0 0 .7rem; padding: 0; border: 0; }
+.syringe-options legend { font-weight: 700; margin-bottom: .35rem; }
+.syringe-options label { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; padding: .3rem .45rem; }
+.syringe-practice svg { display: block; width: 100%; max-width: 37rem; margin: 0 auto; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.syringe-practice svg[aria-disabled="true"] { cursor: default; }
+.syringe-practice svg text { fill: #163532; font: 9px system-ui, sans-serif; }
+.syringe-practice [data-scale] text { text-anchor: middle; }
+.syringe-practice [data-scale] path { stroke: #375955; stroke-width: .7; }
+.syringe-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: .55rem 0; }
+.syringe-actions .button { min-width: 44px; min-height: 44px; }
+.syringe-actions .button:disabled { opacity: .5; cursor: default; }
+.syringe-feedback:not(:empty) { margin: .8rem 0; padding: .7rem; border-left: .2rem solid #375955; background: #fff; }

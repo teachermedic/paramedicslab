@@ -2,7 +2,7 @@
 const publicationDates = {
   '/posts/10-things-to-know-about-emt-school/': ['2026-11-28', '2026-11-28'],
   '/posts/anaphylaxis-emt-mini-lecture/': ['2026-11-28', '2026-12-01'],
-  '/posts/ems-medication-math/': ['2026-11-29', '2026-11-29'],
+  '/posts/ems-medication-math/': ['2026-11-29', '2026-12-02'],
   '/posts/testing-is-a-joke-until-it-isnt/': ['2026-11-29', '2026-11-29'],
   '/posts/the-acute-abdomen/': ['2026-11-29', '2026-11-29'],
   '/study-guides/aemt-airway-and-ventilation/': ['2026-11-27', '2026-11-29'],
