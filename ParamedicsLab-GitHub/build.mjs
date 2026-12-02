@@ -15,7 +15,7 @@ import {studyLevels,levelsFor,levelGuides,levelCases} from './src/level-content.
 import {assessments as tests,assessmentAliases} from './src/assessments.mjs';
 import {expandFeaturedCases} from './src/featured-cases.mjs';
 import {buildSiteInformation} from './src/site-information.mjs';
-import {syringePractice} from './src/syringe-practice.mjs';
+import {renderSyringePractice} from './src/syringe-practice.mjs';
 import {articleMetadata} from './src/article-metadata.mjs';
 
 const guides = [...foundations, ...expandedGuides, ...levelGuides];
@@ -101,7 +101,7 @@ const written = [];
 async function page(url,title,description,main,{index=true,script='',data}={}){
   const pageTitle = title+' | ParamedicsLab';
   const canonical = origin+url;
-  const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(pageTitle)+'</title><meta name="description" content="'+escape(description)+'">'+(url==='/'?'<meta name="google-site-verification" content="09lUS3NGnhi35aEfpvOTt8iG1oTpZqgXtlqPTJVdM9I">':'')+'<meta name="theme-color" content="#f8f9f3"><link rel="canonical" href="'+escape(canonical)+'">'+(!index?'<meta name="robots" content="noindex,follow">':'')+'<meta property="og:title" content="'+escape(pageTitle)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+escape(canonical)+'"><meta property="og:image" content="'+origin+'/assets/ambulance-training.webp"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><a href="#main" class="skip">Skip to content</a><header class="site-header"><div class="wrap nav-row">'+logo+'<nav class="main-nav" aria-label="Main navigation">'+nav(url)+'</nav>'+headerActions+'</div></header>'+searchDialog+'<main id="main">'+main+'</main><footer class="site-footer"><div class="wrap footer-grid"><div>'+logo+'<p>Study resources for EMS learners.</p></div><nav aria-label="Footer navigation">'+footerItems.map(([href,label])=>'<a href="'+href+'">'+escape(label)+'</a>').join('')+'</nav><p class="fine-print footer-disclaimer"><strong>Medical disclaimer.</strong> ParamedicsLab is for educational purposes only. Its content is not medical advice. For patient care, follow your local protocols, scope of practice, and medical direction.</p></div></footer>'+(data!==undefined?'<script type="application/json" id="page-data">'+dataJson(data)+'</script>':'')+(script?'<script type="module" src="/assets/'+script+'"></script>':'')+'<script type="module" src="/assets/header-search.js"></script></body></html>';
+  const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(pageTitle)+'</title><meta name="description" content="'+escape(description)+'">'+(url==='/'?'<meta name="google-site-verification" content="09lUS3NGnhi35aEfpvOTt8iG1oTpZqgXtlqPTJVdM9I">':'')+'<meta name="theme-color" content="#f8f9f3"><link rel="canonical" href="'+escape(canonical)+'">'+(!index?'<meta name="robots" content="noindex,follow">':'')+'<meta property="og:title" content="'+escape(pageTitle)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+escape(canonical)+'"><meta property="og:image" content="'+origin+'/assets/ambulance-training.webp"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><a href="#main" class="skip">Skip to content</a><header class="site-header"><div class="wrap nav-row">'+logo+'<nav class="main-nav" aria-label="Main navigation">'+nav(url)+'</nav>'+headerActions+'</div></header>'+searchDialog+'<main id="main">'+main+'</main><footer class="site-footer"><div class="wrap footer-grid"><div>'+logo+'<p>Study resources for EMS learners.</p></div><nav aria-label="Footer navigation">'+footerItems.map(([href,label])=>'<a href="'+href+'">'+escape(label)+'</a>').join('')+'</nav><p class="fine-print footer-disclaimer"><strong>Medical disclaimer.</strong> ParamedicsLab is for educational purposes only. Its content is not medical advice. For patient care, follow your local protocols, scope of practice, and medical direction.</p></div></footer>'+(data!==undefined?'<script type="application/json" id="page-data">'+dataJson(data)+'</script>':'')+(script?'<script type="module" src="/assets/'+script+'"></script>':'')+(main.includes(' data-syringe-practice="')?'<script type="module" src="/assets/syringe-practice.js"></script>':'')+'<script type="module" src="/assets/header-search.js"></script></body></html>';
   const dir = join('dist',url.slice(1));
   await mkdir(dir,{recursive:true});
   await writeFile(join(dir,'index.html'),document);
@@ -251,7 +251,7 @@ await page(studySkills.url,'EMS Study Skills and Exam Prep Strategies',studySkil
   +'<section class="article-section"><h2>Put your study plan to work</h2><p>Pick one topic you keep missing. Explain it from memory, work a case, and check the reasoning behind your answer.</p><ul class="study-list"><li><a href="'+paths.tests+'">Choose an EMS practice test</a></li><li><a href="'+paths.scenarios+'">Apply what you studied in Case Lab</a></li><li><a href="'+paths.posts+'">Browse all posts</a></li></ul></section></div>');
 const renderStudyAnswer = (prompt,answer,prose)=>'<details class="guide-reveal"><summary>'+escape(prompt)+'</summary><p>'+prose(answer)+'</p></details>';
 const renderPostBlock = {
-  syringePractice:()=>syringePractice,
+  syringePractice:block=>renderSyringePractice(block,escape),
   reveal:(block,prose)=>renderStudyAnswer(block.prompt,block.answer,prose),
   paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
   heading:block=>'<h2>'+escape(block.text)+'</h2>',
@@ -275,8 +275,7 @@ for(const post of posts){
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
   const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
   const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
-  const script = post.blocks.some(block=>block.type==='syringePractice') ? 'syringe-practice.js' : '';
-  await page(url,post.title,post.summary,body,{script});
+  await page(url,post.title,post.summary,body);
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
   const links = chapters.map(([title],index) => ['section-'+(index+1),title]);
@@ -287,6 +286,7 @@ function guideContents(chapters, details, hasTrails, hasRecall){
 }
 const guideImages = new Set();
 const renderGuideBlock = {
+  syringePractice:block=>renderSyringePractice(block,escape),
   p: (text,prose)=>'<p>'+prose(text)+'</p>',
   reference: ([href,label])=>'<p><small>Source · <a href="'+escape(href)+'">'+escape(label)+'</a></small></p>',
   h3: (text,prose)=>'<h3>'+prose(text)+'</h3>',

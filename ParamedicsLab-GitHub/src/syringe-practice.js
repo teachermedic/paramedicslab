@@ -4,23 +4,13 @@ const syringes = [
   { size: 10, capacity: 1000, step: 20, labeledEvery: 100 }
 ];
 
-// Doses and concentrations use the units printed on the simulated label.
-const problems = [
-  { dose: 4, concentration: 10, unit: 'mg' },
-  { dose: 85, concentration: 50, unit: 'mcg' },
-  { dose: 32, concentration: 5, unit: 'mg' },
-  { dose: 37, concentration: 100, unit: 'mg' },
-  { dose: 60, concentration: 25, unit: 'mcg' },
-  { dose: 100, concentration: 12.5, unit: 'mg' }
-];
-
 const tip = 510;
 const length = 226;
 const volume = hundredths => (hundredths / 100).toFixed(2).replace(/\.?0+$/, '');
 const fits = (syringe, amount) => amount <= syringe.capacity && amount % syringe.step === 0;
 
-const lab = document.querySelector('#draw-up-the-dose');
-if (lab) {
+function mountSyringePractice(lab) {
+  const problems = JSON.parse(lab.dataset.syringePractice);
   const find = selector => lab.querySelector(selector);
   const svg = find('svg');
   const readout = find('output');
@@ -66,13 +56,13 @@ if (lab) {
   }
 
   function loadProblem() {
-    const { dose, concentration, unit } = problems[index];
-    find('[data-progress]').textContent = 'Exercise '+(index + 1)+' of '+problems.length;
-    find('[data-order]').textContent = dose+' '+unit;
+    const { dose, concentration, unit, route } = problems[index];
+    find('[data-progress]').textContent = problems.length > 1 ? 'Exercise '+(index + 1)+' of '+problems.length : '';
+    find('[data-order]').textContent = dose+' '+unit+(route ? ' '+route : '');
     find('[data-label]').textContent = concentration+' '+unit+'/mL';
     selected = 0;
     locked = false;
-    lab.querySelectorAll('input[name="syringe-size"]').forEach((radio, i) => {
+    lab.querySelectorAll('input[type="radio"]').forEach((radio, i) => {
       radio.checked = i === 0;
       radio.disabled = false;
     });
@@ -87,7 +77,7 @@ if (lab) {
     return new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
   }
 
-  lab.querySelectorAll('input[name="syringe-size"]').forEach((radio, i) => {
+  lab.querySelectorAll('input[type="radio"]').forEach((radio, i) => {
     radio.addEventListener('change', () => {
       selected = i;
       drawScale();
@@ -129,18 +119,31 @@ if (lab) {
     feedback.textContent = result+dose+' '+unit+' ÷ '+concentration+' '+unit+'/mL = '+volume(target)+' mL. Use the '+best.size+' mL syringe for this exercise.'+explanation;
     locked = true;
     svg.setAttribute('aria-disabled', 'true');
-    lab.querySelectorAll('input[name="syringe-size"]').forEach(radio => { radio.disabled = true; });
+    lab.querySelectorAll('input[type="radio"]').forEach(radio => { radio.disabled = true; });
     move(drawn);
-    next.textContent = index === problems.length - 1 ? 'Start over' : 'Next exercise';
+    next.textContent = index === problems.length - 1 ? (problems.length === 1 ? 'Try again' : 'Start over') : 'Next exercise';
     next.hidden = false;
     next.focus();
   });
   next.addEventListener('click', () => {
     index = (index + 1) % problems.length;
     loadProblem();
-    find('input[name="syringe-size"]:checked').focus();
+    find('input[type="radio"]:checked').focus();
   });
 
   loadProblem();
   find('[data-controls]').hidden = false;
+}
+
+for (const lab of document.querySelectorAll('[data-syringe-practice]')) {
+  if (lab.tagName === 'DETAILS' && !lab.open) {
+    function mountOnOpen() {
+      if (!lab.open) return;
+      lab.removeEventListener('toggle', mountOnOpen);
+      mountSyringePractice(lab);
+    }
+    lab.addEventListener('toggle', mountOnOpen);
+  } else {
+    mountSyringePractice(lab);
+  }
 }

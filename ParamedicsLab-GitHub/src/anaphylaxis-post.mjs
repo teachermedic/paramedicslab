@@ -36,6 +36,7 @@ export const anaphylaxisPost = {
       'EpiPen Jr delivers 0.15 mg and is labeled for patients weighing 15 kg to less than 30 kg. For patients below 15 kg, follow your protocol and the labeling of the device available to you.',
       'The older labels 1:1,000 and 1:10,000 mean 1 mg/mL and 0.1 mg/mL, respectively. The first is ten times as concentrated. Read the concentration in mg/mL and confirm the intended route before preparing or administering a dose.'
     ]},
+    {type:'syringePractice',exercise:'epinephrine'},
     {type:'link', href:'/posts/ems-medication-math/', label:'Practice converting doses and concentrations to mL'},
     {type:'heading', text:'Review the graphic and test your reasoning'},
     {type:'paragraph', text:'When reading the graphic, treat the handwritten 0.3 mg and 0.15 mg amounts as examples of fixed auto-injector doses. Use the weight ranges and protocol notes above to interpret them.'},

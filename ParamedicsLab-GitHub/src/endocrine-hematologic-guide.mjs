@@ -62,6 +62,7 @@ export const endocrineHematologicGuide = {
       ['p', 'Glucagon raises glucose by prompting the liver to release stored glucose. Its effect can be limited when liver glycogen is depleted, such as after prolonged fasting. Nausea and vomiting can occur. Keep managing the airway and reassessing while arranging definitive care.'],
       ['p', 'For adults, one labeled emergency kit gives 1 mg of reconstituted glucagon intramuscularly or subcutaneously, while Baqsimi is a single prefilled 3 mg dose given intranasally. These are formulation examples. Use the approved product, route, and dose for your protocol and age group. Product labels also address contraindications such as pheochromocytoma, insulinoma, and known hypersensitivity.'],
       ['reveal', ['Why can a patient with an empty glucose reserve respond poorly to glucagon?', 'Glucagon depends on a liver supply it can mobilize. IV dextrose supplies glucose directly, which matters if glycogen is depleted and IV treatment is feasible and authorized.']],
+      ['syringePractice', { exercise:'glucagon' }],
       ['reference', injectableGlucagon],
       ['reference', nasalGlucagon]
     ]],
