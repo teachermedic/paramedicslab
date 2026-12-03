@@ -295,3 +295,6 @@
 .syringe-feedback:not(:empty) { margin: .8rem 0; padding: .7rem; border-left: .2rem solid #375955; background: #fff; }
 .syringe-practice > summary { cursor: pointer; font-weight: 700; }
 .syringe-practice > summary + p { margin-top: .75rem; }
+.syringe-custom label { display: grid; gap: .25rem; min-width: 0; font-weight: 600; }
+.syringe-custom input, .syringe-custom select { width: 100%; padding: .5rem; min-height: 44px; }
+.syringe-custom [data-setup-feedback]:not(:empty) { margin: .8rem 0; padding: .7rem; border-left: .2rem solid #375955; background: #fff; }

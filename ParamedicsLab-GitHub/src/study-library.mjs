@@ -1,3 +1,4 @@
+import {renderSyringePractice} from './syringe-practice.mjs';
 import {readFile} from 'node:fs/promises';
 import {studyLevels, scopeModel} from './level-content.mjs';
 import {ecgLabURL, ecgLabTitle, ecgLabDescription} from './ecg-lab-content.mjs';
@@ -13,6 +14,8 @@ export const findingHub = '/case-lab/change-one-finding/';
 export const orderHub = '/case-lab/what-comes-first/';
 export const trailURL = slug => trailHub + slug + '/';
 const quickURL = studyTools + 'quick-study/';
+const drawDoseURL = studyTools + 'draw-a-dose/';
+const drawDoseDescription = 'Enter a simulated order and vial label, then practice or demonstrate measuring the dose.';
 const termsURL = studyTools + 'terminology/';
 const specialistLevels = [...studyLevels, {id:'ccp', title:'Critical Care Paramedic'}];
 const sourceLevel = {EMT:'emt', AEMT:'aemt', Paramedic:'paramedic', CCP:'ccp'};
@@ -42,6 +45,7 @@ const tools = [
   record(findingHub, 'Change One Finding', 'Compare two versions of the same call and decide whether the new finding changes care.', 'Case collection'),
   record(orderHub, 'What Comes First?', 'Arrange clinical priorities and identify actions your crew can perform in parallel.', 'Case collection'),
   record(quickURL, 'Quick Study', 'Work a short, level-specific set of questions with immediate explanations.', 'Practice collection'),
+  record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL'),
   record(termsURL, 'EMS Terminology Flashcards', 'Practice word roots, prefixes, suffixes, and their meanings.', 'Flashcard deck')
 ];
 
@@ -81,6 +85,11 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
 
   await page(studyTools,'EMS Study Tools','Short practice sets, flashcards, and clinical reasoning exercises.',
     wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
+  await page(drawDoseURL,'Draw a Dose | EMS Syringe Practice',drawDoseDescription,
+    column(intro(toolsIndex,'Draw a Dose',drawDoseDescription)
+      +renderSyringePractice({custom:true,id:'draw-a-dose'},escape)
+      +p('Classroom simulation for practicing volume calculations and reading syringe graduations.')
+      +link('/posts/ems-medication-math/','Review Medication Math')));
   const trailGroups = [...new Set(trails.map(trail => trail.group))];
   await page(trailHub,'EMS Connection Trails','Follow physiology from cell function to EMS assessment and care.',
     wide(intro(guideIndex,'Connection Trails','Start with a mechanism, follow it to the patient’s findings, then explain what you would assess or do.')

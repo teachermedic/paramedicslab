@@ -20,17 +20,29 @@ const generalPractice = [
   { dose: 100, concentration: 12.5, unit: 'mg' }
 ];
 
-export function renderSyringePractice({ exercise, id = exercise ?? 'draw-up-the-dose' } = {}, escape) {
+export function renderSyringePractice({ exercise, custom = false, id = exercise ?? 'draw-up-the-dose' } = {}, escape) {
   const problem = exercise ? medicationExercises[exercise] : null;
   if (exercise && !problem) throw new Error('Unknown syringe exercise: '+exercise);
   const problems = problem ? [problem] : generalPractice;
   const attrs = 'id="'+escape(id)+'" class="syringe-practice" data-syringe-practice="'+escape(JSON.stringify(problems))+'"';
-  const heading = problem ? '<summary>'+escape(problem.title)+'</summary>' : '<h2>Draw Up the Dose</h2>';
+  const heading = custom ? '' : problem ? '<summary>'+escape(problem.title)+'</summary>' : '<h2>Draw Up the Dose</h2>';
   const tag = problem ? 'details' : 'section';
   return `<${tag} ${attrs}>
   ${heading}
   <p>Calculate the volume from the simulated order and label. Choose the smallest syringe here that can measure it exactly, then line up the tip-side edge of the black stopper with your answer.</p>
   <noscript><p>Enable JavaScript to use the syringe practice.</p></noscript>
+  ${custom ? `<form class="syringe-custom" data-custom hidden>
+    <div class="syringe-label">
+      <label>Ordered dose <input name="dose" value="4" inputmode="decimal" maxlength="24" required></label>
+      <label>Dose unit <select name="doseUnit"><option>mg</option><option>mcg</option><option>g</option></select></label>
+      <label>Amount on vial label <input name="amount" value="20" inputmode="decimal" maxlength="24" required></label>
+      <label>Vial amount unit <select name="labelUnit"><option>mg</option><option>mcg</option><option>g</option></select></label>
+      <label>Volume on vial label (mL) <input name="labelVolume" value="2" inputmode="decimal" maxlength="24" required></label>
+      <label>Mode <select name="mode"><option value="practice">Practice</option><option value="demonstrate">Demonstrate</option></select></label>
+    </div>
+    <button class="button primary" type="submit">Set up syringe</button>
+    <p data-setup-feedback role="status"></p>
+  </form>` : ''}
   <div data-controls hidden>
     <p class="syringe-progress" data-progress${problem ? ' hidden' : ''}></p>
     <dl class="syringe-label"><div><dt>Simulated order</dt><dd data-order></dd></div><div><dt>Vial concentration</dt><dd data-label></dd></div></dl>

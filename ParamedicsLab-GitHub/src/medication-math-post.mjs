@@ -19,6 +19,7 @@ export const medicationMathPost = {
     {type:'heading',text:'3. Convert the dose to mL using the concentration'},
     {type:'paragraph',text:'Volume to draw up = ordered dose ÷ concentration. Match the mass units first: divide mg by mg/mL, or mcg by mcg/mL. If the label gives an amount in the whole vial, divide that amount by the vial’s volume to get the concentration per mL.'},
     {type:'syringePractice'},
+    {type:'link',href:'/study-tools/draw-a-dose/',label:'Try Draw a Dose with your own practice order'},
     {type:'subheading',text:'Epinephrine for anaphylaxis: 0.3 mg IM'},
     {type:'paragraph',text:'The order is 0.3 mg IM. Your 1 mL vial is labeled 1 mg/mL, historically written 1:1,000. The whole vial contains 1 mg. Calculate 0.3 mg ÷ 1 mg/mL = 0.3 mL. The prescribed dose is in 0.3 mL of solution from that vial. The anaphylaxis mini-lecture covers the clinical context.'},
     {type:'syringePractice',exercise:'epinephrine'},
