@@ -286,6 +286,14 @@ function guideContents(chapters, details, hasTrails, hasRecall){
 }
 const guideImages = new Set();
 const renderGuideBlock = {
+  video: ({id,title,creator,watchFor})=>{
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('Invalid YouTube video ID: '+id);
+    const watch = 'https://www.youtube.com/watch?v='+id;
+    return '<figure class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/'+id
+      +'" title="'+escape(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+      +'<figcaption><a href="'+watch+'">'+escape(title)+' on YouTube</a> · '+escape(creator)
+      +'. '+escape(watchFor)+'</figcaption></figure>';
+  },
   syringePractice:block=>renderSyringePractice(block,escape),
   p: (text,prose)=>'<p>'+prose(text)+'</p>',
   reference: ([href,label])=>'<p><small>Source · <a href="'+escape(href)+'">'+escape(label)+'</a></small></p>',
