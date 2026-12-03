@@ -5,7 +5,7 @@ const publicationDates = {
   '/posts/ems-medication-math/': ['2026-11-29', '2026-12-02'],
   '/posts/testing-is-a-joke-until-it-isnt/': ['2026-11-29', '2026-11-29'],
   '/posts/the-acute-abdomen/': ['2026-11-29', '2026-11-29'],
-  '/study-guides/aemt-airway-and-ventilation/': ['2026-11-27', '2026-11-29'],
+  '/study-guides/aemt-airway-and-ventilation/': ['2026-11-27', '2026-12-03'],
   '/study-guides/aha-acls-review/': ['2026-11-27', '2026-12-02'],
   '/study-guides/aha-bls-review/': ['2026-11-27', '2026-11-28'],
   '/study-guides/aha-pals-review/': ['2026-11-27', '2026-12-02'],
