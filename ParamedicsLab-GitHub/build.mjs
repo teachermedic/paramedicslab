@@ -6,7 +6,7 @@ import {topics, tracks, expandedGuides, expandedScenarios} from './src/expanded-
 import {guideDetails} from './src/guide-details.mjs';
 import {guideDepth} from './src/guide-depth.mjs';
 import {banksURL,bankSearch,buildPracticeBanks} from './src/practice-banks.mjs';
-import {buildStudyLibrary, studyLibrarySearch, studyTools, trailHub, trailURL, trailsForGuide, findingHub, orderHub} from './src/study-library.mjs';
+import {buildStudyLibrary, studyLibrarySearch, studyTools, labURL, trailHub, trailURL, trailsForGuide, findingHub, orderHub} from './src/study-library.mjs';
 import {posts} from './src/posts.mjs';
 import {buildECGLab, ecgLabURL} from './src/ecg-lab-content.mjs';
 import {createKeywordLinker} from './src/keyword-links.mjs';
@@ -77,7 +77,7 @@ const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const logo = '<a class="brand" href="/" aria-label="ParamedicsLab home"><span class="brand-mark">'+icon('pulse')+'</span><span>Paramedics<span class="brand-lab">Lab</span></span></a>';
 const educatorsEnabled = false;
 const educatorsURL = '/for-educators/';
-const navItems = [[paths.tests,'Practice Tests'],[paths.guides,'Study Guides'],[paths.scenarios,'Cases & Simulations'],[studyTools,'Study Tools'],[paths.posts,'Posts']];
+const navItems = [[paths.tests,'Practice Tests'],[paths.guides,'Study Guides'],[paths.scenarios,'Cases & Simulations'],[studyTools,'Study Tools'],[labURL,'The Lab'],[paths.posts,'Posts']];
 if (educatorsEnabled) navItems.push([educatorsURL,'For Educators']);
 const footerItems = [...navItems,[paths.resuscitation,'Resuscitation'],[studySkills.url,studySkills.title],['/about/','About'],['/contact/','Contact & Corrections'],['/privacy/','Privacy']];
 const active = (href,url) => href==='/' ? url===href : url.startsWith(href) || (href===paths.tests && url==='/emt-practice-test/');
