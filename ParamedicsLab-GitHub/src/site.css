@@ -308,3 +308,25 @@
 .syringe-demonstration .syringe-options, .syringe-demonstration .syringe-hint,
 .syringe-demonstration [data-minus], .syringe-demonstration [data-plus],
 .syringe-demonstration label:has([data-guided]), .syringe-demonstration [data-check] { display: none; }
+
+.stemi-lab { padding: clamp(.8rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: .85rem; background: #fff; }
+.stemi-lab > p { margin: .6rem 0; }
+.stemi-paper { overflow-x: auto; border: 1px solid #ddacae; border-radius: .4rem; }
+.stemi-paper svg { display: block; width: 100%; min-width: 820px; }
+.stemi-paper text { font: 14px system-ui, sans-serif; fill: #372023; pointer-events: none; }
+.stemi-wave { fill: none; stroke: #231e20; stroke-width: 1.45; stroke-linejoin: round; pointer-events: none; }
+.stemi-paper [data-lead-panel] { fill: transparent; cursor: pointer; }
+.stemi-paper .stemi-selected { fill: #bbe6df; fill-opacity: .65; stroke: #087565; stroke-width: 2; }
+.stemi-paper .stemi-key { fill: #b9e4b4; fill-opacity: .7; stroke: #267348; stroke-width: 2; }
+.stemi-leads { border: 0; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.stemi-leads legend { font-weight: 700; margin-bottom: .45rem; }
+.stemi-leads label { display: inline-flex; align-items: center; gap: .25rem; min-height: 42px; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: .4rem; }
+.stemi-leads [data-key-lead] { background: #e7f5ed; border-color: #267348; }
+.stemi-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.stemi-actions label { display: grid; gap: .25rem; font-weight: 600; }
+.stemi-actions select { min-height: 44px; padding: .4rem; max-width: 100%; }
+.stemi-actions [hidden] { display: none; }
+[data-stemi-result]:not(:empty) { margin-top: 1rem; padding: .7rem; background: #eff7f4; border-left: .2rem solid #267348; }
+.stemi-recording { margin: 1rem 0 .5rem; }
+.stemi-recording img { display: block; max-width: 100%; height: auto; }
+.stemi-recording figcaption { margin-top: .5rem; }
