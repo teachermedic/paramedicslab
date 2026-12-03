@@ -9,8 +9,41 @@ const length = 226;
 const volume = hundredths => (hundredths / 100).toFixed(2).replace(/\.?0+$/, '');
 const fits = (syringe, amount) => amount <= syringe.capacity && amount % syringe.step === 0;
 
+// Convert decimal strings to exact fractions so a volume between marks never snaps into a solution.
+function decimal(value) {
+  const normalized = value.trim();
+  if (!/^\d+(?:\.\d*)?$|^\.\d+$/.test(normalized)) return null;
+  const [whole, fraction = ''] = normalized.split('.');
+  const numerator = BigInt(whole + fraction);
+  return numerator > 0n ? [numerator, 10n ** BigInt(fraction.length)] : null;
+}
+
+function customProblem(fields) {
+  const dose = decimal(fields.dose.value);
+  const amount = decimal(fields.amount.value);
+  const liquid = decimal(fields.labelVolume.value);
+  if (!dose || !amount || !liquid) return null;
+  const grams = { g: 1000000n, mg: 1000n, mcg: 1n };
+  const [dn, dd] = dose, [an, ad] = amount, [ln, ld] = liquid;
+  const unit = fields.doseUnit.value;
+  const labelUnit = fields.labelUnit.value;
+  const n = dn * grams[unit] * ln * ad;
+  const d = dd * an * grams[labelUnit] * ld;
+  const hundredths = n * 100n;
+  const target = hundredths % d === 0n && n <= 10n * d ? Number(hundredths / d) : null;
+  const best = syringes.find(syringe => target !== null && fits(syringe, target));
+  const order = fields.dose.value.trim()+' '+unit;
+  const label = fields.amount.value.trim()+' '+labelUnit+' in '+fields.labelVolume.value.trim()+' mL';
+  const approx = Number(n) / Number(d);
+  const formula = 'Match the mass units, then multiply the ordered dose by the label volume and divide by the label amount. '
+    + order+' × ('+fields.labelVolume.value.trim()+' mL ÷ '+fields.amount.value.trim()+' '+labelUnit+') '+(target === null ? '≈ '+approx.toPrecision(8) : '= '+volume(target))+' mL.';
+  return { order, label, target, best, formula, exceeds: n > 10n * d };
+}
+
 function mountSyringePractice(lab) {
   const problems = JSON.parse(lab.dataset.syringePractice);
+  const custom = lab.querySelector('[data-custom]');
+  let activeProblem;
   const find = selector => lab.querySelector(selector);
   const svg = find('svg');
   const readout = find('output');
@@ -57,9 +90,11 @@ function mountSyringePractice(lab) {
 
   function loadProblem() {
     const { dose, concentration, unit, route } = problems[index];
+    const order = activeProblem?.order ?? (dose+' '+unit+(route ? ' '+route : ''));
+    const label = activeProblem?.label ?? concentration+' '+unit+'/mL';
     find('[data-progress]').textContent = problems.length > 1 ? 'Exercise '+(index + 1)+' of '+problems.length : '';
-    find('[data-order]').textContent = dose+' '+unit+(route ? ' '+route : '');
-    find('[data-label]').textContent = concentration+' '+unit+'/mL';
+    find('[data-order]').textContent = order;
+    find('[data-label]').textContent = label;
     selected = 0;
     locked = false;
     lab.querySelectorAll('input[type="radio"]').forEach((radio, i) => {
@@ -109,30 +144,75 @@ function mountSyringePractice(lab) {
   });
   check.addEventListener('click', () => {
     const { dose, concentration, unit } = problems[index];
-    const target = Math.round(dose / concentration * 100);
+    const target = activeProblem?.target ?? Math.round(dose / concentration * 100);
     const best = syringes.find(syringe => fits(syringe, target));
     const current = syringes[selected];
     const result = drawn === target && current === best ? 'Correct. '
       : 'You drew '+volume(drawn)+' mL with the '+current.size+' mL syringe. ';
     const explanation = !fits(current, target) ? ' The selected scale cannot measure that exact volume.'
       : current !== best ? ' Your scale can measure the dose. The '+best.size+' mL syringe is the smallest option that can.' : '';
-    feedback.textContent = result+dose+' '+unit+' ÷ '+concentration+' '+unit+'/mL = '+volume(target)+' mL. Use the '+best.size+' mL syringe for this exercise.'+explanation;
+    feedback.textContent = result+(activeProblem?.formula ?? (dose+' '+unit+' ÷ '+concentration+' '+unit+'/mL = '+volume(target)+' mL.'))+' Use the '+best.size+' mL syringe for this exercise.'+explanation;
     locked = true;
     svg.setAttribute('aria-disabled', 'true');
     lab.querySelectorAll('input[type="radio"]').forEach(radio => { radio.disabled = true; });
     move(drawn);
-    next.textContent = index === problems.length - 1 ? (problems.length === 1 ? 'Try again' : 'Start over') : 'Next exercise';
+    next.textContent = custom ? 'Try again' : index === problems.length - 1 ? (problems.length === 1 ? 'Try again' : 'Start over') : 'Next exercise';
     next.hidden = false;
     next.focus();
   });
   next.addEventListener('click', () => {
-    index = (index + 1) % problems.length;
+    if (!custom) index = (index + 1) % problems.length;
     loadProblem();
     find('input[type="radio"]:checked').focus();
   });
 
-  loadProblem();
-  find('[data-controls]').hidden = false;
+  const controls = find('[data-controls]');
+  if (!custom) {
+    loadProblem();
+    controls.hidden = false;
+    return;
+  }
+
+  const setupFeedback = find('[data-setup-feedback]');
+  custom.hidden = false;
+  custom.addEventListener('input', () => {
+    controls.hidden = true;
+    setupFeedback.textContent = '';
+  });
+  custom.addEventListener('submit', event => {
+    event.preventDefault();
+    controls.hidden = true;
+    activeProblem = customProblem(custom.elements);
+    if (!activeProblem) {
+      setupFeedback.textContent = 'Enter a positive decimal for each amount and the label volume.';
+      return;
+    }
+    if (!activeProblem.best) {
+      setupFeedback.textContent = activeProblem.formula+(activeProblem.exceeds
+        ? ' This exceeds the largest simulated syringe (10 mL).'
+        : ' None of these syringe scales has an exact mark for this volume.');
+      return;
+    }
+    setupFeedback.textContent = '';
+    guided.checked = false;
+    loadProblem();
+    controls.hidden = false;
+    if (custom.elements.mode.value === 'demonstrate') {
+      selected = syringes.indexOf(activeProblem.best);
+      lab.querySelectorAll('input[type="radio"]').forEach((radio, i) => {
+        radio.checked = i === selected;
+        radio.disabled = true;
+      });
+      locked = true;
+      guided.disabled = true;
+      svg.setAttribute('aria-disabled', 'true');
+      drawScale();
+      move(activeProblem.target);
+      setupFeedback.textContent = activeProblem.formula+' The '+activeProblem.best.size+' mL syringe is the smallest simulated syringe with an exact mark.';
+    } else {
+      guided.disabled = false;
+    }
+  });
 }
 
 for (const lab of document.querySelectorAll('[data-syringe-practice]')) {
