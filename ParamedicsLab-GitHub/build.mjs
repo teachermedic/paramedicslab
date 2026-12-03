@@ -77,9 +77,9 @@ const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const logo = '<a class="brand" href="/" aria-label="ParamedicsLab home"><span class="brand-mark">'+icon('pulse')+'</span><span>Paramedics<span class="brand-lab">Lab</span></span></a>';
 const educatorsEnabled = false;
 const educatorsURL = '/for-educators/';
-const navItems = [[paths.tests,'Practice Tests'],[paths.guides,'Study Guides'],[paths.scenarios,'Cases & Simulations'],[studyTools,'Study Tools']];
+const navItems = [[paths.tests,'Practice Tests'],[paths.guides,'Study Guides'],[paths.scenarios,'Cases & Simulations'],[studyTools,'Study Tools'],[paths.posts,'Posts']];
 if (educatorsEnabled) navItems.push([educatorsURL,'For Educators']);
-const footerItems = [...navItems,[paths.resuscitation,'Resuscitation'],[studySkills.url,studySkills.title],[paths.posts,'Posts'],['/about/','About'],['/contact/','Contact & Corrections'],['/privacy/','Privacy']];
+const footerItems = [...navItems,[paths.resuscitation,'Resuscitation'],[studySkills.url,studySkills.title],['/about/','About'],['/contact/','Contact & Corrections'],['/privacy/','Privacy']];
 const active = (href,url) => href==='/' ? url===href : url.startsWith(href) || (href===paths.tests && url==='/emt-practice-test/');
 const nav = url => navItems.map(([href,label])=>'<a href="'+href+'"'+(active(href,url)?' class="active" aria-current="page"':'')+'>'+escape(label)+'</a>').join('');
 const metaIcon = (name,label)=>'<span>'+icon(name)+escape(label)+'</span>';
