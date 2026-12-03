@@ -1,3 +1,4 @@
+import {stemiDescription,stemiMarkup,stemiTitle} from './stemi-localization.mjs';
 import {renderSyringePractice} from './syringe-practice.mjs';
 import {readFile} from 'node:fs/promises';
 import {studyLevels, scopeModel} from './level-content.mjs';
@@ -40,7 +41,8 @@ const relatedTrails = {
 };
 export const trailsForGuide = slug => (relatedTrails[slug] ?? []).map(id => trails.find(trail => trail.slug === id));
 
-const labActivities = [record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
+const stemiURL = labURL + 'stemi-localization/';
+const labActivities = [record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
@@ -93,6 +95,8 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
     wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)+cards(labActivities,2)));
+  await page(stemiURL,stemiTitle,stemiDescription,
+    wide(intro(labIndex,stemiTitle,stemiDescription)+stemiMarkup),{script:'stemi-localization.js'});
   await page(drawDoseURL,'Draw a Dose | EMS Syringe Practice',drawDoseDescription,
     column(intro(labIndex,'Draw a Dose',drawDoseDescription)
       +renderSyringePractice({custom:true,id:'draw-a-dose'},escape)

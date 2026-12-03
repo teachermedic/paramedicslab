@@ -1,3 +1,4 @@
+import {stemiAssets} from './src/stemi-localization.mjs';
 import {mkdir,writeFile,copyFile,readdir,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {guides as foundations, scenarios as foundationalCases, standards, guidelines, registry} from './src/content.mjs';
@@ -414,7 +415,7 @@ await page('/search/','Search','Search ParamedicsLab’s EMT study guides, pract
 await page('/about/','About ParamedicsLab and Eric McCullough','Meet Eric McCullough, Paramedic, M.Ed., and learn about the EMS education resources on ParamedicsLab.','<div class="wrap inner"><div class="quiz-column"><div class="page-heading"><h1>About ParamedicsLab</h1><p>EMS education for EMT, AEMT, and paramedic learners.</p></div><section class="article-section" id="eric-mccullough"><h2>'+escape(authorName)+'</h2><p>I’ve spent 23 years in EMS and have taught at all levels for 15 years. I currently work as an EMS instructor, preceptor, and field paramedic.</p></section><section class="article-section"><h2>How to use the library</h2><p>Start with a study guide, practice with feedback, and apply what you learned to a worked call. Instructors can share individual resources directly with a class.</p></section><section class="article-section"><h2>How the material is built</h2><p>Practice questions and fictional cases are original. Study guides link to educational standards and related sources so you can follow the reasoning.</p></section>'+sources([[registry,'National Registry examination content']])+'</div></div>');
 await buildSiteInformation({page,heading,educatorsURL:educatorsEnabled ? educatorsURL : null});
 await mkdir('dist/assets',{recursive:true});
-for(const file of ['site.css','syringe-practice.js','player.js','order-practice.js','bank-player.js','ecg-lab.js','stroke-exam.js','search.js','header-search.js','mark.svg','ambulance-training.webp','ambulance-training-640.webp']) await copyFile('src/'+file,'dist/assets/'+file);
+for(const file of ['site.css','stemi-localization.js','syringe-practice.js','player.js','order-practice.js','bank-player.js','ecg-lab.js','stroke-exam.js','search.js','header-search.js','mark.svg','ambulance-training.webp','ambulance-training-640.webp']) await copyFile('src/'+file,'dist/assets/'+file);
 const postImages=new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='image').map(block=>block.file)));
 postImages.delete('ambulance-training.webp');
 if(postImages.size){
@@ -426,7 +427,7 @@ if(postImages.size){
 }
 const postMedia = new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='audio'||block.type==='download').map(block=>block.file)));
 for (const file of postMedia) await copyFile(join('src/post-media',file),join('dist/assets',file));
-for (const file of guideImages) await copyFile(join('src/guide-images',file),join('dist/assets',file));
+for (const file of [...guideImages,...stemiAssets]) await copyFile(join('src/guide-images',file),join('dist/assets',file));
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+written.map(url=>'  <url><loc>'+escape(origin+url)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const redirects = await readFile('src/_redirects','utf8');
