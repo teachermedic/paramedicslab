@@ -302,3 +302,5 @@
 .guide-video { margin: 1rem 0 1.5rem; }
 .guide-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .65rem; background: #162625; }
 .guide-video figcaption { margin-top: .55rem; color: var(--muted); font-size: .925rem; }
+
+.syringe-feedback[data-correct] { background: #e7f5ed; border-left-color: #257043; color: #174d2f; }

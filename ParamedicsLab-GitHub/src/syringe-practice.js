@@ -47,9 +47,10 @@ function mountSyringePractice(lab) {
   const find = selector => lab.querySelector(selector);
   const svg = find('svg');
   const readout = find('output');
-  const feedback = find('[role="status"]');
+  const feedback = find('[data-dose-feedback]');
   const check = find('[data-check]');
   const next = find('[data-next]');
+  const retry = find('[data-retry]');
   const guided = find('[data-guided]');
   let index = 0;
   let selected = 0;
@@ -103,7 +104,9 @@ function mountSyringePractice(lab) {
     });
     svg.removeAttribute('aria-disabled');
     feedback.textContent = '';
+    feedback.removeAttribute('data-correct');
     next.hidden = true;
+    retry.hidden = true;
     drawScale();
     move(0);
   }
@@ -147,7 +150,9 @@ function mountSyringePractice(lab) {
     const target = activeProblem?.target ?? Math.round(dose / concentration * 100);
     const best = syringes.find(syringe => fits(syringe, target));
     const current = syringes[selected];
-    const result = drawn === target && current === best ? 'Correct. '
+    const correct = drawn === target && current === best;
+    feedback.toggleAttribute('data-correct', correct);
+    const result = correct ? 'Correct! '
       : 'You drew '+volume(drawn)+' mL with the '+current.size+' mL syringe. ';
     const explanation = !fits(current, target) ? ' The selected scale cannot measure that exact volume.'
       : current !== best ? ' Your scale can measure the dose. The '+best.size+' mL syringe is the smallest option that can.' : '';
@@ -156,14 +161,20 @@ function mountSyringePractice(lab) {
     svg.setAttribute('aria-disabled', 'true');
     lab.querySelectorAll('input[type="radio"]').forEach(radio => { radio.disabled = true; });
     move(drawn);
-    next.textContent = custom ? 'Try again' : index === problems.length - 1 ? (problems.length === 1 ? 'Try again' : 'Start over') : 'Next exercise';
-    next.hidden = false;
-    next.focus();
+    retry.textContent = correct ? 'Practice this dose again' : 'Try again';
+    retry.hidden = false;
+    next.textContent = index === problems.length - 1 ? 'Start over' : 'Next exercise';
+    next.hidden = custom || problems.length < 2;
+    feedback.focus();
   });
-  next.addEventListener('click', () => {
-    if (!custom) index = (index + 1) % problems.length;
+  function restartProblem() {
     loadProblem();
     find('input[type="radio"]:checked').focus();
+  }
+  retry.addEventListener('click', restartProblem);
+  next.addEventListener('click', () => {
+    index = (index + 1) % problems.length;
+    restartProblem();
   });
 
   const controls = find('[data-controls]');

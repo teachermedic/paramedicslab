@@ -73,11 +73,12 @@ export function renderSyringePractice({ exercise, custom = false, id = exercise 
       <label><input type="checkbox" data-guided> Show live mL</label>
       <output hidden></output>
     </div>
+    <p class="syringe-feedback" data-dose-feedback role="status" tabindex="-1"></p>
     <div class="syringe-actions">
       <button type="button" class="button primary" data-check>Check dose</button>
+      <button type="button" class="button secondary" data-retry hidden>Try again</button>
       <button type="button" class="button secondary" data-next hidden>Next exercise</button>
     </div>
-    <p class="syringe-feedback" role="status"></p>
   </div>
   <p class="syringe-hint">Simulated orders and scales for practice. Check the markings on the actual syringe in clinical use. <a href="https://www.ncbi.nlm.nih.gov/books/NBK593214/">Open RN syringe reference</a></p>
 </${tag}>`;
