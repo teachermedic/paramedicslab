@@ -304,3 +304,7 @@
 .guide-video figcaption { margin-top: .55rem; color: var(--muted); font-size: .925rem; }
 
 .syringe-feedback[data-correct] { background: #e7f5ed; border-left-color: #257043; color: #174d2f; }
+
+.syringe-demonstration .syringe-options, .syringe-demonstration .syringe-hint,
+.syringe-demonstration [data-minus], .syringe-demonstration [data-plus],
+.syringe-demonstration label:has([data-guided]), .syringe-demonstration [data-check] { display: none; }

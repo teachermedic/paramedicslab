@@ -38,9 +38,12 @@ export function renderSyringePractice({ exercise, custom = false, id = exercise 
       <label>Amount on vial label <input name="amount" value="20" inputmode="decimal" maxlength="24" required></label>
       <label>Vial amount unit <select name="labelUnit"><option>mg</option><option>mcg</option><option>g</option></select></label>
       <label>Volume on vial label (mL) <input name="labelVolume" value="2" inputmode="decimal" maxlength="24" required></label>
-      <label>Mode <select name="mode"><option value="practice">Practice</option><option value="demonstrate">Demonstrate</option></select></label>
     </div>
-    <button class="button primary" type="submit">Set up syringe</button>
+    <p>Practice starts with an empty syringe and hides the answer. Demonstrate shows the calculation and fills the syringe for you.</p>
+    <div class="syringe-actions">
+      <button class="button primary" type="submit" value="practice">Start practice</button>
+      <button class="button secondary" type="submit" value="demonstrate">Show worked example</button>
+    </div>
     <p data-setup-feedback role="status"></p>
   </form>` : ''}
   <div data-controls hidden>
