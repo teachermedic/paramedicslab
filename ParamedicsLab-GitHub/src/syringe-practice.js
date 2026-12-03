@@ -199,7 +199,7 @@ function mountSyringePractice(lab) {
       return;
     }
     if (!activeProblem.best) {
-      setupFeedback.textContent = activeProblem.formula+(activeProblem.exceeds
+      setupFeedback.textContent = 'Worked example. '+activeProblem.formula+(activeProblem.exceeds
         ? ' This exceeds the largest simulated syringe (10 mL).'
         : ' None of these syringe scales has an exact mark for this volume.');
       return;
@@ -208,7 +208,9 @@ function mountSyringePractice(lab) {
     guided.checked = false;
     loadProblem();
     controls.hidden = false;
-    if (custom.elements.mode.value === 'demonstrate') {
+    const demonstration = (event.submitter?.value ?? custom.elements.mode?.value) === 'demonstrate';
+    controls.classList.toggle('syringe-demonstration', demonstration);
+    if (demonstration) {
       selected = syringes.indexOf(activeProblem.best);
       lab.querySelectorAll('input[type="radio"]').forEach((radio, i) => {
         radio.checked = i === selected;
@@ -219,9 +221,10 @@ function mountSyringePractice(lab) {
       svg.setAttribute('aria-disabled', 'true');
       drawScale();
       move(activeProblem.target);
-      setupFeedback.textContent = activeProblem.formula+' The '+activeProblem.best.size+' mL syringe is the smallest simulated syringe with an exact mark.';
+      setupFeedback.textContent = 'Worked example. '+activeProblem.formula+' The '+activeProblem.best.size+' mL syringe is the smallest simulated syringe with an exact mark.';
     } else {
       guided.disabled = false;
+      setupFeedback.textContent = 'Practice. Your syringe is empty. Draw up your answer, then select Check dose.';
     }
   });
 }
