@@ -1,5 +1,6 @@
 // First release and most recent editorial update. Use the actual dates when publishing or revising a page.
 const publicationDates = {
+  '/posts/you-studied-why-didnt-your-score-improve/': ['2026-12-04', '2026-12-04'],
   '/posts/10-things-to-know-about-emt-school/': ['2026-11-28', '2026-11-28'],
   '/posts/anaphylaxis-emt-mini-lecture/': ['2026-11-28', '2026-12-02'],
   '/posts/ems-medication-math/': ['2026-11-29', '2026-12-02'],
