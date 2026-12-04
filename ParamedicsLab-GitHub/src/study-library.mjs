@@ -1,3 +1,4 @@
+import {missedQuestionURL, missedQuestionTitle, missedQuestionDescription, missedQuestionMarkup} from './missed-question.mjs';
 import {stemiDescription,stemiMarkup,stemiTitle} from './stemi-localization.mjs';
 import {renderSyringePractice} from './syringe-practice.mjs';
 import {readFile} from 'node:fs/promises';
@@ -46,6 +47,7 @@ const labActivities = [record(stemiURL, stemiTitle, stemiDescription, 'ECG pract
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
+  record(missedQuestionURL, missedQuestionTitle, missedQuestionDescription, 'Study skills', 'exam mistakes missed questions active recall study plan'),
   record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'),
   record(trailHub, 'Connection Trails', 'Connect physiology to a chief complaint through original lessons at all three EMS levels.', 'Study guide collection', 'physiology pathophysiology'),
   record(findingHub, 'Change One Finding', 'Compare two versions of the same call and decide whether the new finding changes care.', 'Case collection'),
@@ -93,6 +95,8 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
 
   await page(studyTools,'EMS Study Tools','Short practice sets, flashcards, and clinical reasoning exercises.',
     wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
+  await page(missedQuestionURL,missedQuestionTitle,missedQuestionDescription,
+    column(intro(toolsIndex,missedQuestionTitle,missedQuestionDescription)+missedQuestionMarkup),{script:'missed-question.js'});
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)+cards(labActivities,2)));
   await page(stemiURL,stemiTitle,stemiDescription,

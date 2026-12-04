@@ -167,6 +167,11 @@ function finish(expired=false) {
   }
   const footer=el('div',null,'player-actions');
   if(missed.length && !debrief) footer.append(button('Retry missed questions','button primary',()=>begin('review',missed)));
+  if(missed.length && kind !== 'case'){
+    const analyze = el('a','Why did I miss it?','button secondary');
+    analyze.href='/study-tools/why-did-i-miss-it/';
+    footer.append(analyze);
+  }
   footer.append(button('Start over','button secondary',reset));
   player.replaceChildren(heading,summary);
   if(expired) player.append(el('p','Unanswered questions are included in the review.'));

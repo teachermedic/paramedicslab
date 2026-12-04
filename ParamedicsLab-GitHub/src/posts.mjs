@@ -1,9 +1,11 @@
+import {missedQuestionPost} from './missed-question.mjs';
 import {medicationMathPost} from './medication-math-post.mjs';
 import {anaphylaxisPost} from './anaphylaxis-post.mjs';
 import {acuteAbdomenPost} from './acute-abdomen-post.mjs';
 import {testingIsAJokePost} from './testing-is-a-joke-post.mjs';
 
 export const posts = [
+  missedQuestionPost,
   medicationMathPost,
   testingIsAJokePost,
   acuteAbdomenPost,

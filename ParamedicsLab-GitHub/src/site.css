@@ -330,3 +330,7 @@
 .stemi-recording { margin: 1rem 0 .5rem; }
 .stemi-recording img { display: block; max-width: 100%; height: auto; }
 .stemi-recording figcaption { margin-top: .5rem; }
+
+[data-missed-question] form { display: grid; gap: .65rem; margin: 1rem 0; justify-items: start; }
+[data-missed-question] select { width: 100%; min-height: 44px; padding: .5rem; }
+[data-missed-question] [data-miss-plan] { padding: .8rem; border-left: .2rem solid #267348; background: #eff7f4; }
