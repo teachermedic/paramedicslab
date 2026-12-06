@@ -1,3 +1,4 @@
+import {behavioralHealthGuide} from './behavioral-health-guide.mjs';
 import {endocrineHematologicGuide} from './endocrine-hematologic-guide.mjs';
 import {gastrointestinalUrologicGuide} from './gastrointestinal-urologic-guide.mjs';
 import {neurologicEmergenciesGuide} from './neurologic-emergencies-guide.mjs';
@@ -35,6 +36,7 @@ const unit = (group, slug, title, subtitle, level, refs, sections, scenario) => 
   return {group,slug,title,subtitle,category:track.title,icon:track.icon,time:'5 min read',level,refs,sections,practice:group+'-review',scenario};
 };
 export const expandedGuides = [
+  behavioralHealthGuide,
   cardiovascularEmergenciesGuide,
   neurologicEmergenciesGuide,
   gastrointestinalUrologicGuide,
