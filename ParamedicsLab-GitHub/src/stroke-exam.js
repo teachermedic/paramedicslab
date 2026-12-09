@@ -127,3 +127,45 @@ function mountExam(root) {
 }
 
 document.querySelectorAll('[data-stroke-exam]').forEach(mountExam);
+
+function mountEntry(root) {
+  const form = element('form');
+  const status = element('p');
+  status.setAttribute('role', 'status');
+  const fields = exams.entry.map(({label, action, options, untestableReason}, index) => {
+    const group = element('fieldset');
+    const select = element('select', '', 'stroke-case-select');
+    select.id = 'nihss-entry-' + index;
+    const prompt = element('label', 'Observed finding');
+    prompt.htmlFor = select.id;
+    select.append(new Option('Select a finding', ''));
+    options.forEach((finding, score) => select.append(new Option(finding, String(score))));
+    if (untestableReason) select.append(new Option('UN · ' + untestableReason, 'UN'));
+    group.append(element('legend', label), element('p', action), prompt, select);
+    form.append(group);
+    return select;
+  });
+
+  function updateScore() {
+    const findings = fields.map(field => field.value);
+    const unanswered = findings.filter(value => value === '').length;
+    const untestable = findings.filter(value => value === 'UN').length;
+    if (unanswered || untestable) {
+      status.textContent = 'Total unavailable. Unanswered: ' + unanswered + '. Untestable: ' + untestable + '.';
+      return;
+    }
+    status.textContent = 'NIHSS practice total: ' + findings.reduce((sum, value) => sum + Number(value), 0) + ' / 42';
+  }
+
+  form.addEventListener('change', updateScore);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.append(button('Clear findings', () => {
+    form.reset();
+    updateScore();
+    fields[0].focus();
+  }, 'secondary'));
+  root.append(status, form);
+  updateScore();
+}
+
+document.querySelectorAll('[data-nihss-entry]').forEach(mountEntry);

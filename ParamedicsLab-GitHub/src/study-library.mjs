@@ -1,3 +1,4 @@
+import {strokeExams, nihssItems} from './stroke-exam-cases.mjs';
 import {missedQuestionURL, missedQuestionTitle, missedQuestionDescription, missedQuestionMarkup} from './missed-question.mjs';
 import {stemiDescription,stemiMarkup,stemiTitle} from './stemi-localization.mjs';
 import {renderSyringePractice} from './syringe-practice.mjs';
@@ -43,7 +44,10 @@ const relatedTrails = {
 export const trailsForGuide = slug => (relatedTrails[slug] ?? []).map(id => trails.find(trail => trail.slug === id));
 
 const stemiURL = labURL + 'stemi-localization/';
-const labActivities = [record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
+const strokeURL = labURL + 'neurology-stroke/';
+const strokeTitle = 'Neurology & Stroke Lab';
+const strokeDescription = 'Enter simulated findings in a blank NIH Stroke Scale or score a guided stroke case.';
+const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
@@ -99,6 +103,15 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
     column(intro(toolsIndex,missedQuestionTitle,missedQuestionDescription)+missedQuestionMarkup),{script:'missed-question.js'});
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)+cards(labActivities,2)));
+  await page(strokeURL, strokeTitle, strokeDescription,
+    column(intro(labIndex, strokeTitle, strokeDescription)
+      + '<section class="player" aria-labelledby="nihss-heading"><h2 id="nihss-heading">Enter NIH Stroke Scale findings</h2>'
+      + p('Score the observed performance in order. Use the official instructions and visual materials for the full examination and special scoring rules.')
+      + p('For simulation and education. Follow local stroke protocols in the field and do not delay transport to complete a score.')
+      + '<p>' + link('https://www.ninds.nih.gov/health-information/stroke/assess-and-treat/nih-stroke-scale','Official NINDS NIH Stroke Scale instructions and materials') + '</p>'
+      + '<div data-nihss-entry></div><noscript><p>Enable JavaScript to enter findings or practice a case.</p></noscript></section>'
+      + '<section><h2>Practice with a guided case</h2><div class="player" data-stroke-exam="nihss"></div></section>'),
+    {script:'stroke-exam.js', data:{nihss:strokeExams.nihss, entry:nihssItems}});
   await page(stemiURL,stemiTitle,stemiDescription,
     wide(intro(labIndex,stemiTitle,stemiDescription)+stemiMarkup),{script:'stemi-localization.js'});
   await page(drawDoseURL,'Draw a Dose | EMS Syringe Practice',drawDoseDescription,

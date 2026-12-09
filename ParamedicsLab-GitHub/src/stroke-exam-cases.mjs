@@ -27,7 +27,7 @@ const motor = ['0 · Holds without drift', '1 · Drifts without reaching the sup
 
 const items = [
   ['1a · Level of consciousness', 'Observe responsiveness and use the level of stimulation needed to elicit a response.', alertness],
-  ['1b · LOC questions', 'Ask the standard age and month questions. Use the first responses.', twoTasks],
+  ['1b · LOC questions', 'Ask age and current month. Use first answers. A nonaphasic barrier to speaking scores 1. Aphasia or stupor with failure to comprehend scores 2.', ['0 · Both correct', '1 · One correct or nonaphasic barrier to speech', '2 · Neither correct or unable to comprehend because of aphasia or stupor']],
   ['1c · LOC commands', 'Use the standard eye and hand commands. Observe each task.', twoTasks],
   ['2 · Best gaze', 'Assess horizontal eye movement.', ['0 · Normal', '1 · Partial gaze palsy', '2 · Forced deviation or total gaze paresis']],
   ['3 · Visual fields', 'Check upper and lower visual fields on both sides.', ['0 · No field loss', '1 · Partial hemianopia', '2 · Complete hemianopia', '3 · Bilateral hemianopia or blindness']],
@@ -42,6 +42,19 @@ const items = [
   ['10 · Dysarthria', 'Listen for articulation using the standard word task.', ['0 · Clear articulation', '1 · Slurred but understandable', '2 · Unintelligible or anarthric']],
   ['11 · Extinction and inattention', 'Check response to competing stimuli on both sides and consider attention throughout the exam.', ['0 · No abnormality', '1 · Inattention or extinction in one modality', '2 · Profound neglect or extinction in multiple modalities']]
 ];
+
+const untestableReasons = {
+  7: 'Amputation or joint fusion at the shoulder',
+  8: 'Amputation or joint fusion at the shoulder',
+  9: 'Amputation or joint fusion at the hip',
+  10: 'Amputation or joint fusion at the hip',
+  11: 'Amputation or joint fusion prevents testing',
+  14: 'Intubation or another physical barrier to speech'
+};
+
+export const nihssItems = items.map(([label, action, options], index) => ({
+  label, action, options, untestableReason: untestableReasons[index + 1]
+}));
 
 const anteriorFindings = [
   ['He is awake, tracks the examiner, and responds without prompting.', 0, 'He is alert without added stimulation.'],
