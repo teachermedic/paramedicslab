@@ -30,7 +30,7 @@ const items = [
   ['1b · LOC questions', 'Ask age and current month. Use first answers. A nonaphasic barrier to speaking scores 1. Aphasia or stupor with failure to comprehend scores 2.', ['0 · Both correct', '1 · One correct or nonaphasic barrier to speech', '2 · Neither correct or unable to comprehend because of aphasia or stupor']],
   ['1c · LOC commands', 'Use the standard eye and hand commands. Observe each task.', twoTasks],
   ['2 · Best gaze', 'Assess horizontal eye movement.', ['0 · Normal', '1 · Partial gaze palsy', '2 · Forced deviation or total gaze paresis']],
-  ['3 · Visual fields', 'Check upper and lower visual fields on both sides.', ['0 · No field loss', '1 · Partial hemianopia', '2 · Complete hemianopia', '3 · Bilateral hemianopia or blindness']],
+  ['3 · Visual fields', 'Check upper and lower visual fields on both sides, then present visual stimuli on both sides at once. If the patient detects each side alone but misses one side when both are tested together, score 1 for visual extinction and use that finding when scoring item 11.', ['0 · No visual loss or extinction', '1 · Partial hemianopia or visual extinction', '2 · Complete hemianopia', '3 · Bilateral hemianopia or blindness']],
   ['4 · Facial palsy', 'Observe upper and lower facial movement.', ['0 · Symmetric', '1 · Minor weakness', '2 · Near-total or total lower facial weakness', '3 · Complete upper and lower facial paralysis']],
   ['5a · Left arm motor', 'Position the left arm and observe it for up to 10 seconds.', motor],
   ['5b · Right arm motor', 'Position the right arm and observe it for up to 10 seconds.', motor],
@@ -40,7 +40,7 @@ const items = [
   ['8 · Sensory', 'Compare awareness and sharpness of pin stimulus on both sides.', ['0 · Normal', '1 · Mild to moderate sensory loss', '2 · Severe or total sensory loss']],
   ['9 · Best language', 'Interpret performance on the standard picture, naming and reading tasks, with comprehension across the exam.', ['0 · No aphasia', '1 · Mild to moderate aphasia', '2 · Severe aphasia', '3 · Mute or global aphasia']],
   ['10 · Dysarthria', 'Listen for articulation using the standard word task.', ['0 · Clear articulation', '1 · Slurred but understandable', '2 · Unintelligible or anarthric']],
-  ['11 · Extinction and inattention', 'Check response to competing stimuli on both sides and consider attention throughout the exam.', ['0 · No abnormality', '1 · Inattention or extinction in one modality', '2 · Profound neglect or extinction in multiple modalities']]
+  ['11 · Extinction and inattention', 'Use the visual extinction finding from item 3, along with the rest of the exam. Score item 11 from the findings, not from the item 3 score alone.', ['0 · No abnormality', '1 · Inattention or extinction in one modality', '2 · Profound neglect or extinction in multiple modalities']]
 ];
 
 const untestableReasons = {
@@ -61,7 +61,7 @@ const anteriorFindings = [
   ['On the first attempt he gives his correct age and the current month.', 0, 'Both answers are correct on first response.'],
   ['He opens and closes his eyes and grips and releases with his stronger hand when asked.', 0, 'Both commands are completed. Use the nonparetic hand for the grip task.'],
   ['His eyes move fully left and right together without a gaze preference.', 0, 'Horizontal gaze is full and symmetric.'],
-  ['He detects stimuli throughout both visual fields on single-side testing.', 0, 'The individual fields are intact. Double simultaneous awareness is scored separately.'],
+  ['He detects stimuli throughout both visual fields and identifies stimuli on both sides when presented together.', 0, 'The visual fields are intact, and double simultaneous visual stimulation does not elicit extinction.'],
   ['Forehead wrinkling and eye closure are symmetric, but there is almost no movement of the right lower face on smiling.', 2, 'Near-total weakness of the lower face scores 2. The upper face still moves.'],
   ['He holds his left arm in position for all 10 seconds without drift.', 0, 'No drift over the full arm interval.'],
   ['The right arm falls immediately when released. On the support surface, he moves it side to side but cannot lift it against gravity.', 3, 'Movement is present without antigravity effort.'],
@@ -79,7 +79,7 @@ const posteriorFindings = [
   ['She correctly gives both her age and the current month on the first attempt.', 0, 'Both questions are correct.'],
   ['She completes both the eye and hand commands.', 0, 'Both command tasks are completed.'],
   ['Both eyes move fully left and right together. She reports double vision; there is no observed horizontal gaze palsy.', 0, 'Diplopia can be important clinically even with a normal score on this horizontal gaze item.'],
-  ['She correctly detects testing throughout both visual fields.', 0, 'No visual field deficit is elicited.'],
+  ['She detects stimuli throughout both visual fields and identifies stimuli on both sides when presented together.', 0, 'No visual loss or visual extinction is elicited.'],
   ['Her forehead, eye closure, and smile are symmetric.', 0, 'Facial movement is symmetric.'],
   ['She holds the left arm up for 10 seconds.', 0, 'Full hold without drift.'],
   ['She holds the right arm up for 10 seconds.', 0, 'Full hold without drift.'],
