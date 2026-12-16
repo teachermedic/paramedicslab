@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParamedicsLab | Monitor Simulator</title><meta name="description" content="Adult ECG and electrical therapy training simulator"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="https://paramedicslab.com/the-lab/" title="Return to The Lab"><span class="brandmark">✚</span><div><b>PARAMEDICSLAB</b><small>Simulation / Electrical therapy</small></div></a><span class="train">TRAINING ONLY • ADULT</span><div class="header-actions"><button id="sound" class="ghost" aria-pressed="false">Sound off</button><button id="popout" class="ghost">Open learner screen ↗</button><button id="mode" class="accent">Learner view</button></div></header>
+<main>
+<div class="topline"><div><h1>Monitor & defibrillator</h1><p id="subtitle">Instructor station · Configure a patient, then run the scenario.</p></div><div class="clock"><span class="live-dot"></span><span id="timer">00:00</span><button class="ghost" id="pause">Pause</button></div></div>
+<div class="console">
+<section class="monitor" aria-label="Patient monitor">
+<div class="monitorhead"><div><span class="device">PULSE / <b>LAB</b></span><small>ADULT MONITOR</small></div><div class="status"><span id="padstatus">PADS OFF</span><span id="syncstatus">SYNC OFF</span><span class="battery">▰▰▰ 100%</span></div></div>
+<div class="monitorbody">
+<div class="waves">
+<div class="wave"><div class="wavelabel ecg">ECG · Lead II <span>Illustrative waveform</span></div><canvas id="ecg" aria-label="Animated lead II ECG waveform"></canvas></div>
+<div class="wave"><div class="wavelabel pleth">SpO₂ · Pleth</div><canvas id="pleth" aria-label="Animated pulse oximeter waveform"></canvas></div>
+<div class="wave cap"><div class="wavelabel capno">EtCO₂ · Capnogram</div><canvas id="capno" aria-label="Animated capnography waveform"></canvas></div>
+<div class="monitorfoot"><span id="monitorNote">Monitoring</span><span id="sweep">ECG window · 6 s</span></div>
+</div>
+<div class="numbers">
+<div class="stat ecg"><div>HR <small>bpm</small></div><strong id="hr">80</strong><small>ECG</small></div>
+<div class="stat pleth"><div>SpO₂ <small>%</small></div><strong id="spo2">98</strong><small>PR <b id="pr">80</b> bpm</small></div>
+<div class="stat capno"><div>EtCO₂ <small>mmHg</small></div><strong id="etco2">36</strong><small>RR <b id="rr">16</b> /min</small></div>
+<div class="stat bp"><div>NIBP <small>mmHg</small></div><strong id="bp">124/78</strong><small>MAP <b id="map">93</b></small></div>
+</div></div>
+<div class="patientbar"><button id="pulse">Check pulse</button><button id="assess">Assess patient</button><button id="nibp">Cycle NIBP</button><button id="cpr">Start CPR</button><button id="freeze">Freeze ECG</button></div>
+<div class="finding" id="finding" role="status">Check the patient to obtain clinical findings.</div>
+</section>
+<aside class="therapy"><div class="sectionhead"><div><small>LEARNER CONTROLS</small><h2>Electrical therapy</h2></div><span class="tag">SIM</span></div>
+<button class="full pads" id="pads">Apply therapy pads</button>
+<div class="tabs" role="group" aria-label="Therapy mode"><button id="defib" class="active" data-therapy="defib">Defib</button><button id="cardio" data-therapy="cardio">Sync</button><button id="pace" data-therapy="pace">Pacing</button></div>
+<div id="shockpanel"><div class="energybox"><div class="energylabel">SELECTED ENERGY</div><div class="energyvalue"><span id="joules">200</span><small> J</small></div><div class="energybuttons"><button id="energyDown" aria-label="Decrease energy">−</button><select id="energy" aria-label="Shock energy"></select><button id="energyUp" aria-label="Increase energy">+</button></div></div>
+<div id="syncinfo" class="notice">Unsynchronized shock mode</div><button id="charge" class="charge full">Charge</button><button id="clear" class="full">Confirm all clear</button><button id="shock" class="shock full" disabled>⚡ Deliver shock</button><div class="buttonrow"><button id="disarm" class="ghost full">Disarm</button></div></div>
+<div id="pacepanel" hidden><div class="pacebox"><label for="paceRate">Rate <b id="rateDisplay">70 bpm</b></label><input type="range" id="paceRate" min="30" max="180" step="5" value="70"><label for="paceOutput">Output <b id="outputDisplay">0 mA</b></label><input type="range" id="paceOutput" min="0" max="200" step="5" value="0"></div><button id="paceStart" class="charge full">Start pacing</button><div id="pacingStatus" class="notice">Demand pacing · standby</div><p class="helper">Assess the pulse to distinguish mechanical capture from electrical capture.</p></div>
+<div id="therapyMessage" class="therapy-message" role="status">Apply pads to begin electrical therapy.</div>
+</aside>
+</div>
+<section id="instructor" class="instructor">
+<div class="sectionhead"><div><small>INSTRUCTOR STATION</small><h2>Patient state</h2></div><button class="ghost" id="reset">Reset simulation</button></div>
+<div class="scenario-row"><label>Load scenario<select id="preset"></select></label><button id="load" class="accent">Load patient</button><span class="helper">Changes below update the learner monitor; cycle NIBP for a new pressure.</span></div>
+<div class="instructor-grid"><div class="controlblock"><h3>Rhythm & condition</h3><label>ECG rhythm<select id="rhythm"></select></label><label>Ventricular rate <span class="field-unit">bpm</span><input id="heartRate" type="number" min="0" max="300"></label><label>Palpable pulse<select id="hasPulse"><option value="true">Present</option><option value="false">Absent</option></select></label><label>Clinical status<select id="stable"><option value="true">Stable / adequate perfusion</option><option value="false">Unstable / poor perfusion</option></select></label><label>Patient presentation<textarea id="presentation" rows="3"></textarea></label></div>
+<div class="controlblock"><h3>Vital signs</h3><div class="fields"><label>SpO₂ (%)<input id="oxygen" type="number" min="0" max="100"></label><label>EtCO₂ (mmHg)<input id="co2" type="number" min="0" max="100"></label><label>Resp. rate (/min)<input id="resp" type="number" min="0" max="80"></label><label>Systolic (mmHg)<input id="sys" type="number" min="0" max="300"></label><label>Diastolic (mmHg)<input id="dia" type="number" min="0" max="200"></label></div><p class="helper">Pulse and BP findings are separate from electrical rhythm; NIBP is the most recent measured value. Cycle NIBP after changes.</p></div>
+<div class="controlblock"><h3>Therapy response</h3><label>Shock outcome<select id="response"><option value="manual">Instructor controlled (no automatic change)</option><option value="convert">Convert after appropriate simulated shock</option><option value="refractory">Refractory (no conversion)</option></select></label><label>Minimum energy for scenario conversion (J)<input id="minShock" type="number" min="2" max="360" step="1"></label><label>Conversion rhythm<select id="target"><option value="nsr">Sinus rhythm</option><option value="brady">Sinus bradycardia</option><option value="vf">Ventricular fibrillation</option><option value="pea">Organized rhythm, no pulse (PEA)</option></select></label><label>Electrical capture threshold (mA)<input id="threshold" type="number" min="5" max="200" step="5"></label><label class="check"><input id="mechanical" type="checkbox"> Mechanical capture when electrically captured</label><p class="helper">Minimum energy and capture thresholds are scenario parameters, not universal clinical dosing rules.</p><button id="convert" class="full">Apply conversion rhythm now</button></div></div>
+<div class="instructor-foot"><b>Separate learner screen:</b> Open a second tab/window on this browser and move it to the student display. Changes and therapies synchronize locally; separate devices are not linked.</div>
+</section>
+<section class="log"><div class="sectionhead"><div><small>DEBRIEF</small><h2>Session event log</h2></div><div class="buttonrow"><button id="export" class="ghost">Export CSV</button><button id="clearLog" class="ghost">Clear log</button></div></div><div class="logtable" id="log"></div></section>
+<footer><b>Educational simulation only.</b> Not a medical device, actual LIFEPAK interface, validated ECG generator, or clinical decision aid. Adult training, simplified waveforms and simulated responses. Follow local protocols and device instructions. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support" target="_blank" rel="noopener">2025 AHA adult ALS guidance</a>.</footer>
+</main><script src="sim.js"></script></body></html>
