@@ -165,14 +165,18 @@ const latestArticles = featuredPost ? `<section class="browse" aria-labelledby="
   ${featuredPostCard(featuredPost)}
   <div class="resource-grid latest-articles">${recentPosts.map(postCard).join('')}</div>
 </section>` : '';
+const homeTopicLinks = [
+  ...topics.filter(topic=>['abdominal-emergencies','trauma'].includes(topic.slug))
+    .map(topic=>[groupURL(topic.slug),topic.title,topic.description]),
+  [guideURL(airwayGuideSlug),'Airway & Breathing','Review oxygenation and ventilation.'],
+  [ecgLabURL,'Cardiology & ECG','Practice rhythm and 12-lead interpretation.'],
+  [strokeGuideURL,'Neurology & Stroke','Review neurologic emergencies and work through stroke simulations.']
+];
 const homeTopics = `<section class="home-resources" aria-labelledby="home-topics-title">
   <div class="section-bar"><h2 id="home-topics-title">Browse by Topic</h2><a class="inline-link" href="${paths.guides}">All topics</a></div>
-  ${groupCards([topics[0], topics.find(topic=>topic.slug==='trauma')])}
-  <div class="resource-grid">
-    ${resourceSummary(guideURL(airwayGuideSlug),'Airway & Breathing','Review oxygenation and ventilation.')}
-    ${resourceSummary(ecgLabURL,'Cardiology & ECG','Practice rhythm and 12-lead interpretation.')}
-    ${resourceSummary(strokeGuideURL,'Neurology & Stroke','Review neurologic emergencies and work through stroke simulations.')}
-  </div>
+  <ul class="home-topic-list">
+    ${homeTopicLinks.map(([href,title,description])=>`<li><a href="${href}"><strong>${escape(title)}</strong><span>${escape(description)}</span></a></li>`).join('')}
+  </ul>
 </section>`;
 const home = `<section class="hero"><div class="wrap hero-grid">
   <div class="hero-content">
