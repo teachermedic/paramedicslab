@@ -384,14 +384,9 @@ for(const item of scenarios){
   await page(caseURL(item.slug),item.title,item.summary,main,{script:'player.js',data:{kind:'case',questions,debrief:item.debrief}});
 }
 await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
-// Copy the standalone monitor simulator into The Lab; retain its dedicated training interface.
-const monitorSimURL = labURL + 'monitor-simulator/';
-const monitorSimDir = join('dist',monitorSimURL.slice(1));
-await mkdir(monitorSimDir,{recursive:true});
-const monitorSimHTML = await readFile('src/monitor-sim/index.html','utf8');
-await writeFile(join(monitorSimDir,'index.html'),monitorSimHTML.replace('</head>','<link rel="canonical" href="'+escape(origin+monitorSimURL)+'"></head>'));
-for (const file of ['style.css','sim.js']) await copyFile(join('src/monitor-sim',file),join(monitorSimDir,file));
-written.push(monitorSimURL);
+// Monitor simulator is temporarily unpublished; preserve its source for future refinement.
+// Remove stale output as well so the old direct URL is unavailable.
+await rm(join('dist',labURL.slice(1),'monitor-simulator'),{recursive:true,force:true});
 
 await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
