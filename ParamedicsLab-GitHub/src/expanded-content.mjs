@@ -20,6 +20,7 @@ const reference = {
   hemorrhage:['https://www.who.int/publications/i/item/9789240115637/','WHO guidance on postpartum hemorrhage']
 };
 export const topics = [
+  {slug:'abdominal-emergencies',title:'Abdominal Emergencies',icon:'clipboard',description:'Work through abdominal pain calls and review gastrointestinal and urologic emergencies.',guideSlugs:['gastrointestinal-urologic-emergencies']},
   {slug:'medical-emergencies',title:'Medical Emergencies',icon:'clipboard',description:'Study cardiovascular and neurologic emergencies, gastrointestinal and urologic emergencies, and anaphylaxis, then practice assessing medical complaints in the field.',practiceBank:'medical-emergencies'},
   {slug:'trauma',title:'Trauma',icon:'pulse',description:'Assess the injured patient, recognize serious bleeding, and make transport decisions.'},
   {slug:'ob-gyn',title:'OB/GYN',icon:'clipboard',description:'Review pregnancy and gynecologic emergencies, out-of-hospital birth, and maternal reassessment.'},

@@ -334,3 +334,26 @@
 [data-missed-question] form { display: grid; gap: .65rem; margin: 1rem 0; justify-items: start; }
 [data-missed-question] select { width: 100%; min-height: 44px; padding: .5rem; }
 [data-missed-question] [data-miss-plan] { padding: .8rem; border-left: .2rem solid #267348; background: #eff7f4; }
+
+.featured-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+  margin-bottom: .9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.featured-post img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.featured-post h3 { font-size: clamp(1.35rem, 3vw, 2rem); }
+@media (max-width: 700px) {
+  .featured-post { grid-template-columns: 1fr; }
+  .featured-post img { max-height: 10rem; }
+}

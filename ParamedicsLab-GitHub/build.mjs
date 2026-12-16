@@ -139,7 +139,7 @@ const airwayGuideLink = '<a class="inline-link" href="'+guideURL(airwayGuideSlug
 const breathingCaseLink = '<a class="inline-link" href="'+caseURL(breathingCaseSlug)+'">Work the shortness-of-breath case</a>';
 const aemtPracticeLink = '<a class="inline-link" href="'+aemtPracticeURL+'">Practice AEMT airway and perfusion decisions</a>';
 const medicationMath = posts.find(post=>post.slug==='ems-medication-math');
-const recentPosts = posts.filter(post=>post!==medicationMath).slice(0,3);
+const [featuredPost,...recentPosts] = posts.slice(0,3);
 const startStudying = `<section class="browse" aria-labelledby="start-studying-title">
   <div class="section-bar"><h2 id="start-studying-title">Start studying</h2></div>
   <div class="resource-grid featured-study">
@@ -152,7 +152,28 @@ const startStudying = `<section class="browse" aria-labelledby="start-studying-t
     ${resourceSummary(postURL(medicationMath.slug),'EMS Medication Math','Convert weights, calculate doses from vial labels, and work out infusion pump rates.')}
   </div>
 </section>`;
-const latestArticles = recentPosts.length ? '<section class="browse" aria-labelledby="latest-articles-title"><div class="section-bar"><h2 id="latest-articles-title">Latest articles</h2><a class="inline-link" href="/posts/">All articles</a></div><div class="resource-grid latest-articles">'+recentPosts.map(postCard).join('')+'</div></section>' : '';
+function featuredPostCard(post) {
+  const image = post.blocks.find(block=>block.type==='image');
+  const file = image ? encodeURIComponent(image.file) : 'ambulance-training-640.webp';
+  return `<article class="featured-post">
+    <img src="/assets/${file}" alt="${escape(image?.alt ?? '')}" loading="lazy">
+    <div><h3><a href="${postURL(post.slug)}">${escape(post.title)}</a></h3><p>${escape(post.summary)}</p></div>
+  </article>`;
+}
+const latestArticles = featuredPost ? `<section class="browse" aria-labelledby="latest-articles-title">
+  <div class="section-bar"><h2 id="latest-articles-title">Latest Posts</h2><a class="inline-link" href="/posts/">View all posts</a></div>
+  ${featuredPostCard(featuredPost)}
+  <div class="resource-grid latest-articles">${recentPosts.map(postCard).join('')}</div>
+</section>` : '';
+const homeTopics = `<section class="home-resources" aria-labelledby="home-topics-title">
+  <div class="section-bar"><h2 id="home-topics-title">Browse by Topic</h2><a class="inline-link" href="${paths.guides}">All topics</a></div>
+  ${groupCards([topics[0], topics.find(topic=>topic.slug==='trauma')])}
+  <div class="resource-grid">
+    ${resourceSummary(guideURL(airwayGuideSlug),'Airway & Breathing','Review oxygenation and ventilation.')}
+    ${resourceSummary(ecgLabURL,'Cardiology & ECG','Practice rhythm and 12-lead interpretation.')}
+    ${resourceSummary(strokeGuideURL,'Neurology & Stroke','Review neurologic emergencies and work through stroke simulations.')}
+  </div>
+</section>`;
 const home = `<section class="hero"><div class="wrap hero-grid">
   <div class="hero-content">
     <h1>${escape(homeHeading)}</h1>
@@ -162,20 +183,22 @@ const home = `<section class="hero"><div class="wrap hero-grid">
     <p class="hero-credit">Instructor <a rel="author" href="${author.url}">${escape(authorName)}</a></p>
     ${search('home-query')}
   </div>
-  <nav class="hero-practice resource-grid" aria-labelledby="home-practice-title">
-    <h2 id="home-practice-title" class="sr-only">Practice tests by certification</h2>
+  <figure class="hero-photo"><img src="/assets/ambulance-training.webp" srcset="/assets/ambulance-training-640.webp 640w, /assets/ambulance-training.webp 1100w" sizes="(max-width: 700px) calc(100vw - 32px), 46vw" alt="Two EMS trainees reviewing a checklist beside a stretcher in an ambulance" width="1100" height="734" fetchpriority="high"></figure>
+</div></section>
+<div class="wrap home-body">
+  ${latestArticles}
+  ${homeTopics}
+  <section class="home-resources" aria-labelledby="home-practice-title">
+    <h2 id="home-practice-title">Practice by Certification</h2>
+    <div class="resource-grid">
     ${certificationPractice.map(([slug,title,description])=>{
       const {questions} = tests.find(test=>test.slug===slug);
       return resourceSummary(testURL(slug),title,description+' · '+questions.length+' questions');
     }).join('')}
-  </nav>
-  <figure class="hero-photo"><img src="/assets/ambulance-training.webp" srcset="/assets/ambulance-training-640.webp 640w, /assets/ambulance-training.webp 1100w" sizes="(max-width: 700px) calc(100vw - 32px), 46vw" alt="Two EMS trainees reviewing a checklist beside a stretcher in an ambulance" width="1100" height="734" fetchpriority="high"></figure>
-</div></section>
-<div class="wrap home-body">
+    </div>
+  </section>
   ${startStudying}
-  ${latestArticles}
   <section class="browse" aria-labelledby="browse-title"><div class="section-bar"><h2 id="browse-title">Explore the library</h2></div><div class="destination-grid">${destinations.map(d=>'<a class="destination" href="'+d.href+'"><span class="resource-icon">'+icon(d.icon)+'</span><div><h3>'+d.title+'</h3><p>'+d.desc+'</p></div></a>').join('')}</div></section>
-  <section class="home-resources"><div class="section-bar"><h2>Browse by clinical topic</h2></div>${groupCards(topics)}</section>
   <section class="home-resources"><div class="section-bar"><h2>Resuscitation Review</h2><a class="inline-link" href="/resuscitation/">All review tracks</a></div>${groupCards(tracks)}</section>
   <section class="home-resources" aria-labelledby="start-title"><div class="section-bar"><h2 id="start-title">Start with the fundamentals</h2><a class="inline-link" href="/study-guides/">All study guides</a></div><div class="resource-grid">${['scene-size-up','primary-assessment','sample-opqrst'].map(slug=>card(guidesBySlug.get(slug),'guide')).join('')}</div></section>
 </div>`;
@@ -216,7 +239,7 @@ for(const group of [...topics,...tracks]){
   const topicPosts=posts.filter(post=>post.categories?.includes(group.slug));
   const body='<div class="wrap inner">'+breadcrumb(isTrack?'Resuscitation':'Study Guides',isTrack?paths.resuscitation:paths.guides)+heading(isTrack?group.title+' Review':group.title,group.description)
     +(group.slug==='medical-emergencies'?strokeLinks:'')
-    +resourceSection('Study guides',guides.filter(item=>item.group===group.slug),'guide')
+    +resourceSection('Study guides',guides.filter(item=>item.group===group.slug || group.guideSlugs?.includes(item.slug)),'guide')
     +(topicPosts.length?'<section class="home-resources"><div class="section-bar"><h2>Articles</h2></div><div class="resource-grid">'+topicPosts.map(postCard).join('')+'</div></section>':'')
     +(group.practiceBank?'<p><a class="button secondary" href="'+banksURL+group.practiceBank+'/">Practice '+escape(group.title)+' questions</a></p>':'')
     +resourceSection('Practice tests',tests.filter(item=>item.group===group.slug || item.coverage?.includes(group.slug)),'test')

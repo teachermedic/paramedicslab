@@ -8,7 +8,8 @@ export const posts = [
   {
     "slug": "acute-abdomen-ems-case",
     "categories": [
-      "medical-emergencies"
+      "medical-emergencies",
+      "abdominal-emergencies"
     ],
     "title": "The Acute Abdomen: What Would Make You Move Faster?",
     "summary": "Work through an EMS abdominal pain call, watch The Acute Abdomen, and practice a radio report that gives the ED the findings that matter.",
