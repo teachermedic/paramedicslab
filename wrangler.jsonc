@@ -1,9 +1,33 @@
 {
   "name": "paramedicslab",
   "compatibility_date": "2025-11-01",
-  "build": { "command": "node build.mjs" },
+  "build": {
+    "command": "node build.mjs"
+  },
   "assets": {
     "directory": "./ParamedicsLab-GitHub/dist",
-    "html_handling": "force-trailing-slash"
-  }
+    "html_handling": "force-trailing-slash",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/monitor/rooms",
+      "/api/monitor/rooms/*"
+    ]
+  },
+  "main": "ParamedicsLab-GitHub/src/monitor-room-worker.mjs",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MONITOR_ROOMS",
+        "class_name": "MonitorRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "monitor-rooms-v1",
+      "new_sqlite_classes": [
+        "MonitorRoom"
+      ]
+    }
+  ]
 }
