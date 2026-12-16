@@ -14,18 +14,16 @@
     ]
   },
   "main": "ParamedicsLab-GitHub/src/monitor-room-worker.mjs",
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "MONITOR_ROOMS",
-        "class_name": "MonitorRoom"
-      }
-    ]
-  },
   "migrations": [
     {
       "tag": "monitor-rooms-v1",
       "new_sqlite_classes": [
+        "MonitorRoom"
+      ]
+    },
+    {
+      "tag": "monitor-rooms-retired-v2",
+      "deleted_classes": [
         "MonitorRoom"
       ]
     }
