@@ -47,7 +47,7 @@ const stemiURL = labURL + 'stemi-localization/';
 const strokeURL = labURL + 'neurology-stroke/';
 const strokeTitle = 'Neurology & Stroke Lab';
 const strokeDescription = 'Enter simulated findings in a blank NIH Stroke Scale or score a guided stroke case.';
-const labActivities = [record(labURL + 'monitor-simulator/', 'Monitor & Electrical Therapy Simulator', 'Configure vital signs and ECG rhythms, then practice defibrillation, synchronized cardioversion, and pacing with an instructor or independently.', 'Simulation', 'ECG EKG defibrillator monitor defibrillation cardioversion pacing electrical therapy ACLS LIFEPAK'), record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
+const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
