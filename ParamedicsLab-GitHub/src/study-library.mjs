@@ -47,12 +47,11 @@ const stemiURL = labURL + 'stemi-localization/';
 const strokeURL = labURL + 'neurology-stroke/';
 const strokeTitle = 'Neurology & Stroke Lab';
 const strokeDescription = 'Enter simulated findings in a blank NIH Stroke Scale or score a guided stroke case.';
-const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL')];
+export const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
   record(missedQuestionURL, missedQuestionTitle, missedQuestionDescription, 'Study skills', 'exam mistakes missed questions active recall study plan'),
-  record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'),
   record(trailHub, 'Connection Trails', 'Connect physiology to a chief complaint through original lessons at all three EMS levels.', 'Study guide collection', 'physiology pathophysiology'),
   record(findingHub, 'Change One Finding', 'Compare two versions of the same call and decide whether the new finding changes care.', 'Case collection'),
   record(orderHub, 'What Comes First?', 'Arrange clinical priorities and identify actions your crew can perform in parallel.', 'Case collection'),

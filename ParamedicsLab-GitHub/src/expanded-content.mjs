@@ -20,9 +20,12 @@ const reference = {
   hemorrhage:['https://www.who.int/publications/i/item/9789240115637/','WHO guidance on postpartum hemorrhage']
 };
 export const topics = [
+  {slug:'airway-breathing',title:'Airway & Breathing',icon:'lungs',description:'Study oxygenation, ventilation, airway devices, and capnography.',guideSlugs:['oxygenation-vs-ventilation','aemt-airway-and-ventilation','paramedic-waveform-capnography'],caseSlugs:['shortness-of-breath']},
+  {slug:'ems-operations',title:'EMS Operations',icon:'clipboard',description:'Review dispatch information, scene safety, and the transition to patient contact.',guideSlugs:['scene-size-up']},
+  {slug:'foundations',title:'Foundations',icon:'layers',description:'Build core skills in patient assessment, history-taking, and reassessment.',guideSlugs:['primary-assessment','sample-opqrst','emt-patient-reassessment']},
   {slug:'abdominal-emergencies',title:'Abdominal Emergencies',icon:'clipboard',description:'Work through abdominal pain calls and review gastrointestinal and urologic emergencies.',guideSlugs:['gastrointestinal-urologic-emergencies']},
   {slug:'medical-emergencies',title:'Medical Emergencies',icon:'clipboard',description:'Study cardiovascular and neurologic emergencies, gastrointestinal and urologic emergencies, and anaphylaxis, then practice assessing medical complaints in the field.',practiceBank:'medical-emergencies'},
-  {slug:'trauma',title:'Trauma',icon:'pulse',description:'Assess the injured patient, recognize serious bleeding, and make transport decisions.'},
+  {slug:'trauma',title:'Trauma Emergencies',icon:'pulse',description:'Assess the injured patient, recognize serious bleeding, and make transport decisions.'},
   {slug:'ob-gyn',title:'OB/GYN',icon:'clipboard',description:'Review pregnancy and gynecologic emergencies, out-of-hospital birth, and maternal reassessment.'},
   {slug:'pediatrics',title:'Pediatrics',icon:'lungs',description:'Recognize respiratory failure, shock, and changes in the pediatric patient.'}
 ];
