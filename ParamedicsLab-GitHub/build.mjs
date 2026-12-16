@@ -252,6 +252,13 @@ await page(studySkills.url,'EMS Study Skills and Exam Prep Strategies',studySkil
   +'<section class="article-section"><h2>Put your study plan to work</h2><p>Pick one topic you keep missing. Explain it from memory, work a case, and check the reasoning behind your answer.</p><ul class="study-list"><li><a href="'+paths.tests+'">Choose an EMS practice test</a></li><li><a href="'+paths.scenarios+'">Apply what you studied in Case Lab</a></li><li><a href="'+paths.posts+'">Browse all posts</a></li></ul></section></div>');
 const renderStudyAnswer = (prompt,answer,prose)=>'<details class="guide-reveal"><summary>'+escape(prompt)+'</summary><p>'+prose(answer)+'</p></details>';
 const renderPostBlock = {
+  quote:(block,prose)=>'<blockquote><p>'+prose(block.text)+'</p></blockquote>',
+  video:({id,title})=>{
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('Invalid YouTube video ID: '+id);
+    return '<figure class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/'+id
+      +'" title="'+escape(title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+      +'<figcaption><a href="https://www.youtube.com/watch?v='+id+'">Watch '+escape(title)+' on YouTube</a></figcaption></figure>';
+  },
   syringePractice:block=>renderSyringePractice(block,escape),
   reveal:(block,prose)=>renderStudyAnswer(block.prompt,block.answer,prose),
   paragraph:(block,prose)=>'<p>'+prose(block.text)+'</p>',
