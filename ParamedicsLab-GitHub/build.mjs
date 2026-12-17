@@ -404,15 +404,9 @@ for(const item of scenarios){
   await page(caseURL(item.slug),item.title,item.summary,main,{script:'player.js',data:{kind:'case',questions,debrief:item.debrief}});
 }
 await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
-// Publish the static browser-only monitor simulator; no Worker endpoint or relay.
-const monitorSimURL = labURL + 'monitor-simulator/';
-const monitorSimDir = join('dist',monitorSimURL.slice(1));
-await rm(monitorSimDir,{recursive:true,force:true});
-await mkdir(monitorSimDir,{recursive:true});
-const monitorSimHTML=await readFile('src/monitor-sim/index.html','utf8');
-await writeFile(join(monitorSimDir,'index.html'),monitorSimHTML.replace('</head>','<link rel="canonical" href="'+escape(origin+monitorSimURL)+'"></head>'));
-for (const file of ['style.css','sim.js','engine.mjs','peer.mjs']) await copyFile(join('src/monitor-sim',file),join(monitorSimDir,file));
-written.push(monitorSimURL);
+// Monitor simulator is temporarily unpublished; retain its source for refinement.
+// Remove stale built files so the direct URL and simulator assets are unavailable.
+await rm(join('dist',labURL.slice(1),'monitor-simulator'),{recursive:true,force:true});
 
 await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
