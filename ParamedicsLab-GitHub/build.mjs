@@ -138,6 +138,10 @@ const aemtPracticeURL = testURL('aemt-practice-test');
 const airwayGuideLink = '<a class="inline-link" href="'+guideURL(airwayGuideSlug)+'">Review oxygenation vs. ventilation</a>';
 const breathingCaseLink = '<a class="inline-link" href="'+caseURL(breathingCaseSlug)+'">Work the shortness-of-breath case</a>';
 const aemtPracticeLink = '<a class="inline-link" href="'+aemtPracticeURL+'">Practice AEMT airway and perfusion decisions</a>';
+const abdominalGuideSlug = 'gastrointestinal-urologic-emergencies';
+const acuteAbdomenVideo = posts.find(post=>post.slug==='acute-abdomen-ems-case').blocks.find(block=>block.type==='video');
+const acuteAbdomenAnchor = 'acute-abdomen-video';
+const acuteAbdomenGuideLink = guideURL(abdominalGuideSlug)+'#'+acuteAbdomenAnchor;
 const [featuredPost,...recentPosts] = posts.slice(0,3);
 const homeLab = `<section class="home-resources" aria-labelledby="home-lab-title">
   <div class="section-bar"><h2 id="home-lab-title">The Lab</h2><a class="inline-link" href="${labURL}">Open The Lab</a></div>
@@ -174,7 +178,15 @@ const home = `<section class="hero"><div class="wrap hero-grid">
     ${search('home-query')}
   </div>
   <figure class="hero-photo"><img src="/assets/ambulance-training.webp" srcset="/assets/ambulance-training-640.webp 640w, /assets/ambulance-training.webp 1100w" sizes="(max-width: 700px) calc(100vw - 32px), 46vw" alt="Two EMS trainees reviewing a checklist beside a stretcher in an ambulance" width="1100" height="734" fetchpriority="high"></figure>
-</div></section>
+</div>
+<section class="wrap browse" aria-labelledby="home-featured-title">
+  <div class="section-bar"><h2 id="home-featured-title">FEATURED</h2></div>
+  <a class="featured-post resource-card" href="${acuteAbdomenGuideLink}">
+    <img src="https://i.ytimg.com/vi/${escape(acuteAbdomenVideo.id)}/hqdefault.jpg" width="480" height="360" alt="">
+    <div><h3>${escape(acuteAbdomenVideo.title)}</h3><p>Watch in the abdominal emergencies study guide.</p></div>
+  </a>
+</section>
+</section>
 <div class="wrap home-body">
   ${latestArticles}
   ${homeTopics}
@@ -369,8 +381,10 @@ for(const guide of guides){
   const [prompt,answer] = depth?.check ?? [];
   const recall = prompt ? '<section class="article-section example" id="test-your-reasoning"><h2>Test your reasoning</h2><p>'+prose(prompt)+'</p><details><summary>Reveal the reasoning</summary><p>'+prose(answer)+'</p></details></section>' : '';
   const enrichment = guideEnrichment(details,prose);
-  const metadata = articleMetadata(url,takeaways+lessons+recall+enrichment);
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+takeaways+contents+lessons+recall+enrichment+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  const featuredVideo = guide.slug===abdominalGuideSlug
+    ? '<section class="article-section" id="'+acuteAbdomenAnchor+'"><h2>'+escape(acuteAbdomenVideo.title)+'</h2>'+renderPostBlock.video(acuteAbdomenVideo)+'</section>' : '';
+  const metadata = articleMetadata(url,featuredVideo+takeaways+lessons+recall+enrichment);
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+featuredVideo+takeaways+contents+lessons+recall+enrichment+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
   await page(url,guide.searchTitle??guide.title,guide.metaDescription??guide.subtitle,body,guide.interactive);
 }
 for(const test of tests){
