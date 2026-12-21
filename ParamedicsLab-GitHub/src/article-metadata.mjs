@@ -6,7 +6,8 @@ const publicationDates = {
   '/posts/anaphylaxis-emt-mini-lecture/': ['2026-11-28', '2026-12-02'],
   '/posts/ems-medication-math/': ['2026-11-29', '2026-12-02'],
   '/posts/testing-is-a-joke-until-it-isnt/': ['2026-11-29', '2026-11-29'],
-  '/posts/the-acute-abdomen/': ['2026-11-29', '2026-11-29'],
+  '/posts/acute-abdomen-ems-case/': [null, '2026-12-21'],
+  '/posts/the-acute-abdomen/': ['2026-11-29', '2026-12-21'],
   '/study-guides/aemt-airway-and-ventilation/': ['2026-11-27', '2026-12-03'],
   '/study-guides/aha-acls-review/': ['2026-11-27', '2026-12-02'],
   '/study-guides/aha-bls-review/': ['2026-11-27', '2026-11-28'],
@@ -15,7 +16,7 @@ const publicationDates = {
   '/study-guides/emt-cardiovascular-emergencies/': ['2026-11-30', '2026-11-30'],
   '/study-guides/emt-patient-reassessment/': ['2026-11-27', '2026-12-01'],
   '/study-guides/endocrine-hematologic-emergencies/': ['2026-12-01', '2026-12-02'],
-  '/study-guides/gastrointestinal-urologic-emergencies/': ['2026-12-01', '2026-12-01'],
+  '/study-guides/gastrointestinal-urologic-emergencies/': ['2026-12-01', '2026-12-21'],
   '/study-guides/neonatal-resuscitation-review/': ['2026-11-27', '2026-12-02'],
   '/study-guides/neurologic-emergencies/': ['2026-11-30', '2026-11-30'],
   '/study-guides/out-of-hospital-birth/': ['2026-11-27', '2026-11-28'],
@@ -30,6 +31,11 @@ const publicationDates = {
   '/study-guides/scene-size-up/': ['2026-11-27', '2026-11-28'],
   '/study-guides/trauma-primary-survey/': ['2026-11-27', '2026-11-28'],
 };
+
+export function articleDates(url) {
+  const [datePublished, dateModified] = publicationDates[url] ?? [];
+  return {datePublished: datePublished ?? undefined, dateModified};
+}
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -47,8 +53,9 @@ export function articleMetadata(url, html) {
   const words = html.replace(/<[^>]*>/g, ' ').replace(/&[a-z0-9#]+;/gi, ' ')
     .match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) ?? [];
   const minutes = Math.max(1, Math.ceil(words.length / wordsPerMinute));
-  const dates = publicationDates[url];
+  const {datePublished,dateModified} = articleDates(url);
   return '<ul class="article-meta">'+
-    (dates ? dateItem('Published', dates[0])+dateItem('Updated', dates[1]) : '')+
+    (datePublished ? dateItem('Published',datePublished) : '')+
+    (dateModified ? dateItem('Updated',dateModified) : '')+
     '<li>About '+minutes+' min read</li></ul>';
 }
