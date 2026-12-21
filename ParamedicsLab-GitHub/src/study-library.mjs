@@ -75,7 +75,7 @@ Medication math</textarea>
     <noscript><p>Enable JavaScript to use the review wheel.</p></noscript>
   </div>
 </section>`;
-export const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
+export const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
@@ -89,6 +89,7 @@ const tools = [
 ];
 
 export const studyLibrarySearch = [
+  record(labURL+'#draw-a-dose', 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL'),
   record(labURL+'#review-wheel', reviewWheelTitle, reviewWheelDescription, 'Review', 'spinner random topic classroom EMT AEMT paramedic group review'),
   record(labURL, 'The Lab', labDescription, 'Interactive tools'),
   record(studyTools, 'Study Tools', 'Find flashcards, short practice sets, and clinical reasoning activities.', 'Study hub'),
@@ -134,6 +135,10 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)
       +cards(labActivities,2)
+      +`<section class="home-resources" id="draw-a-dose" aria-labelledby="lab-draw-dose-title">
+        <div class="section-bar"><h2 id="lab-draw-dose-title">Draw a Dose</h2></div>
+        ${renderSyringePractice({custom:true,preview:true,id:'lab-syringe-practice'},escape)}
+      </section>`
       +`<section class="home-resources" id="review-wheel" aria-labelledby="review-wheel-title">
         <div class="section-bar"><h2 id="review-wheel-title">${reviewWheelTitle}</h2></div>
         ${reviewWheelMarkup}
