@@ -47,7 +47,35 @@ const stemiURL = labURL + 'stemi-localization/';
 const strokeURL = labURL + 'neurology-stroke/';
 const strokeTitle = 'Neurology & Stroke Lab';
 const strokeDescription = 'Enter simulated findings in a blank NIH Stroke Scale or score a guided stroke case.';
-export const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
+const reviewWheelURL = labURL + 'review-wheel/';
+const reviewWheelTitle = 'Review Topic Wheel';
+const reviewWheelDescription = 'Enter your own EMS topics or questions and spin to choose what to review next.';
+const reviewWheelMarkup = `<section class="review-wheel" data-review-wheel aria-label="Review topic spinner">
+  <div class="review-wheel-stage">
+    <div class="review-wheel-disc" aria-hidden="true"><canvas width="720" height="720"></canvas></div>
+    <p class="review-wheel-result" data-result role="status" aria-atomic="true">Ready to spin</p>
+    <div class="review-wheel-actions">
+      <button class="button primary" type="button" data-spin disabled>Spin the wheel</button>
+      <button class="button secondary" type="button" data-remove disabled>Remove selected topic</button>
+    </div>
+  </div>
+  <div class="review-wheel-editor">
+    <label for="review-wheel-topics">Review topics</label>
+    <p id="review-wheel-help">Type or paste one topic or question per line. Your list is saved in this browser.</p>
+    <textarea id="review-wheel-topics" rows="11" aria-describedby="review-wheel-help review-wheel-count" spellcheck="false">Scene size-up
+Primary assessment
+Airway and ventilation
+Shock
+Anaphylaxis
+Stroke
+Abdominal pain
+Medication math</textarea>
+    <p id="review-wheel-count" data-wheel-status aria-live="polite"></p>
+    <button class="button secondary" type="button" data-example>Load sample topics</button>
+    <noscript><p>Enable JavaScript to use the review wheel.</p></noscript>
+  </div>
+</section>`;
+export const labActivities = [record(reviewWheelURL, reviewWheelTitle, reviewWheelDescription, 'Review', 'spinner random topic classroom EMT AEMT paramedic group review'), record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(drawDoseURL, 'Draw a Dose', drawDoseDescription, 'Medication math', 'syringe concentration injectable dose mL'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
@@ -100,6 +128,8 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
     wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
   await page(missedQuestionURL,missedQuestionTitle,missedQuestionDescription,
     column(intro(toolsIndex,missedQuestionTitle,missedQuestionDescription)+missedQuestionMarkup),{script:'missed-question.js'});
+  await page(reviewWheelURL,reviewWheelTitle,reviewWheelDescription,
+    wide(intro(labIndex,reviewWheelTitle,reviewWheelDescription)+reviewWheelMarkup),{script:'review-wheel.js'});
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)+cards(labActivities,2)));
   await page(strokeURL, strokeTitle, strokeDescription,
