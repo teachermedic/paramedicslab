@@ -45,7 +45,7 @@ function mountSyringePractice(lab) {
   const custom = lab.querySelector('[data-custom]');
   let activeProblem;
   const find = selector => lab.querySelector(selector);
-  const svg = find('svg');
+  const svg = find('[data-controls] svg');
   const readout = find('output');
   const feedback = find('[data-dose-feedback]');
   const check = find('[data-check]');
@@ -68,7 +68,7 @@ function mountSyringePractice(lab) {
       marks.push('<path d="M'+x+' 43v'+(labeled ? 15 : middle ? 11 : 7)+'"/>');
       if (labeled) marks.push('<text x="'+x+'" y="34">'+volume(amount)+'</text>');
     }
-    find('[data-scale]').innerHTML = marks.join('');
+    svg.querySelector('[data-scale]').innerHTML = marks.join('');
     svg.setAttribute('aria-valuemax', capacity / 100);
   }
 
@@ -76,9 +76,9 @@ function mountSyringePractice(lab) {
     const { capacity, step } = syringes[selected];
     drawn = Math.max(0, Math.min(capacity, Math.round(amount / step) * step));
     const width = drawn / capacity * length;
-    find('[data-fluid]').setAttribute('x', tip - width);
-    find('[data-fluid]').setAttribute('width', width);
-    for (const part of lab.querySelectorAll('[data-plunger]')) {
+    svg.querySelector('[data-fluid]').setAttribute('x', tip - width);
+    svg.querySelector('[data-fluid]').setAttribute('width', width);
+    for (const part of svg.querySelectorAll('[data-plunger]')) {
       part.setAttribute('transform', 'translate('+(-width)+',0)');
     }
     svg.setAttribute('aria-valuenow', volume(drawn));
@@ -185,14 +185,17 @@ function mountSyringePractice(lab) {
   }
 
   const setupFeedback = find('[data-setup-feedback]');
+  const preview = find('[data-syringe-preview]');
   custom.hidden = false;
   custom.addEventListener('input', () => {
     controls.hidden = true;
+    if (preview) preview.hidden = false;
     setupFeedback.textContent = '';
   });
   custom.addEventListener('submit', event => {
     event.preventDefault();
     controls.hidden = true;
+    if (preview) preview.hidden = false;
     activeProblem = customProblem(custom.elements);
     if (!activeProblem) {
       setupFeedback.textContent = 'Enter a positive decimal for each amount and the label volume.';
@@ -208,6 +211,7 @@ function mountSyringePractice(lab) {
     guided.checked = false;
     loadProblem();
     controls.hidden = false;
+    if (preview) preview.hidden = true;
     const demonstration = (event.submitter?.value ?? custom.elements.mode?.value) === 'demonstrate';
     controls.classList.toggle('syringe-demonstration', demonstration);
     if (demonstration) {
