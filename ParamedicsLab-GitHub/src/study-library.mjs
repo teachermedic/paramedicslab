@@ -131,7 +131,12 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
   await page(reviewWheelURL,reviewWheelTitle,reviewWheelDescription,
     wide(intro(labIndex,reviewWheelTitle,reviewWheelDescription)+reviewWheelMarkup),{script:'review-wheel.js'});
   await page(labURL,'The Lab',labDescription,
-    wide(intro(pack('/','Home'),'The Lab',labDescription)+cards(labActivities,2)));
+    wide(intro(pack('/','Home'),'The Lab',labDescription)
+      +cards(labActivities.map(item=>item.url===reviewWheelURL ? {...item,url:'#review-wheel'} : item),2)
+      +`<section class="home-resources" id="review-wheel" aria-labelledby="review-wheel-title">
+        <div class="section-bar"><h2 id="review-wheel-title">${reviewWheelTitle}</h2></div>
+        ${reviewWheelMarkup}
+      </section>`),{script:'review-wheel.js'});
   await page(strokeURL, strokeTitle, strokeDescription,
     column(intro(labIndex, strokeTitle, strokeDescription)
       + '<section class="player" aria-labelledby="nihss-heading"><h2 id="nihss-heading">Enter NIH Stroke Scale findings</h2>'
