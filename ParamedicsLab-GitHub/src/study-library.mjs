@@ -47,7 +47,6 @@ const stemiURL = labURL + 'stemi-localization/';
 const strokeURL = labURL + 'neurology-stroke/';
 const strokeTitle = 'Neurology & Stroke Lab';
 const strokeDescription = 'Enter simulated findings in a blank NIH Stroke Scale or score a guided stroke case.';
-const reviewWheelURL = labURL + 'review-wheel/';
 const reviewWheelTitle = 'Review Topic Wheel';
 const reviewWheelDescription = 'Enter your own EMS topics or questions and spin to choose what to review next.';
 const reviewWheelMarkup = `<section class="review-wheel" data-review-wheel aria-label="Review topic spinner">
@@ -130,8 +129,6 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
     wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
   await page(missedQuestionURL,missedQuestionTitle,missedQuestionDescription,
     column(intro(toolsIndex,missedQuestionTitle,missedQuestionDescription)+missedQuestionMarkup),{script:'missed-question.js'});
-  await page(reviewWheelURL,reviewWheelTitle,reviewWheelDescription,
-    wide(intro(labIndex,reviewWheelTitle,reviewWheelDescription)+reviewWheelMarkup),{script:'review-wheel.js'});
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)
       +cards(labActivities,2)
