@@ -1,8 +1,8 @@
 export const acuteAbdomenPost = {
   slug:'the-acute-abdomen',
   categories: ['medical-emergencies','abdominal-emergencies'],
-  title:'The Acute Abdomen',
-  summary:'From the kidney stone dance to gallbladder pain felt in the shoulder blade, learn which clues matter when EMS responds to acute abdominal pain.',
+  title:'Acute Abdominal Pain in EMS: Assessment and Red Flags',
+  summary:'Learn how to assess acute abdominal pain in EMS. Explore referred pain, common causes, and findings that can change transport urgency.',
   blocks:[
     {type:'paragraph', text:'A sudden cramp in your midsection might feel like a minor inconvenience. On an EMS call, it can be the first piece of a high-stakes puzzle. Don’t write it off as “Taco Bell-itis” just yet.'},
     {type:'paragraph', text:'An acute abdomen is a clinical presentation that raises concern for a serious abdominal problem and calls for urgent evaluation. The pain can come on suddenly or build over hours. And what feels like a stomachache could come from an inflamed gallbladder, a ruptured abdominal aortic aneurysm, or even myocardial ischemia. Sounds fun, huh?'},
@@ -34,7 +34,7 @@ export const acuteAbdomenPost = {
     {type:'paragraph', text:'A patient who can’t sit still, one who braces for every road bump, and one who barely mentions pain but looks pale are giving you different pieces of information. Listen to the story, explain your exam as you go, and reassess after any change in symptoms or condition.'},
     {type:'paragraph', text:'At handoff, say when the pain started, where it began and where it went, what you saw on exam, and what changed in the patient’s vital signs or mental status. That gives the receiving team a better place to start than “it’s probably just a stomachache.”'}
   ],
-  related:['gastrointestinal-urologic-emergencies','primary-assessment','sample-opqrst','emt-patient-reassessment','pregnancy-gynecologic-emergencies','paramedic-serial-12-lead-ecg'],
+  related:['primary-assessment','sample-opqrst','emt-patient-reassessment','pregnancy-gynecologic-emergencies','paramedic-serial-12-lead-ecg'],
   refs:[
     ['https://www.aafp.org/afp/2023/0600/acute-abdominal-pain-adults','AAFP: Acute Abdominal Pain in Adults'],
     ['https://www.merckmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain','Merck Manual: Acute Abdominal Pain'],

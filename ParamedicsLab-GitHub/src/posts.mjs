@@ -11,8 +11,8 @@ export const posts = [
       "medical-emergencies",
       "abdominal-emergencies"
     ],
-    "title": "The Acute Abdomen: What Would Make You Move Faster?",
-    "summary": "Work through an EMS abdominal pain call, watch The Acute Abdomen, and practice a radio report that gives the ED the findings that matter.",
+    "title": "EMS Abdominal Pain Case: What Would Make You Move Faster?",
+    "summary": "Work a case of sudden abdominal pain with near-syncope. Decide what changes transport urgency and practice giving an ED radio report.",
     "blocks": [
       {
         "type": "paragraph",

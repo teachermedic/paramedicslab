@@ -17,7 +17,7 @@ import {assessments as tests,assessmentAliases} from './src/assessments.mjs';
 import {expandFeaturedCases} from './src/featured-cases.mjs';
 import {buildSiteInformation} from './src/site-information.mjs';
 import {renderSyringePractice} from './src/syringe-practice.mjs';
-import {articleMetadata} from './src/article-metadata.mjs';
+import {articleDates,articleMetadata} from './src/article-metadata.mjs';
 
 const guides = [...foundations, ...expandedGuides, ...levelGuides];
 const guidesBySlug = new Map(guides.map(guide=>[guide.slug,guide]));
@@ -59,9 +59,10 @@ const groupURL = group => (topics.some(topic=>topic.slug===group) ? paths.topics
 const postCategories = [studySkills,...topics.map(topic=>({...topic,url:groupURL(topic.slug)}))];
 const categoriesForPost = post => postCategories.filter(category=>post.categories?.includes(category.slug));
 const groupName = group => [...topics,...tracks].find(item=>item.slug===group).title;
-const resourceBreadcrumb = (item, fallback, href) => item.group
-  ? breadcrumb(groupName(item.group),groupURL(item.group))
-  : breadcrumb(fallback,href);
+const resourceParent = (item, fallback, href) => item.group
+  ? [groupName(item.group),groupURL(item.group)]
+  : [fallback,href];
+const resourceBreadcrumb = (item, fallback, href) => breadcrumb(...resourceParent(item,fallback,href));
 const educationNote = 'Independent study material for EMS learners. Use the official course for certification and your local protocols and scope for patient care.';
 const icons = {
   pulse:'<path d="M2 12h5l3-7 4 14 3-7h5"/>',
@@ -99,10 +100,34 @@ const fda = ['https://www.fda.gov/medical-devices/products-and-medical-procedure
 const manualVentilation = ['https://pubmed.ncbi.nlm.nih.gov/35001826/','NAEMSP Position Statement on Prehospital Manual Ventilation'];
 const dataJson = v=>JSON.stringify(v).replace(/</g,'\\u003c');
 const written = [];
-async function page(url,title,description,main,{index=true,script='',data}={}){
+const defaultShareImage = '/assets/ambulance-training.webp';
+const assetURL = file => '/assets/'+encodeURIComponent(file);
+const shareImages = {
+  '/study-guides/gastrointestinal-urologic-emergencies/': assetURL('gi-obstructing-ureteral-stone.webp'),
+  '/study-guides/paramedic-waveform-capnography/': assetURL('aemt-capnography-patterns.webp'),
+  '/study-guides/paramedic-serial-12-lead-ecg/': assetURL('ecg-serial-inferior.webp'),
+  [ecgLabURL]: assetURL('ecg-j-point.webp'),
+  [labURL+'stemi-localization/']: assetURL('stemi-inferior-recording.webp')
+};
+async function page(url,title,description,main,{index=true,script='',data,headline,parent,shareImage=shareImages[url]}={}){
   const pageTitle = title+' | ParamedicsLab';
   const canonical = origin+url;
-  const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(pageTitle)+'</title><meta name="description" content="'+escape(description)+'">'+(url==='/'?'<meta name="google-site-verification" content="09lUS3NGnhi35aEfpvOTt8iG1oTpZqgXtlqPTJVdM9I">':'')+'<meta name="theme-color" content="#f8f9f3"><link rel="canonical" href="'+escape(canonical)+'">'+(!index?'<meta name="robots" content="noindex,follow">':'')+'<meta property="og:title" content="'+escape(pageTitle)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+escape(canonical)+'"><meta property="og:image" content="'+origin+'/assets/ambulance-training.webp"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><a href="#main" class="skip">Skip to content</a><header class="site-header"><div class="wrap nav-row">'+logo+'<nav class="main-nav" aria-label="Main navigation">'+nav(url)+'</nav>'+headerActions+'</div></header>'+searchDialog+'<main id="main">'+main+'</main><footer class="site-footer"><div class="wrap footer-grid"><div>'+logo+'<p>Study resources for EMS learners.</p></div><nav aria-label="Footer navigation">'+footerItems.map(([href,label])=>'<a href="'+href+'">'+escape(label)+'</a>').join('')+'</nav><p class="fine-print footer-disclaimer"><strong>Medical disclaimer.</strong> ParamedicsLab is for educational purposes only. Its content is not medical advice. For patient care, follow your local protocols, scope of practice, and medical direction.</p></div></footer>'+(data!==undefined?'<script type="application/json" id="page-data">'+dataJson(data)+'</script>':'')+(script?'<script type="module" src="/assets/'+script+'"></script>':'')+(main.includes(' data-syringe-practice="')?'<script type="module" src="/assets/syringe-practice.js?v=3"></script>':'')+'<script type="module" src="/assets/header-search.js"></script></body></html>';
+  const socialImage = new URL(shareImage??defaultShareImage,origin).href;
+  const graph = [];
+  if(index && parent){
+    const trail = [['Home','/'],parent,[headline??title,url]];
+    graph.push({'@type':'BreadcrumbList',itemListElement:trail.map(([name,path],i)=>({
+      '@type':'ListItem',position:i+1,name,item:origin+path
+    }))});
+  }
+  if(index && headline){
+    graph.push({'@type':'Article',headline,description,mainEntityOfPage:canonical,
+      author:{'@type':'Person',name:author.name,url:origin+author.url},
+      ...articleDates(url),image:shareImage ? [socialImage] : undefined
+    });
+  }
+  const structuredData = graph.length ? '<script type="application/ld+json">'+dataJson({'@context':'https://schema.org','@graph':graph})+'</script>' : '';
+  const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(pageTitle)+'</title><meta name="description" content="'+escape(description)+'">'+(url==='/'?'<meta name="google-site-verification" content="09lUS3NGnhi35aEfpvOTt8iG1oTpZqgXtlqPTJVdM9I">':'')+'<meta name="theme-color" content="#f8f9f3"><link rel="canonical" href="'+escape(canonical)+'">'+(!index?'<meta name="robots" content="noindex,follow">':'')+'<meta property="og:title" content="'+escape(pageTitle)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+escape(canonical)+'"><meta property="og:image" content="'+escape(socialImage)+'"><meta property="og:type" content="'+(headline?'article':'website')+'"><meta name="twitter:card" content="summary_large_image">'+structuredData+'<link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><a href="#main" class="skip">Skip to content</a><header class="site-header"><div class="wrap nav-row">'+logo+'<nav class="main-nav" aria-label="Main navigation">'+nav(url)+'</nav>'+headerActions+'</div></header>'+searchDialog+'<main id="main">'+main+'</main><footer class="site-footer"><div class="wrap footer-grid"><div>'+logo+'<p>Study resources for EMS learners.</p></div><nav aria-label="Footer navigation">'+footerItems.map(([href,label])=>'<a href="'+href+'">'+escape(label)+'</a>').join('')+'</nav><p class="fine-print footer-disclaimer"><strong>Medical disclaimer.</strong> ParamedicsLab is for educational purposes only. Its content is not medical advice. For patient care, follow your local protocols, scope of practice, and medical direction.</p></div></footer>'+(data!==undefined?'<script type="application/json" id="page-data">'+dataJson(data)+'</script>':'')+(script?'<script type="module" src="/assets/'+script+'"></script>':'')+(main.includes(' data-syringe-practice="')?'<script type="module" src="/assets/syringe-practice.js?v=3"></script>':'')+'<script type="module" src="/assets/header-search.js"></script></body></html>';
   const dir = join('dist',url.slice(1));
   await mkdir(dir,{recursive:true});
   await writeFile(join(dir,'index.html'),document);
@@ -142,6 +167,17 @@ const abdominalGuideSlug = 'gastrointestinal-urologic-emergencies';
 const acuteAbdomenVideo = posts.find(post=>post.slug==='acute-abdomen-ems-case').blocks.find(block=>block.type==='video');
 const acuteAbdomenAnchor = 'acute-abdomen-video';
 const acuteAbdomenGuideLink = guideURL(abdominalGuideSlug)+'#'+acuteAbdomenAnchor;
+const abdominalResources = [
+  [postURL('acute-abdomen-ems-case'),'Work the EMS abdominal pain case'],
+  [postURL('the-acute-abdomen'),'Review acute abdominal pain assessment and red flags'],
+  [guideURL(abdominalGuideSlug),'Explore the interactive GI and urologic emergencies guide']
+];
+function abdominalReading(url){
+  if(!abdominalResources.some(([href])=>href===url)) return '';
+  const links = abdominalResources.filter(([href])=>href!==url).map(([href,label])=>
+    '<li><a href="'+escape(href)+'">'+escape(label)+'</a></li>').join('');
+  return '<section class="article-section"><h2>Continue studying abdominal emergencies</h2><ul class="study-list">'+links+'</ul></section>';
+}
 const [featuredPost,...recentPosts] = posts.slice(0,3);
 const homeLab = `<section class="home-resources" aria-labelledby="home-lab-title">
   <div class="section-bar"><h2 id="home-lab-title">The Lab</h2><a class="inline-link" href="${labURL}">Open The Lab</a></div>
@@ -307,8 +343,11 @@ for(const post of posts){
   const related=(post.related??[]).map(slug=>guidesBySlug.get(slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
   const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
-  await page(url,post.title,post.summary,body);
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  const postImage = post.blocks.find(block=>block.type==='image');
+  const shareImage = postImage ? assetURL(postImage.file)
+    : post.slug==='acute-abdomen-ems-case' ? 'https://i.ytimg.com/vi/'+acuteAbdomenVideo.id+'/hqdefault.jpg' : undefined;
+  await page(url,post.title,post.summary,body,{headline:post.title,parent:['Posts',paths.posts],shareImage});
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
   const links = chapters.map(([title],index) => ['section-'+(index+1),title]);
@@ -384,8 +423,10 @@ for(const guide of guides){
   const featuredVideo = guide.slug===abdominalGuideSlug
     ? '<section class="article-section" id="'+acuteAbdomenAnchor+'"><h2>'+escape(acuteAbdomenVideo.title)+'</h2>'+renderPostBlock.video(acuteAbdomenVideo)+'</section>' : '';
   const metadata = articleMetadata(url,featuredVideo+takeaways+lessons+recall+enrichment);
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+featuredVideo+takeaways+contents+lessons+recall+enrichment+continueReading+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
-  await page(url,guide.searchTitle??guide.title,guide.metaDescription??guide.subtitle,body,guide.interactive);
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+featuredVideo+takeaways+contents+lessons+recall+enrichment+continueReading+abdominalReading(url)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  await page(url,guide.searchTitle??guide.title,guide.metaDescription??guide.subtitle,body,{
+    ...guide.interactive,headline:guide.title,parent:resourceParent(guide,'Study Guides',paths.guides)
+  });
 }
 for(const test of tests){
   const {timedMinutes,subjects,preview} = test;
@@ -397,7 +438,7 @@ for(const test of tests){
   const examOptions=timedMinutes?'<fieldset class="mode-select"><legend>Choose practice mode</legend><label><input name="mode" type="radio" value="review" checked> Review with feedback</label><label><input name="mode" type="radio" value="timed"> Timed · '+timedMinutes+' minutes</label></fieldset>':'';
   const body='<div class="wrap inner">'+resourceBreadcrumb(test,'Practice Tests',paths.tests)+'<div class="quiz-column"><div class="page-heading"><span class="tag">'+escape(test.category)+'</span><h1>'+escape(test.title)+'</h1><p>'+intro+'</p>'+'<div class="hero-meta">'+metaIcon('layers',learnerLabel(test,'test'))+'</div></div>'+coverage+sample+'<section class="player" id="player"><div class="player-start"><p>'+ (timedMinutes?'Review mode explains each answer as you go. Timed mode shows explanations when you finish.':'See the explanation after each answer, then compare your results at the end.')+'</p>'+examOptions+'<button type="button" id="start" class="button primary">Start practice</button></div></section><noscript><p>Enable JavaScript to take the interactive quiz. You can still read the <a href="'+guideURL(test.guide)+'">related study guide</a>.</p></noscript><p class="fine-print">Original practice questions for self-study. Scores show performance on this set.</p><a class="inline-link" href="'+guideURL(test.guide)+'">Read the related study guide</a>'+airwayReview+sources(test.refs)+'</div></div>';
   const questions=test.questions.map(q=>({...q,guide:guideURL(q.guide??test.guide)}));
-  await page(testURL(test.slug),test.searchTitle??test.title,test.metaDescription??intro,body,{script:'player.js',data:{kind:'quiz',questions,timedMinutes,topicResults:test.topicResults}});
+  await page(testURL(test.slug),test.searchTitle??test.title,test.metaDescription??intro,body,{parent:resourceParent(test,'Practice Tests',paths.tests),script:'player.js',data:{kind:'quiz',questions,timedMinutes,topicResults:test.topicResults}});
 }
 for(const [slug,assessment] of assessmentAliases){
   const target = testURL(assessment);
@@ -415,12 +456,14 @@ for(const item of scenarios){
   const introduction = item.stages.length+' decisions with new findings between steps.'+(item.debrief ? ' A debrief follows the last decision.' : '');
   const main='<div class="wrap inner">'+resourceBreadcrumb(item,'Case Lab',paths.scenarios)+'<div class="quiz-column"><div class="page-heading"><span class="tag">'+escape(item.category)+'</span><h1>'+escape(item.title)+'</h1><p>'+escape(item.summary)+'</p>'+'<div class="hero-meta">'+metaIcon('layers',learnerLabel(item,'case'))+'</div></div>'+briefing+'<section class="player" id="player"><div class="player-start"><p>'+escape(introduction)+'</p><button type="button" id="start" class="button primary">'+(item.briefing?'Start case':'Start drill')+'</button></div></section><noscript><p>Enable JavaScript to work the interactive case, or read the <a href="'+guideURL(item.guide)+'">related study guide</a>.</p></noscript><p class="fine-print">Fictional case for EMS case discussion and self-study.</p>'+caseReview+sources(item.refs??(item.slug==='shortness-of-breath'?[fda,manualVentilation]:[]))+'</div></div>';
   const questions=item.stages.map(([stage,context,prompt,choices,correct,rationale])=>({stage,context,prompt,choices,correct,rationale,guide:guideURL(item.guide)}));
-  await page(caseURL(item.slug),item.title,item.summary,main,{script:'player.js',data:{kind:'case',questions,debrief:item.debrief}});
+  await page(caseURL(item.slug),item.title,item.summary,main,{parent:resourceParent(item,'Case Lab',paths.scenarios),script:'player.js',data:{kind:'case',questions,debrief:item.debrief}});
 }
 await buildStudyLibrary({page,heading,breadcrumb,escape,sources});
 // Monitor simulator is temporarily unpublished; retain its source for refinement.
 // Remove stale built files so the direct URL and simulator assets are unavailable.
-await rm(join('dist',labURL.slice(1),'monitor-simulator'),{recursive:true,force:true});
+for(const retired of ['monitor-simulator','review-wheel']){
+  await rm(join('dist',labURL.slice(1),retired),{recursive:true,force:true});
+}
 
 await buildECGLab({page,heading,breadcrumb,escape,sources});
 await buildPracticeBanks({page,heading,breadcrumb,escape,sources});
@@ -466,7 +509,10 @@ if(postImages.size){
 const postMedia = new Set(posts.flatMap(post=>post.blocks.filter(block=>block.type==='audio'||block.type==='download').map(block=>block.file)));
 for (const file of postMedia) await copyFile(join('src/post-media',file),join('dist/assets',file));
 for (const file of [...guideImages,...stemiAssets]) await copyFile(join('src/guide-images',file),join('dist/assets',file));
-await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+written.map(url=>'  <url><loc>'+escape(origin+url)+'</loc></url>').join('\n')+'\n</urlset>\n');
+await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+written.map(url=>{
+  const {dateModified} = articleDates(url);
+  return '  <url><loc>'+escape(origin+url)+'</loc>'+(dateModified?'<lastmod>'+escape(dateModified)+'</lastmod>':'')+'</url>';
+}).join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const redirects = await readFile('src/_redirects','utf8');
 const educatorsRedirect = educatorsEnabled ? '' : `${educatorsURL.slice(0,-1)} ${paths.guides} 302
