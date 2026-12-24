@@ -165,7 +165,7 @@ const breathingCaseLink = '<a class="inline-link" href="'+caseURL(breathingCaseS
 const aemtPracticeLink = '<a class="inline-link" href="'+aemtPracticeURL+'">Practice AEMT airway and perfusion decisions</a>';
 const abdominalGuideSlug = 'gastrointestinal-urologic-emergencies';
 const acuteAbdomenVideo = posts.find(post=>post.slug==='acute-abdomen-ems-case').blocks.find(block=>block.type==='video');
-const anaphylaxisVideoPost = posts.find(post=>post.slug==='anaphylaxis-ems-video');
+const anaphylaxisVideoPost = posts.find(post=>post.slug==='anaphylaxis-emt-mini-lecture');
 const anaphylaxisVideo = anaphylaxisVideoPost.blocks.find(block=>block.type==='video');
 const videoThumbnail = video => 'https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg';
 function featuredVideoCard(url,video,title,description) {
@@ -185,9 +185,8 @@ const abdominalCaseURL = postURL('acute-abdomen-ems-case');
 const anaphylaxisVideoURL = postURL(anaphylaxisVideoPost.slug);
 const relatedAssessmentPractice = new Map([
   [anaphylaxisVideoURL, [abdominalCaseURL,'Work the EMS abdominal pain case and decide what changes transport urgency']],
-  [abdominalCaseURL, [anaphylaxisVideoURL,'Practice identifying treatment priorities in an EMS anaphylaxis scenario']],
-  [guideURL(abdominalGuideSlug), [anaphylaxisVideoURL,'Compare assessment priorities in an EMS anaphylaxis scenario']],
-  [postURL('anaphylaxis-emt-mini-lecture'), [anaphylaxisVideoURL,'Watch the anaphylaxis video and work the EMS case']]
+  [abdominalCaseURL, [anaphylaxisVideoURL,'Review anaphylaxis recognition and first decisions in EMS']],
+  [guideURL(abdominalGuideSlug), [anaphylaxisVideoURL,'Review how EMS recognizes and assesses anaphylaxis']]
 ]);
 function relatedAssessmentLink(url){
   const related = relatedAssessmentPractice.get(url);
@@ -242,7 +241,7 @@ const home = `<section class="hero"><div class="wrap hero-grid">
   <div class="section-bar"><h2 id="home-featured-title">FEATURED</h2></div>
   <div class="home-featured-grid">
     ${featuredVideoCard(acuteAbdomenGuideLink,acuteAbdomenVideo,'The Acute Abdomen','Watch in the abdominal emergencies study guide.')}
-    ${featuredVideoCard(postURL(anaphylaxisVideoPost.slug),anaphylaxisVideo,anaphylaxisVideoPost.title,'Watch the video and work an EMS anaphylaxis scenario.')}
+    ${featuredVideoCard(postURL(anaphylaxisVideoPost.slug),anaphylaxisVideo,anaphylaxisVideoPost.title,'Watch the anaphylaxis video and review recognition, shock, and epinephrine.')}
   </div>
 </section>
 </section>
@@ -369,7 +368,7 @@ for(const post of posts){
   const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.showSummary===false?'':post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedAssessmentLink(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   const postImage = post.blocks.find(block=>block.type==='image');
   const postVideo = post.blocks.find(block=>block.type==='video');
-  const shareImage = postImage ? assetURL(postImage.file) : postVideo ? videoThumbnail(postVideo) : undefined;
+  const shareImage = postVideo ? videoThumbnail(postVideo) : postImage ? assetURL(postImage.file) : undefined;
   await page(url,post.title,post.summary,body,{headline:post.title,parent:['Posts',paths.posts],shareImage});
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
@@ -537,6 +536,7 @@ await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<url
   return '  <url><loc>'+escape(origin+url)+'</loc>'+(dateModified?'<lastmod>'+escape(dateModified)+'</lastmod>':'')+'</url>';
 }).join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
+await rm(join('dist','posts','anaphylaxis-ems-video'),{recursive:true,force:true});
 const redirects = await readFile('src/_redirects','utf8');
 const educatorsRedirect = educatorsEnabled ? '' : `${educatorsURL.slice(0,-1)} ${paths.guides} 302
 ${educatorsURL} ${paths.guides} 302
