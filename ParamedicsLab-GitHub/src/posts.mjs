@@ -67,6 +67,65 @@ export const posts = [
       ]
     ]
   },
+  {
+    "slug": "anaphylaxis-ems-video",
+    "categories": [
+      "medical-emergencies"
+    ],
+    "title": "Anaphylaxis in EMS: What Comes First?",
+    "summary": "Watch Eric McCullough’s video, then work through an EMS scenario about recognizing anaphylaxis and deciding what comes first.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A patient tells you their throat feels tight a few minutes after eating. Their voice is getting hoarse, and they’re wheezing. You don’t see hives. What would make you act now, and what can your partner do while you’re treating the patient?"
+      },
+      {
+        "type": "video",
+        "id": "VuoulC3pYZI",
+        "title": "Now What? — Anaphylaxis"
+      },
+      {
+        "type": "heading",
+        "text": "What changes your urgency?"
+      },
+      {
+        "type": "paragraph",
+        "text": "The timing and the change in voice matter. Hoarseness after a likely allergen exposure raises concern for laryngeal involvement. Wheezing suggests lower-airway involvement. Ask about the exposure as your crew assesses airway, breathing, and circulation. Anaphylaxis can occur without hives or other skin findings."
+      },
+      {
+        "type": "heading",
+        "text": "What can your crew do in parallel?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Intramuscular epinephrine is first-line treatment for anaphylaxis. Give or assist with it according to your scope and local protocol. As one person handles epinephrine, the other can prepare airway and ventilation equipment, assess perfusion, and coordinate transport. Antihistamines can help skin symptoms, but they do not treat airway compromise or shock and should not delay epinephrine."
+      },
+      {
+        "type": "heading",
+        "text": "Change one finding"
+      },
+      {
+        "type": "reveal",
+        "prompt": "The wheezing has eased, but the patient is now pale, less alert, and has a weaker radial pulse. What changed?",
+        "answer": "The new findings raise concern for worsening perfusion. Reassess airway, breathing, and circulation together. Follow your protocol for ongoing anaphylaxis and shock care, and communicate the change early. The improvement in one respiratory finding doesn’t establish that the patient is recovering."
+      },
+      {
+        "type": "link",
+        "href": "/posts/anaphylaxis-emt-mini-lecture/",
+        "label": "Review the anaphylaxis mini-lecture and illustrated worksheet"
+      }
+    ],
+    "refs": [
+      [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7607509/",
+        "Cardona et al. World Allergy Organization anaphylaxis guidance 2020."
+      ],
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/38108678/",
+        "Golden et al. Anaphylaxis: A 2023 practice parameter update."
+      ]
+    ]
+  },
   missedQuestionPost,
   medicationMathPost,
   testingIsAJokePost,
