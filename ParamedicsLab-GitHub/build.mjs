@@ -265,7 +265,7 @@ const home = `<section class="hero"><div class="wrap hero-grid">
 </div>`;
 await page('/',homeTitle,homeDescription,home);
 function heading(title,description,{byline=false,metadata=''}={}){
-  return '<div class="page-heading"><h1>'+escape(title)+'</h1>'+(byline?authorByline:'')+metadata+'<p>'+escape(description)+'</p></div>';
+  return '<div class="page-heading"><h1>'+escape(title)+'</h1>'+(byline?authorByline:'')+metadata+(description?'<p>'+escape(description)+'</p>':'')+'</div>';
 }
 function cards(list,type){
   return '<div class="resource-grid">'+list.map(item=>card(item,type)).join('')+'</div>';
@@ -366,7 +366,7 @@ for(const post of posts){
   const related=(post.related??[]).map(slug=>guidesBySlug.get(slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
   const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedAssessmentLink(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.showSummary===false?'':post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedAssessmentLink(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   const postImage = post.blocks.find(block=>block.type==='image');
   const postVideo = post.blocks.find(block=>block.type==='video');
   const shareImage = postImage ? assetURL(postImage.file) : postVideo ? videoThumbnail(postVideo) : undefined;
