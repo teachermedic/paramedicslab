@@ -4,9 +4,10 @@ export const anaphylaxisPost = {
   slug: 'anaphylaxis-emt-mini-lecture',
   categories: ['medical-emergencies'],
   title: 'Anaphylaxis for EMTs: Recognition, Shock, and Epinephrine',
-  summary: 'EMT anaphylaxis review with a lecture, transcript, and illustrated worksheet.',
+  summary: 'EMT anaphylaxis review with a video, mini-lecture, transcript, and illustrated worksheet.',
   showSummary: false,
   blocks: [
+    {type:'video', id:'VuoulC3pYZI', title:'Now What? — Anaphylaxis'},
     {type:'paragraph', text:'Anaphylaxis is a scary, life-threatening emergency that calls for a quick assessment and early decisions. The lecture walks through what happens to the airways and circulation, which findings to look for, and how to distinguish epinephrine dose from concentration.'},
     {type:'heading', text:'Listen to the mini-lecture'},
     {type:'audio', file:'anaphylaxis-emt-lecture.mp3', label:'Anaphylaxis EMT mini-lecture'},
