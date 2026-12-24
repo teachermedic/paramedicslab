@@ -437,3 +437,20 @@
 @media (max-width: 700px) {
   .review-wheel { grid-template-columns: minmax(0, 1fr); }
 }
+.home-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(.75rem,2vw,1.25rem);
+}
+.home-featured-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: .75rem;
+}
+@media (max-width: 700px) {
+  .home-featured-grid { grid-template-columns: minmax(0,1fr); }
+}
