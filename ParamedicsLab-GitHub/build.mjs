@@ -181,6 +181,20 @@ const abdominalResources = [
   [postURL('the-acute-abdomen'),'Review acute abdominal pain assessment and red flags'],
   [guideURL(abdominalGuideSlug),'Explore the interactive GI and urologic emergencies guide']
 ];
+const abdominalCaseURL = postURL('acute-abdomen-ems-case');
+const anaphylaxisVideoURL = postURL(anaphylaxisVideoPost.slug);
+const relatedAssessmentPractice = new Map([
+  [anaphylaxisVideoURL, [abdominalCaseURL,'Work the EMS abdominal pain case and decide what changes transport urgency']],
+  [abdominalCaseURL, [anaphylaxisVideoURL,'Practice identifying treatment priorities in an EMS anaphylaxis scenario']],
+  [guideURL(abdominalGuideSlug), [anaphylaxisVideoURL,'Compare assessment priorities in an EMS anaphylaxis scenario']],
+  [postURL('anaphylaxis-emt-mini-lecture'), [anaphylaxisVideoURL,'Watch the anaphylaxis video and work the EMS case']]
+]);
+function relatedAssessmentLink(url){
+  const related = relatedAssessmentPractice.get(url);
+  if(!related) return '';
+  const [href,label] = related;
+  return '<section class="article-section"><h2>Related assessment practice</h2><p><a href="'+escape(href)+'">'+escape(label)+'</a></p></section>';
+}
 function abdominalReading(url){
   if(!abdominalResources.some(([href])=>href===url)) return '';
   const links = abdominalResources.filter(([href])=>href!==url).map(([href,label])=>
@@ -352,7 +366,7 @@ for(const post of posts){
   const related=(post.related??[]).map(slug=>guidesBySlug.get(slug));
   const relatedSection=related.length ? '<section class="article-section"><h2>Related study guides</h2><ul class="study-list">'+related.map(guide=>'<li><a href="'+guideURL(guide.slug)+'">'+escape(guide.title)+'</a></li>').join('')+'</ul></section>' : '';
   const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
-  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
+  const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedAssessmentLink(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   const postImage = post.blocks.find(block=>block.type==='image');
   const postVideo = post.blocks.find(block=>block.type==='video');
   const shareImage = postImage ? assetURL(postImage.file) : postVideo ? videoThumbnail(postVideo) : undefined;
@@ -432,7 +446,7 @@ for(const guide of guides){
   const featuredVideo = guide.slug===abdominalGuideSlug
     ? '<section class="article-section" id="'+acuteAbdomenAnchor+'"><h2>'+escape(acuteAbdomenVideo.title)+'</h2>'+renderPostBlock.video(acuteAbdomenVideo)+'</section>' : '';
   const metadata = articleMetadata(url,featuredVideo+takeaways+lessons+recall+enrichment);
-  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+featuredVideo+takeaways+contents+lessons+recall+enrichment+continueReading+abdominalReading(url)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
+  const body = '<div class="wrap inner">'+resourceBreadcrumb(guide,'Study Guides',paths.guides)+'<div class="article-layout"><article><div class="page-heading"><span class="tag">'+escape(guide.category)+'</span><h1>'+escape(guide.title)+'</h1>'+authorByline+metadata+'<p>'+escape(guide.subtitle)+'</p></div>'+featuredVideo+takeaways+contents+lessons+recall+enrichment+continueReading+abdominalReading(url)+relatedAssessmentLink(url)+relatedTrails+sources(guide.refs??(guide.slug==='oxygenation-vs-ventilation'?[fda]:[]))+'</article><aside class="related"><h2>Put it into practice</h2><a class="button primary" href="'+practiceURL+'">'+practiceLabel+'</a>'+caseLink+labLink+(related?'<a class="inline-link" href="'+groupURL(related[0])+'">'+related[1]+'</a>':'')+'</aside></div></div>';
   await page(url,guide.searchTitle??guide.title,guide.metaDescription??guide.subtitle,body,{
     ...guide.interactive,headline:guide.title,parent:resourceParent(guide,'Study Guides',paths.guides)
   });
