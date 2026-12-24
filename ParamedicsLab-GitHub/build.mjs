@@ -165,6 +165,15 @@ const breathingCaseLink = '<a class="inline-link" href="'+caseURL(breathingCaseS
 const aemtPracticeLink = '<a class="inline-link" href="'+aemtPracticeURL+'">Practice AEMT airway and perfusion decisions</a>';
 const abdominalGuideSlug = 'gastrointestinal-urologic-emergencies';
 const acuteAbdomenVideo = posts.find(post=>post.slug==='acute-abdomen-ems-case').blocks.find(block=>block.type==='video');
+const anaphylaxisVideoPost = posts.find(post=>post.slug==='anaphylaxis-ems-video');
+const anaphylaxisVideo = anaphylaxisVideoPost.blocks.find(block=>block.type==='video');
+const videoThumbnail = video => 'https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg';
+function featuredVideoCard(url,video,title,description) {
+  return `<a class="resource-card home-featured-card" href="${escape(url)}">
+    <img src="${escape(videoThumbnail(video))}" width="480" height="360" alt="">
+    <h3>${escape(title)}</h3><p>${escape(description)}</p>
+  </a>`;
+}
 const acuteAbdomenAnchor = 'acute-abdomen-video';
 const acuteAbdomenGuideLink = guideURL(abdominalGuideSlug)+'#'+acuteAbdomenAnchor;
 const abdominalResources = [
@@ -217,10 +226,10 @@ const home = `<section class="hero"><div class="wrap hero-grid">
 </div>
 <section class="wrap browse" aria-labelledby="home-featured-title">
   <div class="section-bar"><h2 id="home-featured-title">FEATURED</h2></div>
-  <a class="featured-post resource-card" href="${acuteAbdomenGuideLink}">
-    <img src="https://i.ytimg.com/vi/${escape(acuteAbdomenVideo.id)}/hqdefault.jpg" width="480" height="360" alt="">
-    <div><h3>${escape(acuteAbdomenVideo.title)}</h3><p>Watch in the abdominal emergencies study guide.</p></div>
-  </a>
+  <div class="home-featured-grid">
+    ${featuredVideoCard(acuteAbdomenGuideLink,acuteAbdomenVideo,'The Acute Abdomen','Watch in the abdominal emergencies study guide.')}
+    ${featuredVideoCard(postURL(anaphylaxisVideoPost.slug),anaphylaxisVideo,anaphylaxisVideoPost.title,'Watch the video and work an EMS anaphylaxis scenario.')}
+  </div>
 </section>
 </section>
 <div class="wrap home-body">
@@ -345,8 +354,8 @@ for(const post of posts){
   const article = post.blocks.map(block=>renderPostBlock[block.type](block,prose)).join('');
   const body='<div class="wrap inner">'+breadcrumb('Posts',paths.posts)+'<article class="quiz-column">'+heading(post.title,post.summary,{byline:true,metadata:articleMetadata(url,article)})+categoryLinks+'<div class="post-content">'+article+'</div>'+abdominalReading(url)+relatedSection+(post.refs?.length?sources(post.refs):'')+'</article></div>';
   const postImage = post.blocks.find(block=>block.type==='image');
-  const shareImage = postImage ? assetURL(postImage.file)
-    : post.slug==='acute-abdomen-ems-case' ? 'https://i.ytimg.com/vi/'+acuteAbdomenVideo.id+'/hqdefault.jpg' : undefined;
+  const postVideo = post.blocks.find(block=>block.type==='video');
+  const shareImage = postImage ? assetURL(postImage.file) : postVideo ? videoThumbnail(postVideo) : undefined;
   await page(url,post.title,post.summary,body,{headline:post.title,parent:['Posts',paths.posts],shareImage});
 }
 function guideContents(chapters, details, hasTrails, hasRecall){
