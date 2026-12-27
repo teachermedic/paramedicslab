@@ -1,3 +1,4 @@
+import {scrollTitle,scrollDescription,scrollEdition} from './ems-scroll.mjs';
 import {strokeExams, nihssItems} from './stroke-exam-cases.mjs';
 import {missedQuestionURL, missedQuestionTitle, missedQuestionDescription, missedQuestionMarkup} from './missed-question.mjs';
 import {stemiDescription,stemiMarkup,stemiTitle} from './stemi-localization.mjs';
@@ -18,6 +19,7 @@ export const findingHub = '/case-lab/change-one-finding/';
 export const orderHub = '/case-lab/what-comes-first/';
 export const trailURL = slug => trailHub + slug + '/';
 const quickURL = studyTools + 'quick-study/';
+const scrollURL = labURL + 'the-scroll/';
 const drawDoseURL = studyTools + 'draw-a-dose/';
 const drawDoseDescription = 'Enter a simulated order and vial label, then practice or demonstrate measuring the dose.';
 const termsURL = studyTools + 'terminology/';
@@ -74,7 +76,7 @@ Medication math</textarea>
     <noscript><p>Enable JavaScript to use the review wheel.</p></noscript>
   </div>
 </section>`;
-export const labActivities = [record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
+export const labActivities = [record(scrollURL,scrollTitle,scrollDescription,'Assessment review','doomscroll patient interview SAMPLE OPQRST'), record(strokeURL, strokeTitle, strokeDescription, 'Stroke practice', 'NIHSS neurology NIH Stroke Scale'), record(stemiURL, stemiTitle, stemiDescription, 'ECG practice', 'STEMI EKG 12 lead inferior anterior septal anteroseptal'), record(ecgLabURL,ecgLabTitle,ecgLabDescription,'Interactive practice','EKG ECG telemetry rhythm strips PR QRS QT QTc axis ST segment'), record('/posts/ems-medication-math/','EMS Medication Math','Convert weights, calculate doses, and work out infusion pump rates.','Medication math')];
 const labDescription = 'Manipulate equipment and work through simulated field tasks.';
 
 const tools = [
@@ -129,6 +131,8 @@ export async function buildStudyLibrary({page, heading, breadcrumb, escape, sour
     wide(intro(pack('/','Home'),'Study Tools','Review terminology, work a short study set, or practice clinical decisions.')+cards(tools,2)));
   await page(missedQuestionURL,missedQuestionTitle,missedQuestionDescription,
     column(intro(toolsIndex,missedQuestionTitle,missedQuestionDescription)+missedQuestionMarkup),{script:'missed-question.js'});
+  await page(scrollURL,scrollTitle+' | EMS Patient Assessment',scrollDescription,
+    wide(intro(labIndex,scrollTitle,scrollDescription)+scrollEdition(escape)),{parent:['The Lab',labURL]});
   await page(labURL,'The Lab',labDescription,
     wide(intro(pack('/','Home'),'The Lab',labDescription)
       +cards(labActivities,2)
