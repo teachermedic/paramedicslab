@@ -454,3 +454,34 @@
 @media (max-width: 700px) {
   .home-featured-grid { grid-template-columns: minmax(0,1fr); }
 }
+.ems-scroll {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+.ems-scroll-edition, .ems-scroll-card {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ems-scroll-edition { background: #eaf2e9; }
+.ems-scroll-card { background: #fff; }
+.ems-scroll-card h3 { margin: .25rem 0 .65rem; font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.ems-scroll-card p, .ems-scroll-card figure { margin: .55rem 0; }
+.ems-scroll-card img, .ems-scroll-card iframe {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+.ems-scroll-card img { height: auto; }
+.ems-scroll-card iframe { aspect-ratio: 16 / 9; border: 0; margin-top: .6rem; }
+.ems-scroll-card figcaption { color: var(--muted); font-size: .875rem; }
+.ems-scroll-card details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .65rem .8rem;
+  margin: .75rem 0;
+  background: #f5f8f3;
+}
+.ems-scroll-card summary { cursor: pointer; font-weight: 700; }
