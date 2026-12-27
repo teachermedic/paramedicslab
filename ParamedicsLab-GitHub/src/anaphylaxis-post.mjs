@@ -3,7 +3,7 @@ import {anaphylaxisTranscript} from './anaphylaxis-transcript.mjs';
 export const anaphylaxisPost = {
   slug: 'anaphylaxis-emt-mini-lecture',
   categories: ['medical-emergencies'],
-  title: 'Anaphylaxis for EMTs: Recognition, Shock, and Epinephrine',
+  title: 'Anaphylaxis and EMS: Recognition, Shock, and Epinephrine',
   summary: 'EMT anaphylaxis review with a video, mini-lecture, transcript, and illustrated worksheet.',
   showSummary: false,
   blocks: [
