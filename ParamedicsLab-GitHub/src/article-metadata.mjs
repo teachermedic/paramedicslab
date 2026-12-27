@@ -3,7 +3,7 @@ const publicationDates = {
   '/study-guides/behavioral-health-emergencies/': ['2026-12-06', '2026-12-06'],
   '/posts/you-studied-why-didnt-your-score-improve/': ['2026-12-04', '2026-12-04'],
   '/posts/10-things-to-know-about-emt-school/': ['2026-11-28', '2026-11-28'],
-  '/posts/anaphylaxis-emt-mini-lecture/': ['2026-11-28', '2026-12-24'],
+  '/posts/anaphylaxis-emt-mini-lecture/': ['2026-11-28', '2026-12-26'],
   '/posts/ems-medication-math/': ['2026-11-29', '2026-12-02'],
   '/posts/testing-is-a-joke-until-it-isnt/': ['2026-11-29', '2026-11-29'],
   '/posts/acute-abdomen-ems-case/': [null, '2026-12-21'],
