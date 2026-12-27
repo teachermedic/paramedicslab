@@ -7,7 +7,10 @@ export const anaphylaxisPost = {
   summary: 'EMT anaphylaxis review with a video, mini-lecture, transcript, and illustrated worksheet.',
   showSummary: false,
   blocks: [
-    {type:'video', id:'VuoulC3pYZI', title:'Now What? — Anaphylaxis'},
+    {type:'heading', text:'Anaphylaxis Video, Part 1'},
+    {type:'video', id:'VuoulC3pYZI', title:'Now What? — Anaphylaxis, Part 1'},
+    {type:'heading', text:'Anaphylaxis Video, Part 2'},
+    {type:'video', id:'vu8YM_XftKY', title:'Anaphylaxis, Part 2'},
     {type:'paragraph', text:'Anaphylaxis is a scary, life-threatening emergency that calls for a quick assessment and early decisions. The lecture walks through what happens to the airways and circulation, which findings to look for, and how to distinguish epinephrine dose from concentration.'},
     {type:'heading', text:'Listen to the mini-lecture'},
     {type:'audio', file:'anaphylaxis-emt-lecture.mp3', label:'Anaphylaxis EMT mini-lecture'},
