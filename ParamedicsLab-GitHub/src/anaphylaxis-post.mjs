@@ -4,17 +4,40 @@ export const anaphylaxisPost = {
   slug: 'anaphylaxis-emt-mini-lecture',
   categories: ['medical-emergencies'],
   title: 'Anaphylaxis and EMS: Recognition, Shock, and Epinephrine',
-  summary: 'EMT anaphylaxis review with a video, mini-lecture, transcript, and illustrated worksheet.',
+  summary: 'Review anaphylaxis in EMS with two lectures, an illustrated worksheet, syringe practice, a patient case and a self-assessment.',
   showSummary: false,
+  module: {
+    version:1,
+    intro:'Where did the volume go?',
+    hook:'Two people have been stung. One has a painful, swollen hand. The other feels faint. How could blood pressure fall without bleeding?',
+    answer:'Blood vessels dilate and fluid can move out of the circulation. Both changes can reduce venous return.',
+    steps:[
+      ['A 34-year-old woman at a restaurant says, “Something’s wrong with my throat.” Her friend thinks she’s panicking.','What will you assess first, and why?'],
+      ['She speaks in short phrases. Her voice is hoarse. You hear wheezing. Her pulse is rapid and weak. BP 88/54. No visible hives. She ate dessert minutes ago and has a known nut allergy.','What is your working impression? What will you do immediately?'],
+      ['After initial treatment her voice improves, but she is still lightheaded and her pulse remains weak.','Which findings will you reassess? What would change your plan?'],
+      ['Debrief — The friend’s explanation could distract you from airway and circulatory compromise. A rash is not required. Prioritize prompt IM epinephrine for suspected anaphylaxis within scope and protocol, support airway and breathing, request appropriate help and arrange urgent transport. A stronger voice alone does not establish recovery. Reassess ventilation, mental status, pulse and blood pressure. Follow protocol for persistent symptoms.']
+    ],
+    questions:[
+      {prompt:'Why can blood pressure fall without bleeding?',options:['Vasodilation and fluid leaving the circulation','An increase in circulating volume'],correct:0,why:'Dilation and capillary leakage can reduce venous return.',review:'learn'},
+      {prompt:'After a known allergen exposure, a patient develops hoarseness and hypotension without a rash. What takes priority?',options:['Wait for skin changes','Treat suspected anaphylaxis promptly per protocol'],correct:1,why:'Airway and circulation findings can occur without hives.',review:'apply'},
+      {prompt:'A simulated order specifies 0.3 mg at 1 mg/mL. Which volume matches?',options:['0.03 mL','0.30 mL'],correct:1,why:'Divide dose by concentration. Check units and the decimal.',review:'practice'}
+    ]
+  },
   blocks: [
-    {type:'heading', text:'Anaphylaxis Video, Part 1'},
-    {type:'video', id:'VuoulC3pYZI', title:'Now What? — Anaphylaxis, Part 1'},
-    {type:'heading', text:'Anaphylaxis Video, Part 2'},
-    {type:'video', id:'vu8YM_XftKY', title:'Anaphylaxis, Part 2'},
+    {stage:'practice',type:'heading',text:'Draw a Dose'},
+    {stage:'practice',type:'paragraph',text:'For this simulation, the IM order is 0.3 mg and the vial contains 1 mg/mL. Predict the volume before trying the syringe. Follow local protocols and scope of practice in the field.'},
+    {stage:'apply',type:'heading',text:'Table seven — fictional case'},
+    {stage:'evaluate',type:'heading',text:'How sure are you?'},
+    {stage:'watch',type:'heading', text:'Anaphylaxis Video, Part 1'},
+    {stage:'watch',type:'paragraph',text:'Which findings would make you look beyond a local reaction?'},
+    {stage:'watch',type:'video', id:'VuoulC3pYZI', title:'Now What? — Anaphylaxis, Part 1'},
+    {stage:'watch',type:'heading', text:'Anaphylaxis Video, Part 2'},
+    {stage:'watch',type:'paragraph',text:'Explain the difference between the dose ordered and the concentration on the label.'},
+    {stage:'watch',type:'video', id:'vu8YM_XftKY', title:'Anaphylaxis, Part 2'},
     {type:'paragraph', text:'Anaphylaxis is a scary, life-threatening emergency that calls for a quick assessment and early decisions. The lecture walks through what happens to the airways and circulation, which findings to look for, and how to distinguish epinephrine dose from concentration.'},
-    {type:'heading', text:'Listen to the mini-lecture'},
-    {type:'audio', file:'anaphylaxis-emt-lecture.mp3', label:'Anaphylaxis EMT mini-lecture'},
-    {type:'transcript', sections:anaphylaxisTranscript},
+    {stage:'watch',type:'heading', text:'Listen to the mini-lecture'},
+    {stage:'watch',type:'audio', file:'anaphylaxis-emt-lecture.mp3', label:'Anaphylaxis EMT mini-lecture'},
+    {stage:'watch',type:'transcript', sections:anaphylaxisTranscript},
     {type:'heading', text:'Start with the four types of shock'},
     {type:'list', items:[
       'Hypovolemic shock: Circulating volume falls because of hemorrhage or nonhemorrhagic fluid loss.',
@@ -41,7 +64,7 @@ export const anaphylaxisPost = {
       'EpiPen Jr delivers 0.15 mg and is labeled for patients weighing 15 kg to less than 30 kg. For patients below 15 kg, follow your protocol and the labeling of the device available to you.',
       'The older labels 1:1,000 and 1:10,000 mean 1 mg/mL and 0.1 mg/mL, respectively. The first is ten times as concentrated. Read the concentration in mg/mL and confirm the intended route before preparing or administering a dose.'
     ]},
-    {type:'syringePractice',exercise:'epinephrine'},
+    {stage:'practice',type:'syringePractice',exercise:'epinephrine'},
     {type:'link', href:'/posts/ems-medication-math/', label:'Practice converting doses and concentrations to mL'},
     {type:'heading', text:'Review the graphic and test your reasoning'},
     {type:'paragraph', text:'When reading the graphic, treat the handwritten 0.3 mg and 0.15 mg amounts as examples of fixed auto-injector doses. Use the weight ranges and protocol notes above to interpret them.'},
